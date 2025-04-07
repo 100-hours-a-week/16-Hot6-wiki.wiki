@@ -13,7 +13,7 @@
 [💼 케이스 스터디](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EC%BC%80%EC%9D%B4%EC%8A%A4-%EC%8A%A4%ED%84%B0%EB%94%94)  
 [ℹ 자료 조사](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EC%9E%90%EB%A3%8C%EC%A1%B0%EC%82%AC)  
 [⚠️문제 정의]()  
-[📝 아이디어 구체화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4-%EA%B5%AC%EC%B2%B4%ED%99%94)  
+[💡 아이디어 구체화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4-%EA%B5%AC%EC%B2%B4%ED%99%94)  
 
 ## 💙 위키
 
