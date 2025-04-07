@@ -1,7 +1,7 @@
 # Hot6
 
 ## On The Top
-[🔝 On The Top](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki)
+[🖥️ On The Top](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki)
 
 ## 캘린더
 
