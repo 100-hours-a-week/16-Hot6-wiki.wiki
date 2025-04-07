@@ -9,10 +9,10 @@
 
 ## 위키
 
-[💻 프론트엔드 위키](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Frontend-Wiki)
-[🛠️ 백엔드 위키](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Backend-Wiki)
-[🤖 AI 위키]()
-[🌩️ 클라우드 위키]()
+[💻 프론트엔드 위키](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Frontend-Wiki)  
+[🛠️ 백엔드 위키](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Backend-Wiki)  
+[🤖 AI 위키]()  
+[🌩️ 클라우드 위키]()  
 
 ## 템플릿
 
