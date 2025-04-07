@@ -36,12 +36,12 @@
 
 | 이름 | 역할 | 주요 업무 |
 |------------------|------|------------|
-| teddy.hwang(황준식) | 풀스택 | - |
-| ethan.park(박유찬) | 풀스택 | - |
-| guinness.park(박용준) | 클라우드 | - |
-| evan.an(안상운) | 클라우드 | - |
-| woody.lee(이동재) | AI | - |
-| brix.kim(김부영) | AI | - |
+| [teddy.hwang(황준식)](https://github.com/junsikhhh) | 풀스택 | - |
+| [ethan.park(박유찬)](https://github.com/Parkyuchan) | 풀스택 | - |
+| [guinness.park(박용준)](https://github.com/flydog98) | 클라우드 | - |
+| [evan.an(안상운)](https://github.com/luckyPrice) | 클라우드 | - |
+| [woody.lee(이동재)](https://github.com/ehdwo0427) | AI | - |
+| [brix.kim(김부영)](https://github.com/thplus) | AI | - |
 
 <br>
 
