@@ -78,5 +78,6 @@
 <br>
 
 ## 하위 위키 보기
-- [Frontend Wiki 바로가기](https://github.com/100-hours-a-week/16-sample-wiki/wiki/Frontend-Wiki)
-- [Backend Wiki 바로가기](https://github.com/100-hours-a-week/16-sample-wiki/wiki/Backend-Wiki)
+- [Frontend Wiki](https://github.com/100-hours-a-week/16-sample-wiki/wiki/Frontend-Wiki)
+- [Backend Wiki](https://github.com/100-hours-a-week/16-sample-wiki/wiki/Backend-Wiki)
+- [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
