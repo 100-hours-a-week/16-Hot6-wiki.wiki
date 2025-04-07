@@ -5,7 +5,8 @@
 
 ## 캘린더
 
-[📆 데일리 스크럼 & 회의록](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EC%BA%98%EB%A6%B0%EB%8D%94-&-%ED%9A%8C%EC%9D%98%EB%A1%9D)
+[📆 데일리 스크럼 & 회의록](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EC%BA%98%EB%A6%B0%EB%8D%94-&-%ED%9A%8C%EC%9D%98%EB%A1%9D)  
+[🤼‍♂️ 데일리 스크럼 템플릿](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Daily%E2%80%90Scrum)
 
 ## 위키
 
@@ -14,6 +15,3 @@
 [🤖 AI 위키]()  
 [🌩️ 클라우드 위키]()  
 
-## 템플릿
-
-[🤼‍♂️ 데일리 스크럼](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Daily%E2%80%90Scrum)
