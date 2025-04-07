@@ -18,7 +18,7 @@
 <br>
 
 ## 프로젝트 소개
-- **이름**: 책상 위의 하루
+- **이름**: On The Top(OTT)
 - **목표**: 데스크테리어에 관심있는 사람들을 위해 생성형 AI 기반으로 퍼스널 데스크 특가 정보를 제공합니다.
    - 내 책상 이미지를 분석해 어울리는 아이템 이미지를 생성하고, 클릭하면 바로 구매할 수 있는 쇼핑 링크를 연결합니다.
 
@@ -77,7 +77,7 @@
 
 <br>
 
-## 하위 위키 보기
+## 위키 보기
 - [Frontend Wiki](https://github.com/100-hours-a-week/16-sample-wiki/wiki/Frontend-Wiki)
 - [Backend Wiki](https://github.com/100-hours-a-week/16-sample-wiki/wiki/Backend-Wiki)
 - [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
