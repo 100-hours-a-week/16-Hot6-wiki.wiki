@@ -12,6 +12,6 @@
 
 [💻 프론트엔드 위키](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Frontend-Wiki)  
 [🛠️ 백엔드 위키](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Backend-Wiki)  
-[🤖 인공지능 위키]()  
+[🤖 인공지능 위키](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)  
 [🌩️ 클라우드 위키]()  
 
