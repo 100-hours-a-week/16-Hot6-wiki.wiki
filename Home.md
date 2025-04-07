@@ -51,7 +51,7 @@
 |------|------|
 | Frontend | Ex) React, TypeScript |
 | Backend | Ex) Spring Boot |
-| DevOps | Ex) GitHub Actions, Docker, Nginx, AWS |
+| DevOps | AWS, GCP, GitHub Actions, Docker, Kubernetes, Nginx |
 | AI | Ex) YOLOv8, CLIP, DALL-E |
 
 <br>
