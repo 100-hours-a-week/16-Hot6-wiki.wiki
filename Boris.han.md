@@ -2,7 +2,8 @@
 <tr>
 <td width="80%" valign="top">
 <h1>Boris.han</h1>
-<img src="https://github.com/user-attachments/assets/6cf64fdd-f296-44f5-a15b-aba402c8c741" width="200"/>
+<img src="https://github.com/user-attachments/assets/b1cd50ce-2403-4eef-9d7f-6aca13c23d32" width="200"/>
+
 <table>
 <tr><th>항목</th><th>내용</th></tr>
 <tr><td>나이</td><td>17세</td></tr>
