@@ -1,5 +1,3 @@
-
-
 <table>
 <tr>
 <td width="80%" valign="top">
