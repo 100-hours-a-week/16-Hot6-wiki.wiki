@@ -34,14 +34,12 @@
 
 ## 팀원 소개
 
-| 이름 | 역할 | 주요 업무 |
-|------------------|------|------------|
-| [teddy.hwang(황준식)](https://github.com/junsikhhh) | 풀스택 | - |
-| [ethan.park(박유찬)](https://github.com/Parkyuchan) | 풀스택 | - |
-| [guinness.park(박용준)](https://github.com/flydog98) | 클라우드 | - |
-| [evan.an(안상운)](https://github.com/luckyPrice) | 클라우드 | - |
-| [woody.lee(이동재)](https://github.com/ehdwo0427) | AI | - |
-| [brix.kim(김부영)](https://github.com/thplus) | AI | - |
+| teddy.hwang<br>황준식 | ethan.park<br>박유찬 | guinness.park<br>박용준 | evan.an<br>안상운 | woody.lee<br>이동재 | brix.kim<br>김부영 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="https://avatars.githubusercontent.com/u/139421149?v=4" width="120" /> | <img src="https://avatars.githubusercontent.com/u/109130875?v=4" width="120" /> | <img src="https://avatars.githubusercontent.com/u/50614833?v=4" width="120" /> | <img src="https://avatars.githubusercontent.com/u/170624032?v=4" width="120" /> | <img src="https://avatars.githubusercontent.com/u/62865217?v=4" width="120" /> | <img src="https://avatars.githubusercontent.com/u/195835914?v=4" width="120" /> |
+| **풀스택** | **풀스택** | **클라우드** | **클라우드** | **인공지능** | **인공지능** |
+| [@junsikhhh](https://github.com/junsikhhh) | [@Parkyuchan](https://github.com/Parkyuchan) | [@flydog98](https://github.com/flydog98) |                    [@luckyPrice](https://github.com/luckyPrice)                     |                   [@ehdwo0427](https://github.com/ehdwo0427)                   |                [@thplus](https://github.com/thplus)                |
+
 
 <br>
 
