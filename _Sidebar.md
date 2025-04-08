@@ -10,7 +10,7 @@
 
 ## 💚 서비스 기획
 
-[📋 린캔버스](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EB%A6%B0%EC%BA%94%EB%B2%84%EC%8A%A4)
+[📋 린캔버스](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EB%A6%B0%EC%BA%94%EB%B2%84%EC%8A%A4)  
 [💼 케이스 스터디](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EC%BC%80%EC%9D%B4%EC%8A%A4-%EC%8A%A4%ED%84%B0%EB%94%94)  
 [ℹ 자료 조사](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EC%9E%90%EB%A3%8C%EC%A1%B0%EC%82%AC)  
 [⚠️ 서비스 문제 정의](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%AC%B8%EC%A0%9C-%EC%A0%95%EC%9D%98%EC%84%9C)  
