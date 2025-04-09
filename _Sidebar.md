@@ -18,6 +18,7 @@
 * [🧭 로드맵](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EB%A1%9C%EB%93%9C%EB%A7%B5)  
 * [🏃‍♂️ 스프린트 플래닝](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%ED%94%8C%EB%9E%98%EB%8B%9D)  
   * [♦️ 스프린트 플래닝 포커카드](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%ED%94%8C%EB%9E%98%EB%8B%9D-%ED%8F%AC%EC%BB%A4%EC%B9%B4%EB%93%9C)
+* [📖 프로덕트 백로그](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%94%84%EB%A1%9C%EB%8D%95%ED%8A%B8-%EB%B0%B1%EB%A1%9C%EA%B7%B8)
 * 👤 페르소나
     - [Boris.han](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Boris.han)  
     - [Nami.choi](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Nami.choi)
