@@ -24,6 +24,7 @@
     - [Mati.ryu](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Mati.ryu)
     - [BJ 유이](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/BJ-%EC%9C%A0%EC%9D%B4)
     - [Chaos.jeon](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Chaos.jeon)
+* [👀 비전](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Vision)
 
 ## 💙 위키
 
