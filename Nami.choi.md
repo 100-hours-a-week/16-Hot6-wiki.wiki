@@ -2,7 +2,7 @@
 <tr>
 <td width="40%" valign="top">
 <h1>Nami.choi</h1>
-<img src="https://github.com/user-attachments/assets/d4205b0f-79f4-4464-842f-eec26d879521" width="200"/>
+<img src="https://github.com/user-attachments/assets/ac5f3946-cfc9-4588-978b-4f881911fac6" width="200"/>
 
 <table>
 <tr><th>항목</th><th>내용</th></tr>
