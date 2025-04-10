@@ -1,9 +1,9 @@
-
 <table>
 <tr>
 <td width="80%" valign="top">
 <h1>Chaos.jeon</h1>
-<img src="https://github.com/user-attachments/assets/14b9582d-aba5-4545-a4ca-f9b8d8c6a61f" width="200"/>
+<img src="https://github.com/user-attachments/assets/f60dfbc5-6aa5-41f7-91e0-278e7f25e1b2" width="200"/>
+
 <table>
 <tr><th>항목</th><th>내용</th></tr>
 <tr><td>나이</td><td>35세</td></tr>
