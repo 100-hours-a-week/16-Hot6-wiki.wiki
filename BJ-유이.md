@@ -2,7 +2,8 @@
 <tr>
 <td width="80%" valign="top">
 <h1>BJ유이</h1>
-<img src="https://github.com/user-attachments/assets/ce97a6bb-3675-4fb2-b941-4335362957a8" width="200"/>
+<img src="https://github.com/user-attachments/assets/eea2dd2a-b220-49f3-8bec-3f6d58166f7a" width="200"/>
+
 <table>
 <tr><th>항목</th><th>내용</th></tr>
 <tr><td>나이</td><td>27세</td></tr>
