@@ -2,7 +2,8 @@
 <tr>
 <td width="80%" valign="top">
 <h1>Mati.Ryu</h1>
-<img src="https://github.com/user-attachments/assets/6f9670f0-8419-4902-84bb-267fd921f30a" width="200"/>
+<img src="https://github.com/user-attachments/assets/f6909ea9-42b3-43ee-b84f-6ed8b255d979" width="200"/>
+
 <table>
 <tr><th>항목</th><th>내용</th></tr>
 <tr><td>나이</td><td>25세</td></tr>
