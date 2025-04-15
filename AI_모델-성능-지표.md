@@ -1,16 +1,19 @@
 # 기존 모델 성능 지표
 ## 개요
-|모델명|이미지 해상도|처리속도|VRAM|
-|------|-------|----|----|
-|DALL-E3|1024x1024|unknown|unknown|
-|DeepSeek Janus Pro 7b|768x768|4.2s (5장에 약 21s)|약 40GB|
-|Stable Diffusion v1.5|1024x1024|3s|약 11GB|
-|Stable Diffusion v2.1|1024x1024|3s|약 11GB|
-|Stable Diffusion XL|1024x1024|8s||
+|모델명|이미지 해상도|처리속도|VRAM|처리방식|
+|------|-------|----|----|-----|
+|DALL-E3|1024x1024|unknown|unknown|txt→img|
+|DeepSeek Janus Pro 7b|768x768|4.2s (5장에 약 21s)|약 40GB|txt→img|
+|Stable Diffusion v1.5|1024x1024|3s|약 11GB|img→img|
+|Stable Diffusion v2.1|1024x1024|3s|약 11GB|img→img|
+|Stable Diffusion XL|1024x1024|8s||img→img|
 
 # 식별된 성능 분석 내용
-## 1. DALL-E3
+
+Initial Image
 ![IMG_1205](https://github.com/user-attachments/assets/269a21f3-4699-408f-a09e-13073fb4b143)
+
+## 1. DALL-E3
 
 ### prompt
 Given this desk photo, generate a realistic image by compositing a desk setup that aesthetically matches and complements the existing environment
@@ -18,14 +21,25 @@ Given this desk photo, generate a realistic image by compositing a desk setup th
 ### negative prompt
 blurry, low resolution, distorted, deformed, people, human, cartoon, anime, painting, clutter, messy background, bad lighting, duplicate, twin, cloned
 
+### with ChatGPT-4o & Initial Image
+
 ### result
+![ChatGPT Image 2025년 4월 15일 오후 05_23_12](https://github.com/user-attachments/assets/9fe20851-e884-4658-b9f7-e7d4296e1e94)
+
+### prompt
+"A clean, modern desk setup in a bright open office, with a large LG monitor displaying "
+"a forest wallpaper and a MacBook beneath it. Add a minimalist LED desk lamp on the left, "
+"a sleek wireless charger pad beside the laptop, and all cables neatly organized and hidden. "
+"The scene should feel calm, tidy, and professional, with natural lighting and no clutter."
+
+### negative prompt
+blurry, low resolution, distorted, deformed, people, human, cartoon, anime, painting, clutter, messy background, bad lighting, duplicate, twin, cloned
+
+### result
+![ChatGPT Image 2025년 4월 15일 오후 09_18_28](https://github.com/user-attachments/assets/c605fd4a-3fae-4fa5-b4d2-0acd0203cf1a)
 
 ## 2. DeepSeek Janus Pro 7b
 
-### Janus Pro는 img to img가 안된다는 단점이 있음
-### 따라서 image + prompt가 아닌 img to txt -> txt to img 형태로 fine tuning 이전 성능 테스트
-
-![IMG_1205](https://github.com/user-attachments/assets/269a21f3-4699-408f-a09e-13073fb4b143)
 ### prompt
 explain details
 
@@ -89,8 +103,6 @@ The image depicts a modern workspace setup with a focus on productivity and comf
 
 This setup is ideal for someone who needs to work for extended periods, requiring good lighting, a comfortable keyboard, and a touch of nature to stay motivated.
 
-### image generate prompt
-
 ### result
 |1|2|3|4|5|
 |--|--|--|--|--|
@@ -119,6 +131,7 @@ blurry, low resolution, distorted, deformed, people, human, cartoon, anime, pain
 |--|--|
 |![output_img2img](https://github.com/user-attachments/assets/72680fdb-3552-4025-b9ae-47324f35a794)|![output_img2img-2](https://github.com/user-attachments/assets/0a113c3e-5434-412a-945d-f07b9435370f)|
 
+* Hyperparameters like strength, guidance_scale, num_inference_steps were varied across images to observe their influence on the results.
 
 ## 4. Stable Diffusion v2.1
 
@@ -131,6 +144,8 @@ blurry, low resolution, distorted, deformed, people, human, cartoon, anime, pain
 |1|2|3|4|5|
 |--|--|--|--|--|
 |![output_stable_diffusion_v2 1_1](https://github.com/user-attachments/assets/7301c935-425c-49d2-af48-804d1ddac8ed)|![output_stable_diffusion_v2 1_1-2](https://github.com/user-attachments/assets/555e5675-49ea-482c-a8ff-f5670fb8f79f)|![output_stable_diffusion_v2 1_1-3](https://github.com/user-attachments/assets/bc8e6b6b-e572-4b13-a27b-e41a2a7e3880)|![output_stable_diffusion_v2 1_1-4](https://github.com/user-attachments/assets/f024085f-7e66-4d6a-afff-631261e85670)|![output_stable_diffusion_v2 1_1-5](https://github.com/user-attachments/assets/645a3c80-0607-4944-8b9e-36456849a32f)|
+
+* Hyperparameters like strength, guidance_scale, num_inference_steps were varied across images to observe their influence on the results.
 
 ## 5. Stable Diffusion XL
 
@@ -145,3 +160,18 @@ blurry, low resolution, distorted, deformed, people, human, cartoon, anime, pain
 
 ### result
 ![sdxl_desk_result](https://github.com/user-attachments/assets/c852bba7-4b92-4df6-b595-394cbe689d22)
+
+## 6. Stable Diffusion XL + ControlNet
+
+### prompt
+Given this desk photo, generate a realistic image by compositing a desk setup that aesthetically matches and complements the existing environment
+
+### negative prompt
+1. blurry, low resolution, distorted, deformed, people, human, cartoon, anime, painting, clutter, messy background, bad lighting, duplicate, twin, cloned
+2. low quality, bad quality, sketches
+
+### result
+|1|2|
+|--|--|
+|![hug_lab](https://github.com/user-attachments/assets/28b64161-91ae-4629-b4ad-a27d308a8592)|![hug_lab-2](https://github.com/user-attachments/assets/dbf9ce90-c534-4148-a1ac-8082d5618751)|
+
