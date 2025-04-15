@@ -7,224 +7,29 @@
 <br />
 
 ## 목차
-> - [클라우드 개요](#클라우드-개요)
-> - [개발 일정](#개발-일정)
+> - [프로젝트 개요](#프로젝트-개요)
 > - [버전 별 아키텍처](#버전-별-아키텍처)
 > - [단계 별 설계 문서](#단계-별-설계-문서)
 
+
+
 <br />
 
-## 📐 01. 아키텍처 개요
+## 프로젝트 개요
 
-### 시스템 구성도
+## 버전 별 아키텍처
 
-- 모놀리식 → 마이크로서비스 전환 고려
-- VPC, 서브넷, NAT, 인터넷 게이트웨이 구성
-- Bastion Host / Load Balancer / DB / Object Storage 등
+## 단계 별 설계 문서
 
-### 네트워크 구성
+### Big Bang 방식 수작업 배포 설계
 
-- Public / Private Subnet 분리
-- 서브넷 간 라우팅 정책 정의
-- 보안 그룹 / NACL 구성
+[Big Bang 방식 수작업 배포 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-1%EB%8B%A8%EA%B3%84:-Bing-Bang-%EB%B0%A9%EC%8B%9D-%EC%88%98%EC%9E%91%EC%97%85-%EB%B0%B0%ED%8F%AC-%EC%84%A4%EA%B3%84)
 
-### 서비스 흐름
+### CI 파이프라인 구축 설계
 
-1. 사용자가 Load Balancer 접근
-2. 서비스는 컨테이너 내부로 라우팅
-3. 백엔드는 RDS 및 외부 API 호출
-4. 결과는 캐시 or 직접 응답
+[CI 파이프라인 구축 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-2%EB%8B%A8%EA%B3%84:-CI(%EC%A7%80%EC%86%8D%EC%A0%81-%ED%86%B5%ED%95%A9)-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95-%EC%84%A4%EA%B3%84)
 
----
+### CD 파이프라인 구축 설계
 
-## 🧪 02. 환경 구성
+[CD 파이프라인 구축 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-3%EB%8B%A8%EA%B3%84:-CD(%EC%A7%80%EC%86%8D%EC%A0%81-%EB%B0%B0%ED%8F%AC)-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95)
 
-### 환경 구분
-
-| 환경      | 목적         | 특징                     |
-|-----------|--------------|--------------------------|
-| Dev       | 개발용       | 자유로운 실험 가능       |
-| Staging   | 테스트       | 운영 환경과 유사         |
-| Prod      | 실제 서비스  | 고가용성, 보안 최우선    |
-
-### 환경별 리소스 예시
-
-- S3 버킷: `myapp-dev-*`, `myapp-stg-*`, `myapp-prod-*`
-- EKS 클러스터: `eks-dev`, `eks-stg`, `eks-prod`
-- DB 인스턴스: 스테이징은 RDS 테스트 클래스 사용
-
----
-
-## 🚀 03. 배포 전략 및 CI/CD
-
-### 파이프라인 개요
-
-```
-개발자 → Git Push
-         ↓
- GitHub Actions → 도커 빌드 & 이미지 Push
-         ↓
-     Helm 변경 → GitOps Repo 반영
-         ↓
-       Argo CD 자동 Sync
-```
-
-### GitHub Actions
-
-- `.github/workflows/deploy.yml`
-- 주요 단계: Lint → Test → Build → Push → Notify
-
-### Argo CD
-
-- App of Apps 패턴 사용
-- 자동/수동 Sync 제어
-- Health Check 기반 롤백
-
-### 배포 전략
-
-- **Staging**: 롤링 배포
-- **Production**: 블루그린 or 카나리
-
----
-
-## 📦 04. Docker 및 컨테이너 관리
-
-### Dockerfile 표준
-
-- 멀티 스테이지 빌드
-- 취약점 스캔: Trivy, Grype
-
-### 이미지 관리
-
-- 레지스트리: AWS ECR or GitHub Packages
-- 태깅 정책: `latest`, `dev-<hash>`, `release-<ver>`
-
-### 실행환경
-
-- EKS + Helm + ArgoCD 연동
-- 리소스 제한: CPU/Memory 설정 명확히
-
----
-
-## 🏗️ 05. IaC 및 Terraform
-
-### 디렉토리 구조 예시
-
-```
-terraform/
-├── modules/
-│   ├── vpc/
-│   └── eks/
-├── environments/
-│   ├── dev/
-│   └── prod/
-└── backend.tf
-```
-
-### 모듈화 전략
-
-- 재사용 가능한 공통 모듈 구성
-- `locals` / `outputs` 활용
-
-### 상태 관리
-
-- 원격 backend: S3 + DynamoDB
-- 환경별 workspace 사용
-
----
-
-## 🩺 06. 모니터링 및 관측성
-
-### 주요 도구
-
-| 목적        | 도구              |
-|-------------|-------------------|
-| Metrics     | Prometheus, CloudWatch |
-| Logs        | Loki, EFK stack   |
-| Tracing     | Tempo, Jaeger     |
-
-### 알림 시스템
-
-- Slack 연동
-- AlertManager 룰 정의
-
----
-
-## 🔒 07. 보안 설계
-
-### IAM 정책
-
-- 최소 권한 원칙 (Least Privilege)
-- Role 기반 접근 제어 (RBAC)
-
-### Secrets 관리
-
-- AWS Secrets Manager or SOPS
-- GitHub Actions에 Mask 처리
-
-### 네트워크 보안
-
-- 보안 그룹 제한
-- DB 접근은 Bastion Host 통해서만
-
----
-
-## 💥 08. 재해 복구 및 백업
-
-### 복구 전략
-
-- RTO: 1시간 내
-- RPO: 5분 내
-
-### 백업 구성
-
-- RDS 자동 백업
-- S3 버전 관리 + 수명 주기 정책
-- Terraform 상태파일 주기적 백업
-
-### 시나리오 예시
-
-- DB 장애 → 스냅샷 복원 후 재연결
-- 리전 장애 → DR 리전에 템플릿 기반 재구성
-
----
-
-## 🛠️ 09. 운영 가이드
-
-### 신규 서비스 배포
-
-1. GitHub PR 생성
-2. 리뷰 및 머지
-3. CI → CD 파이프라인 자동 실행
-
-### 인프라 변경 절차
-
-- Terraform 변경 PR → `plan` 결과 확인 → 머지 후 `apply`
-
-### 장애 대응
-
-- Prometheus Alert → Slack
-- `kubectl logs` + `describe`로 1차 확인
-- 필요 시 롤백
-
----
-
-## 🧰 10. 사용 도구 및 버전
-
-| 도구         | 버전      | 설명                          |
-|--------------|-----------|-------------------------------|
-| Terraform    | 1.6.x     | IaC 구성                      |
-| Helm         | 3.x       | Kubernetes 패키징             |
-| Argo CD      | 2.x       | GitOps CD                     |
-| GitHub Actions | 최신     | CI / 릴리스 자동화           |
-| Prometheus   | 2.x       | 모니터링 시스템               |
-| Grafana      | 9.x       | 시각화 대시보드               |
-| Trivy        | 최신      | 컨테이너 이미지 보안 스캔    |
-
----
-
-## 📎 참고 링크
-
-- [Argo CD 공식 문서](https://argo-cd.readthedocs.io/)
-- [Terraform 베스트 프랙티스](https://developer.hashicorp.com/terraform)
-- [GitHub Actions 문서](https://docs.github.com/actions)
