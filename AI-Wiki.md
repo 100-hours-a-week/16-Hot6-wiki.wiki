@@ -20,4 +20,5 @@
 [RestAPI](https://docs.google.com/spreadsheets/d/1MIolfJLIqsTWXZxjhpRE-FvihMt-uVgTORCnmG0CvYc/edit?gid=1878554884#gid=1878554884)
 
 ## API 설계
+단계 1 : [모델 API 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_API설계)
 [일단 여기로](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_API설계)
