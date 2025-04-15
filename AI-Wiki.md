@@ -22,6 +22,6 @@
 ## API 설계
 단계 1 : [모델 API 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_API설계)
 <br/>
-단계 2 : [모델 추론 성능 최적화](url)
+단계 2 : [모델 추론 성능 최적화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_모델-성능-지표)
 <br/>
 단계 3.  [서비스 아키텍처 모듈화](url)
