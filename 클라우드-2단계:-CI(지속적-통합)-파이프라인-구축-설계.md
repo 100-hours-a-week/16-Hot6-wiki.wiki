@@ -14,7 +14,53 @@
 
 ## 개요
 
-## CI도구 선택 및 필요성
+이 문서는 본 프로젝트의 CI(Continuous Integration) 파이프라인 설계와 구성에 대한 설명을 제공합니다.
+
+CI는 코드가 GitHub 저장소에 push되었을 때, 자동으로 테스트 및 빌드를 수행하고, 결과물(artifact)을 업로드하여 배포 준비 상태로 만드는 자동화 절차입니다.
+
+본 문서에서는 다음을 다룹니다:
+
+- CI를 도입하게 된 필요성과 효과
+- GitHub Actions를 CI 도구로 선택한 이유와 다른 도구와의 비교 분석
+- 전체 CI 아키텍처 다이어그램과 흐름도
+- Frontend(React), Backend(Spring Boot), AI(FastAPI) 각각에 대해 개별적으로 정의된 CI 구성과 동작 방식
+- GitHub Actions 워크플로 스크립트 명세
+
+이 프로젝트는 **CI와 CD를 분리**하여, 빌드 결과물을 GitHub Actions의 artifact로 업로드한 뒤, **Cloud Engineer가 수동 배포**를 수행하는 구조를 채택하고 있습니다.
+
+## CI 필요성 및 도구 선택
+
+### CI 필요성
+
+CI(Continuous Integration, 지속적 통합)는 코드 변경 사항을 자주 병합하고 자동으로 검증하는 과정을 통해 개발 효율성과 안정성을 높입니다. 다음은 본 프로젝트에서 실제로 경험한 사례를 통해 CI 도입의 필요성과 효과를 설명합니다.
+
+#### 테스트 자동화의 필요성
+
+처음에는 GitHub에 코드를 push한 뒤, 수동으로 일부 기능만 확인하고 배포를 진행했습니다. 그러나 런타임에서만 발생하는 오류가 있어 빌드 타임에는 개발자가 이를 알 수 없었고, 이로 인해 **배포 후 버그가 빈번히 발생**했습니다. 이에 모든 기능을 수동으로 테스트하는 것은 사실상 불가능하다는 한계를 체감했습니다.
+
+이후 테스트 코드를 작성하여 검증을 자동화하기 시작했지만, 전체 테스트가 완료되기까지 10분 이상이 소요되었고, 디버깅과 재검증을 포함하면 **최소 1시간의 개발 생산성이 낭비**되는 문제가 있었습니다. 
+
+따라서 다음과 같은 전략을 도입했습니다:
+- 로컬에서 국지적인 유닛 테스트는 개발자가 직접 수행
+- PR 또는 push 발생 시 전체 테스트 코드는 **CI를 통해 자동 실행**
+- 모든 테스트가 성공해야만 병합(Merge) 가능
+
+#### CI 도입의 실질적인 효과
+
+- **배포 이후 버그 발견율 감소**: 배포 전 테스트가 선제적으로 수행되어, 운영 중 발생하는 장애가 줄어듦
+- **커밋 주기 개선**: 테스트 자동화로 개발자는 빠르게 작은 단위의 커밋을 수행할 수 있게 됨
+- **재배포 필요성 감소**: 테스트 통과 후 안정적인 빌드 결과물이 보장되므로, 추가 수정 없이도 배포 가능
+
+#### 중앙화된 빌드 환경의 이점
+
+CI 도구(GitHub Actions)는 단순히 테스트만 자동화하는 것이 아니라, 빌드 자체도 **클라우드 상의 공통 환경**에서 수행하게 해 줍니다. 이는 다음과 같은 이점을 가집니다:
+- 개발자마다 상이한 로컬 환경 문제를 방지
+- 별도의 고사양 로컬 머신 없이도 빌드 가능
+- **빌드 환경을 코드(yml)로 관리**하므로 변경 이력이 남고 재현성 확보 가능
+
+#### 결론
+
+CI는 단순한 자동화 이상의 의미를 갖습니다. 개발자의 실수를 줄이고, 협업 효율을 높이며, 운영 중 발생할 수 있는 장애를 사전에 방지하는 핵심 프로세스로 기능합니다. 특히 자동 테스트와 빌드가 통합된 GitHub Actions 기반 CI 환경은 본 프로젝트의 품질과 배포 속도를 함께 향상시키는 데 중요한 역할을 했습니다.
 
 ### CI 도구 비교 표
 
@@ -135,24 +181,179 @@
 
 ### CI 파이프라인 다이어그램
 
+![image](https://github.com/user-attachments/assets/faf8d2c7-a98a-4ec0-a217-458cd43c47bb)
+
 ### 아키텍처 다이어그램
 
-![image](https://github.com/user-attachments/assets/1952daea-a200-4824-acce-f2d2a8b7dc49)
+![image](https://github.com/user-attachments/assets/6a395c2a-2ed1-4f4a-b99c-b022c24a462a)
 
 ## 파이프라인 구성 명세
 
 ### Frontend
 
+| 항목            | 내용 |
+|------------------|------|
+| **빌드 도구**       | `npm` |
+| **산출물**         | `build/` 디렉터리 (정적 파일) |
+| **CI 단계 작업**   | 의존성 설치, 빌드, artifact 업로드 |
+| **테스트 방법**      | `npm test -- --watchAll=false` (Jest 기반 유닛 테스트) |
+| **CD 방식**       | 수동 복사 후 GCE에서 Nginx에 연동 |
+| **Artifact 위치** | GitHub Actions Artifact |
+
+[Push] → [npm install] 
+        → [npm test] 
+        → [npm run build] 
+        → [build/ 디렉터리 Artifact 업로드]
+
 ### Backend
 
+| 항목            | 내용 |
+|------------------|------|
+| **빌드 도구**       | `Gradle` |
+| **산출물**         | `.jar` 파일 |
+| **CI 단계 작업**   | Gradle 빌드, 테스트, JAR 생성 및 업로드 |
+| **테스트 방법**      | `./gradlew test` (Spring 기반 유닛 및 통합 테스트) |
+| **CD 방식**       | 수동으로 JAR 파일을 서버에 전송하여 실행 |
+| **환경변수 주입**   | `SPRING_PROFILES_ACTIVE`, DB credentials 등 |
+| **Artifact 위치** | GitHub Actions Artifact |
+
+[Push] → [./gradlew test] 
+        → [./gradlew build] 
+        → [build/libs/*.jar Artifact 업로드]
+
 ### AI
+
+| 항목            | 내용 |
+|------------------|------|
+| **빌드 도구**       | 없음 |
+| **산출물**         | `.py` 소스, 모델 파일, `requirements.txt` |
+| **CI 단계 작업**   | 소스 코드 패키징, 의존성 확인, artifact 업로드 |
+| **테스트 방법**      | `pytest`를 통한 유닛 테스트 |
+| **CD 방식**       | 수동 복사 후 서버에서 FastAPI 실행 |
+| **Artifact 위치** | GitHub Actions Artifact |
+
+[Push] → [pytest 실행] 
+        → [requirements.txt + 소스 패키징] 
+        → [artifact/ 디렉터리 업로드]
 
 ## 설정 및 스크립트 명세
 
 ### Frontend
 
+```yaml
+name: Frontend CI
+
+on:
+  push:
+    branches: [main, dev]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run unit tests
+        run: npm test -- --watchAll=false
+
+      - name: Build React App
+        run: npm run build
+
+      - name: Upload build as artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: frontend-build
+          path: build/
+```
+
 ### Backend
+
+```yaml
+name: Backend CI
+
+on:
+  push:
+    branches: [main, dev]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Set up JDK
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x ./gradlew
+
+      - name: Run unit tests
+        run: ./gradlew test
+
+      - name: Build with Gradle
+        run: ./gradlew clean build
+
+      - name: Upload jar as artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: backend-jar
+          path: build/libs/*.jar
+```
 
 ### AI
 
-## (옵션) 추가 자료
+```yaml
+name: AI Server CI
+
+on:
+  push:
+    branches: [main, dev]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: |
+          if [ -d "tests" ]; then
+            pytest tests
+          else
+            echo "No test directory found. Skipping tests."
+          fi
+
+      - name: Package AI application
+        run: |
+          mkdir -p artifact
+          cp -r ai_app/* artifact/
+          cp requirements.txt artifact/
+
+      - name: Upload AI artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: ai-server
+          path: artifact/
+```
