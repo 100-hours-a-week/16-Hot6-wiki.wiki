@@ -63,8 +63,7 @@ Big Bang 수작업 배포는 프로젝트 초기에는 유효하지만,
 
 ## 수작업 배포 아키텍처 다이어그램
 
-![image](https://github.com/user-attachments/assets/08139cfc-60ed-4fe4-8f9e-b14635fe4ef6)
-
+![image](https://github.com/user-attachments/assets/2a77f611-e9c7-435a-b3eb-05d897878e3d)
 
 ## 배포 절차 설명서
 
@@ -160,8 +159,7 @@ nohup uvicorn app.main:app --host 0.0.0.0 --port 8000 > ai.log 2>&1 &
 
 ## 결과 및 한계 분석
 
-![image](https://github.com/user-attachments/assets/0584171e-0ced-495b-a805-afcab376f4ba)
-
+![image](https://github.com/user-attachments/assets/3cb081ce-962b-44b3-a0a1-e0d8a53278ff)
 
 ### 장점
 ---
