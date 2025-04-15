@@ -15,6 +15,7 @@
 | 기간 | 주요 작업 |
 |------|-------------|
 | 04/14 | [DeepSeek Janus pro 7b 성능 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/25-04-14_AI) |
+| 04/15 | [API 설계](#API-설계) |
 
 ## RestAPI
 [RestAPI](https://docs.google.com/spreadsheets/d/1MIolfJLIqsTWXZxjhpRE-FvihMt-uVgTORCnmG0CvYc/edit?gid=1878554884#gid=1878554884)
