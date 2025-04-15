@@ -7,6 +7,7 @@
 
 ## 목차
 > - [개발 일정](#개발-일정)
+> - [API 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_API설계)
 
 <br />
 
