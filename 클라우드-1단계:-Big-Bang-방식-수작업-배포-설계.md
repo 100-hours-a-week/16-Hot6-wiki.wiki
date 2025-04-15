@@ -71,40 +71,74 @@ Big Bang 수작업 배포는 프로젝트 초기에는 유효하지만,
 ### FE
 
 ```bash
-# Git pull
+#!/bin/bash
+
+# 1. 저장소 이동 및 최신 코드 반영
+cd ~/your-project-directory || exit
 git pull origin main
 
-# 의존성 설치
+# 2. Node.js 및 의존성 설치 (최초 1회만 필요)
+if ! command -v node > /dev/null; then
+  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+  source ~/.bashrc
+  nvm install 20
+  nvm use 20
+fi
+
 npm install
 
-# 환경 변수 설정
+# 3. 환경 변수 설정
 cp .env.production .env
 
-# 빌드
+# 4. 빌드
 npm run build
 
-# 서버 실행
-npm start  # 혹은 pm2 start
+# 5. PM2 설치 및 실행
+if ! command -v pm2 > /dev/null; then
+  npm install -g pm2
+fi
+pm2 start npm --name "next-frontend" -- start
+
+# 6. PM2 부팅 시 자동 시작 설정 (최초 1회)
+pm2 startup
+pm2 save
 
 ```
 
 ### BE
 
 ```bash
-# Git pull
+#!/bin/bash
+
+cd ~/your-backend-project || exit
+
 git pull origin main
 
-# 의존성 설치
+if ! command -v node > /dev/null; then
+  echo "🔧 Node.js 설치 중..."
+  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+  source ~/.bashrc
+  nvm install 18
+  nvm use 18
+fi
+
 npm install
 
-# 환경 변수 설정
 cp .env.production .env
 
-# 빌드
 npm run build
 
-# 서버 실행
-npm run start:prod  # 혹은 pm2 start
+if ! command -v pm2 > /dev/null; then
+  npm install -g pm2
+fi
+
+pm2 delete backend 2>/dev/null || true
+pm2 start dist/main.js --name backend --env production
+
+pm2 startup
+pm2 save
+
+
 
 ```
 
@@ -186,19 +220,19 @@ Big Bang 방식 특성상 서버를 직접 내려서 빌드 및 배포를 수행
 
 ## 최종 결론 및 향후 계획
 
-Big Bang 방식 수작업 배포는 프로젝트 초기 단계에서는 빠르게 결과를 낼 수 있었고, 운영 리소스와 별도의 자동화 인프라가 필요 없다는 장점이 있었다.  
+Big Bang 방식 수작업 배포는 프로젝트 초기 단계에서는 빠르게 결과를 낼 수 있었고, 운영 리소스와 별도의 자동화 인프라가 필요 없다는 장점이 있음.  
 
-하지만 실제 배포 과정에서 예상했던 여러 한계점들이 명확하게 드러났다.
+하지만 실제 배포 과정에서 예상했던 여러 한계점들이 명확하게 드러남.
 
 특히,
 - Next.js 빌드 과정에서 메모리 부족(OOM) 발생
 - 서비스 중단 위험
 - 반복적인 수작업 배포의 비효율
 - 운영 안정성 저하
-등의 문제가 반복적으로 발생하였다.
+등의 문제가 반복적으로 발생함.
 
 이를 해결하기 위해 팀 내부 토론을 진행한 결과,  
-*운영 서버는 서비스 실행만 담당하고, 빌드 및 배포 작업은 외부 빌드 서버 또는 자동화 파이프라인에서 처리하는 구조*로 전환하는 것이 필요하다는 결론에 도달하였다.
+*운영 서버는 서비스 실행만 담당하고, 빌드 및 배포 작업은 외부 빌드 서버 또는 자동화 파이프라인에서 처리하는 구조*로 전환하는 것이 필요하다는 결론에 도달.
 
 ---
 
