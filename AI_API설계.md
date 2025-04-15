@@ -93,3 +93,5 @@ async def generate_image(req: PromptRequest):
 }
 
 ```
+
+* image name을 난수화 하는 방향도 생각해봐야함 보안 문제로
