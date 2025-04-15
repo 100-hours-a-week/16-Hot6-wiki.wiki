@@ -7,7 +7,7 @@
 
 ## 목차
 > - [개발 일정](#개발-일정)
-> - [API 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_API설계)
+> - [API 설계](#API-설계)
 
 <br />
 
@@ -15,3 +15,6 @@
 | 기간 | 주요 작업 |
 |------|-------------|
 | 04/14 | [DeepSeek Janus pro 7b 성능 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/25-04-14_AI) |
+
+## API 설계
+[일단 여기로](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_API설계)
