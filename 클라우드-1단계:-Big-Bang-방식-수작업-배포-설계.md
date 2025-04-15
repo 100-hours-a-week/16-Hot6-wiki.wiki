@@ -24,8 +24,8 @@
 ### 선택한 배포 방식
 
 - 빌드와 배포를 **로컬 또는 EC2 내부에서 수동으로 수행**
-- 빌드된 산출물(dist, .next 등)을 직접 복사 또는 압축하여 서버에 배포
-- 배포 대상은 FE(Next.js), BE(Nest.js), AI 서버로 구성됨
+- 빌드된 산출물(.jar 등)을 직접 복사 또는 압축하여 서버에 배포
+- 배포 대상은 FE(React) 빌드 파일, BE(Spring) 서버, AI 서버로 구성됨
 - EC2 단일 인스턴스 또는 각 컴포넌트별 수동 접근 방식
 
 ---
@@ -73,35 +73,30 @@ Big Bang 수작업 배포는 프로젝트 초기에는 유효하지만,
 ```bash
 #!/bin/bash
 
-# 1. 저장소 이동 및 최신 코드 반영
-cd ~/your-project-directory || exit
+# 1. 저장소 이동 및 최신 코드 pull
+cd ~/onthetop-frontend || exit
 git pull origin main
 
 # 2. Node.js 및 의존성 설치 (최초 1회만 필요)
 if ! command -v node > /dev/null; then
+  echo "Installing Node.js via nvm..."
   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
   source ~/.bashrc
-  nvm install 20
-  nvm use 20
+  nvm install 18
+  nvm use 18
 fi
 
+# 3. 의존성 설치
 npm install
 
-# 3. 환경 변수 설정
+# 4. 환경 변수 파일 설정
 cp .env.production .env
 
-# 4. 빌드
+# 5. 정적 빌드
 npm run build
 
-# 5. PM2 설치 및 실행
-if ! command -v pm2 > /dev/null; then
-  npm install -g pm2
-fi
-pm2 start npm --name "next-frontend" -- start
-
-# 6. PM2 부팅 시 자동 시작 설정 (최초 1회)
-pm2 startup
-pm2 save
+# 6. Nginx 대상 디렉터리에 빌드 파일 복사
+sudo cp -r build/* /var/www/onthetop
 
 ```
 
@@ -110,52 +105,56 @@ pm2 save
 ```bash
 #!/bin/bash
 
-cd ~/your-backend-project || exit
-
+# 1. 저장소 이동 및 최신 코드 pull
+cd ~/onthetop-backend || exit
 git pull origin main
 
-if ! command -v node > /dev/null; then
-  echo "🔧 Node.js 설치 중..."
-  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-  source ~/.bashrc
-  nvm install 18
-  nvm use 18
+# 2. JDK 확인
+if ! command -v java > /dev/null; then
+  echo "⚠️  Java 설치 필요"
+  exit 1
 fi
 
-npm install
+# 3. 빌드 실행
+chmod +x ./gradlew
+./gradlew clean build
 
-cp .env.production .env
+# 4. 실행 중이던 프로세스 중지 (예: 기존 백엔드)
+pkill -f 'onthetop-backend'
 
-npm run build
-
-if ! command -v pm2 > /dev/null; then
-  npm install -g pm2
-fi
-
-pm2 delete backend 2>/dev/null || true
-pm2 start dist/main.js --name backend --env production
-
-pm2 startup
-pm2 save
-
-
+# 5. 새 JAR 실행
+nohup java -jar build/libs/*.jar --spring.profiles.active=prod > app.log 2>&1 &
 
 ```
 
 ### AI
 
 ```bash
-# Git pull
+#!/bin/bash
+
+# 1. 저장소 이동 및 최신 코드 pull
+cd ~/onthetop-ai || exit
 git pull origin main
 
-# 의존성 설치
+# 2. Python 환경 설정
+if ! command -v python3 > /dev/null; then
+  echo "⚠️  Python3 설치 필요"
+  exit 1
+fi
+
+# 3. 가상환경 생성 및 활성화 (최초 1회)
+if [ ! -d "venv" ]; then
+  python3 -m venv venv
+fi
+source venv/bin/activate
+
+# 4. 의존성 설치
+pip install --upgrade pip
 pip install -r requirements.txt
 
-# 환경 변수 설정
-cp .env.production .env
-
-# 서버 실행
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+# 5. FastAPI 실행 (백그라운드 실행 예시)
+pkill -f 'uvicorn'
+nohup uvicorn app.main:app --host 0.0.0.0 --port 8000 > ai.log 2>&1 &
 
 ```
 
@@ -259,9 +258,3 @@ Big Bang 방식 수작업 배포는 프로젝트 초기 단계에서는 빠르�
 
 3. 파이프라인 구축 후 테스트 및 개선
    - 초기 단순 배포 → 점진적 무중단 배포 고도화 예정
-
----
-
-
-
-## (옵션) 추가 자료
