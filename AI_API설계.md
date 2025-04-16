@@ -96,4 +96,44 @@ async def generate_image(req: PromptRequest):
 
 ```
 
-* image name을 난수화 하는 방향도 생각해봐야함 보안 문제로
+
+## 오류 처리 방안 및 예외 사항
+- 유효성 검사(Validation)
+  - `prompt`가 비어 있거나(`""`), `height`와 `width`값이 비정상적으로 큰 경우(예: 8192 이상의 크기)
+  - 반환 코드 및 메세지: 400(Bad Request), 422(Unprocessable Entity), 500(Internal Server Error)
+
+  ### 400(Bad Request))
+  ```python
+  { 
+    "detail" : "Prompt must not be empty."
+  }
+  ```
+  <br/>
+
+  ### 422(Unprocessable Entity))
+  ```python
+  {
+    "error_code" : "INVALID_INPUT"
+    "message" : "Guidance scale cannot be negative."
+  }
+  ```
+  <br/>
+
+  ### 500(Internal Server Error)
+  ```python
+  {
+    "error_code": "S3_UPLOAD_FAILED",
+    "message": "Failed to upload image to S3."
+  }
+  ```
+
+  ## API 버전 관리(Versioning)
+  - 변경 가능성: 추후 API 응답 구조 또는 파라미터가 변경될 가능성이 있다면, 버전 관리를 고려해볼 수 있다.
+    - 예: `/v1/generate`, `/v2/generate`와 같이 엔드포인트 버전 표기
+  - 이때 명세서에도 **버전별 변경점(Change Log)**과 마이그레이션 가이드를 첨부하면 사용자에게 도움이 된다.
+
+  ## 고려사항
+  1. 이미지 파일명 규칙
+      - 예) UUID 등을 사용해 난수화
+      - 타임스탬프, 혹은 “유저ID_날짜_랜덤” 형태로 정하는 방안
+      - 문서에 예시로 들어두면 협업 시 편리
