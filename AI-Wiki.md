@@ -26,3 +26,6 @@
 단계 2 : [모델 추론 성능 최적화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_모델-성능-지표)
 <br/>
 단계 3 : [서비스 아키텍처 모듈화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_서비스-아키텍처-모듈화)
+
+## PL 미팅 회의록
+[PL 미팅 회의록](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-PL-미팅-회의록)
