@@ -1,3 +1,5 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
+
 # 서비스 아키텍처 모듈화
 
 ## 모듈화 적용 후 새롭게 설계된 서비스 아키텍처 다이어그램
