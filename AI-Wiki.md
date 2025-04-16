@@ -17,8 +17,12 @@
 | 04/14 | [DeepSeek Janus pro 7b 성능 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/25-04-14_AI) |
 | 04/15 | [API 설계](#API-설계) |
 
+<br />
+
 ## RestAPI
 [RestAPI](https://docs.google.com/spreadsheets/d/1MIolfJLIqsTWXZxjhpRE-FvihMt-uVgTORCnmG0CvYc/edit?gid=1878554884#gid=1878554884)
+
+<br />
 
 ## API 설계
 단계 1 : [모델 API 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_API설계)
@@ -26,6 +30,8 @@
 단계 2 : [모델 추론 성능 최적화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_모델-성능-지표)
 <br/>
 단계 3 : [서비스 아키텍처 모듈화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_서비스-아키텍처-모듈화)
+
+<br />
 
 ## PL 미팅 회의록
 [PL 미팅 회의록](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-PL-미팅-회의록)
