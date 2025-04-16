@@ -203,10 +203,7 @@ Big Bang 배포는 전체 시스템(프론트엔드, 백엔드, AI 서버 등)�
 |------|------|
 | EC2 인스턴스 | t2.micro / t3.small |
 | OS | Amazon Linux 2 / Ubuntu 20.04 |
-| 빌드 경로 |
-  - FE: `/home/ec2-user/onthetop-frontend`  
-  - BE: `/home/ec2-user/onthetop-backend`  
-  - AI: `/home/ec2-user/onthetop-ai` |
+| 빌드 경로 | - FE: `/home/ec2-user/onthetop-frontend`<br>- BE: `/home/ec2-user/onthetop-backend`<br>- AI: `/home/ec2-user/onthetop-ai` |
 | 실행 포트 | 3000(FE 개발용), 8080(BE), 8000(AI) |
 | 빌드 방식 | 각 EC2 내부에서 직접 빌드 수행 |
 | 배포 방법 | 수작업 CLI + Shell Script |
