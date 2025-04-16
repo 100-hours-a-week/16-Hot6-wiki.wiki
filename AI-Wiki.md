@@ -1,4 +1,4 @@
-# 프로젝트 이름 AI Wiki
+# OTT(On The Top) AI Wiki
 
 ### [서비스 바로가기](여기에_서비스_URL_삽입)
 [AI Repository](여기에_인공지능_레포_URL_삽입)
