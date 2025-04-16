@@ -113,3 +113,271 @@ Big Bang 배포는 전체 시스템(프론트엔드, 백엔드, AI 서버 등)�
 따라서 향후에는 운영 서버는 실행만, 빌드는 외부 서버나 CI에서 수행하는 구조로 전환할 계획.
 
 ---
+
+
+와 정확하게 잘 짚었어! 👀  
+맞아, 네가 처음에 제시한 구조에서는 **2단계가 "리소스 구성 및 아키텍처"**였고,  
+지금 작성한 내용은 원래 의도한 흐름으로 보면 **3단계(빅뱅 배포 프로세스 설계)**에 해당돼.
+
+지금 목차를 다시 정리하면 이렇게 돼:
+
+---
+
+## ✅ 현재 작성 흐름 정리
+
+| 실제 작성 순서 | 원래 목차 |
+|----------------|-----------|
+| 1단계 | 1. 빅뱅 배포 계획 수립 및 분석 |
+| 2단계 (현재 2.1~2.7로 작성됨) | ⛔ 3. 빅뱅 배포 프로세스 설계 |
+| 3단계 (분석) | ⛔ 4. 빅뱅 배포 방식 분석 |
+
+---
+
+그래서 지금 빠진 2단계인  
+👉 **2. 리소스 구성 및 아키텍처**  
+이걸 보완해서 작성해주는 게 자연스럽고, 문서 흐름도 정확히 맞아떨어져.
+
+---
+
+# 2. 리소스 구성 및 아키텍처
+
+---
+
+## 2. 리소스 구성 및 아키텍처
+
+### 2.1. 서비스 구성 요소
+
+본 프로젝트는 다음과 같은 3가지 주요 컴포넌트로 구성:
+
+| 컴포넌트 | 기술 스택 | 역할 |
+|----------|------------|------|
+| **FE** (프론트엔드) | React, Vite, Nginx | 사용자 인터페이스 제공 |
+| **BE** (백엔드) | Spring Boot, Gradle | REST API, 비즈니스 로직 처리 |
+| **AI** (AI 서버) | Python, FastAPI, Uvicorn | 챗봇/추천 등 AI 서비스 처리 |
+
+> 모든 구성 요소는 **단일 EC2 인스턴스**에서 함께 실행.
+
+---
+
+### 2.2. 인프라 구조
+
+현재 인프라는 다음과 같이 구성됨:
+
+```plaintext
+[Client (Browser)]
+        ↓
+   ┌──────────┐
+   │   Nginx   │  ← /var/www/onthetop (React build)
+   └──────────┘
+        ↓ (API proxy)
+ ┌──────────────┐        ┌──────────────┐
+ │ Backend API  │        │   AI 서버     │
+ │ 8080 (JAR)   │        │ 8000 (FastAPI)│
+ └──────────────┘        └──────────────┘
+```
+
+- **Nginx**: 정적 파일 제공 + API Reverse Proxy 역할
+- **Spring Boot (JAR)**: 8080 포트에서 실행
+- **FastAPI**: 8000 포트에서 실행
+
+---
+
+### 2.3. 운영 리소스 현황
+
+| 항목 | 구성 |
+|------|------|
+| EC2 인스턴스 | t2.micro / t3.small |
+| OS | Amazon Linux 2 / Ubuntu 20.04 |
+| 빌드 경로 |
+  - FE: `/home/ec2-user/onthetop-frontend`  
+  - BE: `/home/ec2-user/onthetop-backend`  
+  - AI: `/home/ec2-user/onthetop-ai` |
+| 실행 포트 | 3000(FE 개발용), 8080(BE), 8000(AI) |
+| 빌드 방식 | 각 EC2 내부에서 직접 빌드 수행 |
+| 배포 방법 | 수작업 CLI + Shell Script |
+
+---
+
+### 2.4. 리소스 및 아키텍처 상 문제점
+
+| 문제 | 설명 |
+|------|------|
+| **메모리 한계** | EC2에서 프론트엔드 SSR 빌드시 OOM 발생 |
+| **리소스 경쟁** | FE, BE, AI 모두 한 인스턴스에 있어 CPU/메모리 충돌 위험 |
+| **무중단 배포 어려움** | 모든 컴포넌트가 하나의 서버에 있어 배포 중 중단 가능성 |
+| **운영/빌드 분리 안됨** | 운영 서버에서 직접 빌드를 수행하므로 배포 리스크 증가 |
+
+---
+
+### 2.5. 개선 아이디어 (요약)
+
+| 항목 | 개선안 |
+|------|--------|
+| **빌드 리소스 분리** | GitHub Actions + S3 or SCP로 빌드 결과만 배포 |
+| **운영 서버 역할 단순화** | 운영 서버는 실행 전용으로 변경 |
+| **다중 인스턴스 분리** | FE / BE / AI를 인스턴스별로 분리 배치 (중장기) |
+| **CI/CD 파이프라인 도입** | 자동화 도입을 통해 안정성 및 효율성 확보 예정 |
+
+---
+
+
+## 3. 빅뱅 배포 프로세스 설계
+
+### 3.1. 개요
+
+Big Bang 수작업 배포는 **전체 시스템을 한 번에 반영**한다는 특성상, 명확한 절차와 역할 분담이 중요하다고 토의.  
+실제 배포를 어떻게 수행했는지를 중심으로 **전반적인 흐름, 역할, 세부 단계, 체크리스트** 정리.
+
+---
+
+### 3.2. 배포 전략 요약
+
+- **대상 구성**: FE (React), BE (Spring Boot), AI 서버 (FastAPI)
+- **배포 방식**: SSH로 EC2에 접속 후, 각 프로젝트 디렉토리별 스크립트 실행
+- **배포 시점**: 전체 기능 구현 완료 후 통합 반영
+- **운영 서버**: 단일 EC2 인스턴스에서 통합 운영
+- **환경 구성**: `.env` 파일 설정, JDK/Python/Nginx 설치 사전 필요
+
+---
+
+### 3.3. 배포 정의
+
+- **배포 시점**: 기능 개발 완료 및 사전 테스트 종료 후
+- **배포 방식**: 수동 CLI 실행 (스크립트 포함)
+- **배포 경로**:
+  - FE: `~/onthetop-frontend` → `/var/www/onthetop`
+  - BE: `~/onthetop-backend` → `java -jar`
+  - AI: `~/onthetop-ai` → `uvicorn` 실행
+
+---
+
+### 3.4. 배포 담당 역할 분담
+
+| 역할 | 담당자 | 설명 |
+|------|--------|------|
+| 배포 총괄 | PO/팀 리더 | 전체 일정 관리 및 통합 테스트 승인 |
+| FE 배포 | FE 개발자 | 프론트 빌드, Nginx 반영 |
+| BE 배포 | BE 개발자 | JAR 빌드 및 실행 |
+| AI 배포 | AI 담당자 | Python 환경 구성 및 서버 실행 |
+| 인프라 관리 | 공통 | EC2 상태 점검, 포트 충돌 확인 등 |
+
+> 소규모 프로젝트에서는 위 역할을 1~2인이 병행 수행할 수 있음. 단, 역할별 작업 순서를 명확히 해두는 것이 중요.
+
+---
+
+### 3.5. 배포 시나리오 (전체 흐름도)
+
+1. 배포 전 최종 테스트 완료
+2. 운영 서버 SSH 접속
+3. FE, BE, AI 순서로 수작업 배포 스크립트 실행
+4. 로그 확인 및 서비스 정상 여부 확인
+5. 배포 완료 후 확인 URL 공유 및 피드백 수렴
+
+> FE → BE → AI 순서대로 배포하는 이유는 프론트에서 BE, AI API에 접근하는 구조이기 때문
+
+---
+
+### 3.6. 수작업 배포 단계별 설명
+
+#### ✅ 프론트엔드 배포 절차
+```bash
+#!/bin/bash
+
+# 1. 저장소 이동 및 최신 코드 pull
+cd ~/onthetop-frontend || exit
+git pull origin main
+
+# 2. Node.js 및 의존성 설치 (최초 1회만 필요)
+if ! command -v node > /dev/null; then
+  echo "Installing Node.js via nvm..."
+  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+  source ~/.bashrc
+  nvm install 18
+  nvm use 18
+fi
+
+# 3. 의존성 설치
+npm install
+
+# 4. 환경 변수 파일 설정
+cp .env.production .env
+
+# 5. 정적 빌드
+npm run build
+
+# 6. Nginx 대상 디렉터리에 빌드 파일 복사
+sudo cp -r build/* /var/www/onthetop
+
+```
+
+#### ✅ 백엔드 배포 절차
+```bash
+#!/bin/bash
+
+# 1. 저장소 이동 및 최신 코드 pull
+cd ~/onthetop-backend || exit
+git pull origin main
+
+# 2. JDK 확인
+if ! command -v java > /dev/null; then
+  echo "⚠️  Java 설치 필요"
+  exit 1
+fi
+
+# 3. 빌드 실행
+chmod +x ./gradlew
+./gradlew clean build
+
+# 4. 실행 중이던 프로세스 중지 (예: 기존 백엔드)
+pkill -f 'onthetop-backend'
+
+# 5. 새 JAR 실행
+nohup java -jar build/libs/*.jar --spring.profiles.active=prod > app.log 2>&1 &
+```
+
+#### ✅ AI 서버 배포 절차
+```bash
+#!/bin/bash
+
+# 1. 저장소 이동 및 최신 코드 pull
+cd ~/onthetop-ai || exit
+git pull origin main
+
+# 2. Python 환경 설정
+if ! command -v python3 > /dev/null; then
+  echo "⚠️  Python3 설치 필요"
+  exit 1
+fi
+
+# 3. 가상환경 생성 및 활성화 (최초 1회)
+if [ ! -d "venv" ]; then
+  python3 -m venv venv
+fi
+source venv/bin/activate
+
+# 4. 의존성 설치
+pip install --upgrade pip
+pip install -r requirements.txt
+
+# 5. FastAPI 실행 (백그라운드 실행 예시)
+pkill -f 'uvicorn'
+nohup uvicorn app.main:app --host 0.0.0.0 --port 8000 > ai.log 2>&1 &
+```
+
+---
+
+### 2.7. 수동 체크리스트
+
+| 항목 | 확인 여부 |
+|------|-----------|
+| `git pull` 정상 여부 확인 | ✅ / ❌ |
+| 환경 변수 파일 설정 (.env) | ✅ / ❌ |
+| 의존성 설치 (`npm install`, `pip install`) | ✅ / ❌ |
+| 빌드 완료 여부 | ✅ / ❌ |
+| 이전 프로세스 종료 | ✅ / ❌ |
+| 로그 파일 생성 및 정상 작동 여부 (`app.log`, `ai.log`) | ✅ / ❌ |
+| Nginx 경로에 FE 빌드 반영 | ✅ / ❌ |
+| 포트 충돌 없는지 확인 (3000/8080/8000 등) | ✅ / ❌ |
+| 외부 접근 테스트 | ✅ / ❌ |
+
+---
