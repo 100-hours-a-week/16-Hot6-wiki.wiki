@@ -190,6 +190,76 @@ CI는 다음과 같은 방식으로 위 문제들을 해소해줍니다.
 
 ## CI 파이프라인 아키텍처 다이어그램
 
+### 브랜치 전략
+
+#### 비교 분석
+
+| 전략         | 특징                                                 | 장점                                       | 단점                                             |
+|--------------|------------------------------------------------------|--------------------------------------------|--------------------------------------------------|
+| GitHub Flow  | `main` 브랜치 기준으로 feature → PR → merge 방식    | 간단하고 빠름                               | 운영 코드와 개발 코드 분리가 어려움             |
+| Git Flow     | `main`, `develop`, `feature`, `release`, `hotfix` 구분 | 명확한 역할 분담, 안정적인 릴리즈 관리 가능 | 브랜치가 많아지고 관리가 복잡해질 수 있음       |
+| 현재 전략     | `main`, `dev`, `feat/*`, `hotfix/*`로 구성          | 단순성과 안전성 절충, CI/CD 흐름과 맞음     | 브랜치 병합 규칙을 초기에 명확히 해야 함         |
+
+**GitHub Flow를 단독으로 사용하지 않은 이유**  
+→ 기능 개발과 운영 코드의 분리가 어렵고, 긴급 수정 대응에도 제약이 있기 때문.
+
+**Git Flow 전체를 도입하지 않은 이유**  
+→ `release` 브랜치까지 운용하는 구조는 팀 규모나 프로젝트 단계에 비해 과도하게 복잡하다고 판단.
+
+**현재 전략을 채택한 이유**  
+→ `GitHub Flow`의 간결함과 `Git Flow`의 안정성을 절충하여, 운영과 개발 모두를 유연하게 관리할 수 있기 때문.
+
+#### 기본 구조
+
+
+이 프로젝트에서는 다음과 같은 브랜치 전략을 사용합니다.
+
+| 브랜치        | 용도                                                              |
+|---------------|-------------------------------------------------------------------|
+| `main`        | 운영용 브랜치. 항상 배포 가능한 안정 상태를 유지합니다.           |
+| `dev`         | 개발 통합 브랜치. 여러 기능을 병합하여 테스트하는 공간입니다.     |
+| `feat/*`      | 기능 단위 작업 브랜치. 단일 기능 개발을 위한 브랜치입니다.        |
+| `hotfix/*`    | 운영 중 긴급 수정 브랜치. `main`에 바로 반영되며 이후 `dev`에 병합됩니다. |
+
+##### 브랜치 흐름도
+
+```
+[feat/기능A] → [dev] → [main]
+```
+
+- 기능 개발은 `feat/*` 브랜치에서 시작됩니다.
+- 기능이 완료되면 `dev` 브랜치에 병합되어 통합 테스트를 진행합니다.
+- `dev` 브랜치가 충분히 안정적일 경우 `main`에 병합하여 배포합니다.
+
+```
+[hotfix/버그수정] → [main] → [dev]
+```
+
+- 운영 중 발생한 긴급 이슈는 `hotfix/*` 브랜치에서 빠르게 수정하여 `main`에 먼저 반영합니다.
+- 이후 `main` 브랜치의 변경사항을 `dev`에 병합하여 일관성을 유지합니다.
+
+#### 왜 이러한 전략을 사용했는가?
+
+프로젝트 초기에는 단순한 GitHub Flow만으로 충분했지만, 다음과 같은 요구사항이 추가되면서 전략을 확장할 필요가 있었습니다:
+
+- **개발 중인 기능과 운영 코드의 분리 필요**  
+  `main`과 `dev` 브랜치를 구분함으로써, 배포 가능한 안정 코드와 통합 개발 코드를 나눌 수 있습니다.
+
+- **기능별 분리 작업 및 병렬 진행**  
+  `feat/*` 브랜치를 통해 팀원들이 동시에 여러 기능을 개발하고, 독립적으로 코드 리뷰를 받을 수 있습니다.
+
+- **긴급한 운영 이슈 대응**  
+  `hotfix/*` 브랜치를 통해 기능 개발 진행과 무관하게 빠르게 `main`에 반영하고, 이후 `dev`에도 되돌려 병합함으로써 코드 이력의 일관성을 유지할 수 있습니다.
+
+- **풀리퀘스트 기준 병합 구조 정립**  
+  - `feat/*` → `dev`: 기능 개발 완료 후 병합  
+  - `dev` → `main`: 릴리즈 시 병합  
+  - `hotfix/*` → `main` → `dev`: 운영 긴급 수정 후 병합
+
+#### 결론
+
+이 전략은 GitHub Flow의 간결함과 Git Flow의 안전성을 절충한 구조로, 기능 개발의 유연성과 운영 안정성, 긴급 대응력을 모두 확보할 수 있는 실용적인 브랜치 전략입니다.
+
 ### CI 파이프라인 다이어그램
 
 ![image](https://github.com/user-attachments/assets/faf8d2c7-a98a-4ec0-a217-458cd43c47bb)
@@ -251,6 +321,8 @@ CI는 다음과 같은 방식으로 위 문제들을 해소해줍니다.
 
 ### Frontend
 
+Github Actions
+
 ```yaml
 name: Frontend CI
 
@@ -280,6 +352,31 @@ jobs:
         with:
           name: frontend-build
           path: build/
+```
+
+다운로드 및 전송
+```bash
+scp -i ~/.ssh/your-key.pem frontend-build.zip your-user@your-fe-server:/home/ubuntu/onthetop-frontend
+```
+
+배포
+
+```bash
+#!/bin/bash
+
+# 1. 아티팩트 압축 해제
+unzip -o frontend-build.zip -d frontend-build
+
+# 2. 환경 변수 설정
+cp .env.production .env
+
+# 3. 정적 파일을 Nginx 서비스 디렉토리에 복사
+sudo rm -rf /var/www/onthetop/*
+sudo cp -r frontend-build/* /var/www/onthetop/
+
+# 4. 권한 설정 및 Nginx 재시작 (필요시)
+# sudo chown -R www-data:www-data /var/www/onthetop
+# sudo systemctl restart nginx
 ```
 
 ### Backend
@@ -319,6 +416,26 @@ jobs:
         with:
           name: backend-jar
           path: build/libs/*.jar
+```
+
+다운로드 및 전송
+```bash
+scp -i ~/.ssh/your-key.pem backend-jar.zip your-user@your-be-server:/home/ubuntu/onthetop-backend
+```
+
+배포
+
+```bash
+#!/bin/bash
+
+# 1. 아티팩트 압축 해제
+unzip -o backend-jar.zip -d backend-jar
+
+# 2. 실행 중인 백엔드 종료
+pkill -f 'onthetop-backend'
+
+# 3. JAR 실행 (Spring profile 설정 포함)
+nohup java -jar backend-jar/*.jar --spring.profiles.active=prod > app.log 2>&1 &
 ```
 
 ### AI
@@ -367,4 +484,32 @@ jobs:
         with:
           name: ai-server
           path: artifact/
+```
+
+다운로드 및 전송
+```bash
+scp -i ~/.ssh/your-key.pem ai-server.zip your-user@your-ai-server:/home/ubuntu/onthetop-ai
+```
+
+배포
+
+```bash
+#!/bin/bash
+
+# 1. 기존 서버 종료
+pkill -f 'ai_app'
+
+# 2. 아티팩트 압축 해제
+unzip -o ai-server.zip -d ai-server
+
+# 3. 가상환경 또는 pip로 의존성 설치
+cd ai-server || exit
+
+python3 -m venv venv
+source venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+
+# 4. 서버 실행
+nohup python3 main.py > app.log 2>&1 &
 ```
