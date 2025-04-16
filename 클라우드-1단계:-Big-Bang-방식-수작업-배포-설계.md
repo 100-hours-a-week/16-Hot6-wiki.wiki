@@ -187,18 +187,7 @@ Big Bang 배포는 전체 시스템(프론트엔드, 백엔드, AI 서버 등)�
 현재 인프라는 다음과 같이 구성됨:
 
 
-```plaintext
-[Client (Browser)]
-        ↓
-   ┌──────────┐
-   │   Nginx   │  ← /var/www/onthetop (React build)
-   └──────────┘
-        ↓ (API proxy)
- ┌──────────────┐        ┌──────────────┐
- │ Backend API  │        │   AI 서버     │
- │ 8080 (JAR)   │        │ 8000 (FastAPI)│
- └──────────────┘        └──────────────┘
-```
+![image](https://github.com/user-attachments/assets/79e05a9d-46e8-48b8-a32c-5bc4c6bf46f1)
 
 - **Nginx**: 정적 파일 제공 + API Reverse Proxy 역할
 - **Spring Boot (JAR)**: 8080 포트에서 실행
