@@ -313,7 +313,7 @@ async def generate_image(req: PromptRequest):
             
               ```json
               {
-                v
+                "status": "doen",
                 "initial_image_url": "https://bucket.s3.amazonaws.com/images/12.png",
                 "processed_image_url": "https://bucket.s3.amazonaws.com/images/123.png",
                 "마우스": [
