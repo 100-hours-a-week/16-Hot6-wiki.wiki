@@ -229,8 +229,44 @@ async def generate_image(req: PromptRequest):
 
               ```json
               {
-                "status": "done",
-                "image_url": "https://bucket.s3.amazonaws.com/images/xyz123.png"
+                "status": "doen",
+                "initial_image_url": "https://bucket.s3.amazonaws.com/images/12.png",
+                "processed_image_url": "https://bucket.s3.amazonaws.com/images/123.png",
+                "마우스": [
+                    {
+                    "title": "shopping mall title",
+                    "price": "21990원",
+                    "mall": "네이버",
+                    "category3": "마우스",
+                    "category4": "유선마우스",
+                    "link": "https://search.shopping.naver.com/catalog/...",
+                    "image": "https://... .jpg"
+                    },
+                    {
+                    ...
+                    },
+                    {
+                    ...
+                    }
+                ],
+                "item 2": [
+                    {
+                    "title": "shopping mall item title",
+                    "price": "N원",
+                    "mall": "mall name",
+                    "category3": "하위 카테고리2",
+                    "category4": "하위 카테고리1",
+                    "link": "shopping mall link",
+                    "image": "item image url"
+                    },
+                    {
+                    ...
+                    },
+                    {
+                    ...
+                    }
+                ],
+                ...
               }
               ```
           - 장단점
@@ -277,8 +313,44 @@ async def generate_image(req: PromptRequest):
             
               ```json
               {
-                "status": "done",
-                "image_url": "https://bucket.s3.amazonaws.com/images/xyz123.png"
+                v
+                "initial_image_url": "https://bucket.s3.amazonaws.com/images/12.png",
+                "processed_image_url": "https://bucket.s3.amazonaws.com/images/123.png",
+                "마우스": [
+                    {
+                    "title": "shopping mall title",
+                    "price": "21990원",
+                    "mall": "네이버",
+                    "category3": "마우스",
+                    "category4": "유선마우스",
+                    "link": "https://search.shopping.naver.com/catalog/...",
+                    "image": "https://... .jpg"
+                    },
+                    {
+                    ...
+                    },
+                    {
+                    ...
+                    }
+                ],
+                "item 2": [
+                    {
+                    "title": "shopping mall item title",
+                    "price": "N원",
+                    "mall": "mall name",
+                    "category3": "하위 카테고리2",
+                    "category4": "하위 카테고리1",
+                    "link": "shopping mall link",
+                    "image": "item image url"
+                    },
+                    {
+                    ...
+                    },
+                    {
+                    ...
+                    }
+                ],
+                ...
               }
               ```
           - 장단점
