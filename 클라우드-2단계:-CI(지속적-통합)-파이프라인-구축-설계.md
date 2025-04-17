@@ -262,11 +262,11 @@ CI는 다음과 같은 방식으로 위 문제들을 해소해줍니다.
 
 ### CI 파이프라인 다이어그램
 
-![image](https://github.com/user-attachments/assets/faf8d2c7-a98a-4ec0-a217-458cd43c47bb)
+![image](https://github.com/user-attachments/assets/9817d1f7-ace6-4ca0-8e5e-f94ef8644d85)
 
 ### 아키텍처 다이어그램
 
-![image](https://github.com/user-attachments/assets/6a395c2a-2ed1-4f4a-b99c-b022c24a462a)
+![image](https://github.com/user-attachments/assets/dd1beac5-83eb-4f28-97e0-40d4dfc4247b)
 
 ## 파이프라인 구성 명세
 
@@ -276,15 +276,16 @@ CI는 다음과 같은 방식으로 위 문제들을 해소해줍니다.
 |------------------|------|
 | **빌드 도구**       | `npm` |
 | **산출물**         | `build/` 디렉터리 (정적 파일) |
-| **CI 단계 작업**   | 의존성 설치, 빌드, artifact 업로드 |
+| **CI 단계 작업**   | 유닛 테스트, 정적 빌드, artifact 업로드 |
 | **테스트 방법**      | `npm test -- --watchAll=false` (Jest 기반 유닛 테스트) |
 | **CD 방식**       | 수동 복사 후 GCE에서 Nginx에 연동 |
 | **Artifact 위치** | GitHub Actions Artifact |
+| **추가 사항**      | `feat/*` push 시 [no-ci] 커밋으로 테스트 생략 가능, PR 시 유닛 테스트 필수 |
 
-[Push] → [npm install] 
-        → [npm test] 
-        → [npm run build] 
-        → [build/ 디렉터리 Artifact 업로드]
+[Push] → (조건: no [no-ci]) → [npm install]  
+      → [npm test]  
+      → [npm run build]  
+      → [build/ 디렉터리 Artifact 업로드]
 
 ### Backend
 
@@ -292,30 +293,33 @@ CI는 다음과 같은 방식으로 위 문제들을 해소해줍니다.
 |------------------|------|
 | **빌드 도구**       | `Gradle` |
 | **산출물**         | `.jar` 파일 |
-| **CI 단계 작업**   | Gradle 빌드, 테스트, JAR 생성 및 업로드 |
-| **테스트 방법**      | `./gradlew test` (Spring 기반 유닛 및 통합 테스트) |
+| **CI 단계 작업**   | 유닛/통합 테스트, Gradle 빌드, artifact 업로드 |
+| **테스트 방법**      | `./gradlew test`, `./gradlew integrationTest` (Spring 기반) |
 | **CD 방식**       | 수동으로 JAR 파일을 서버에 전송하여 실행 |
 | **환경변수 주입**   | `SPRING_PROFILES_ACTIVE`, DB credentials 등 |
 | **Artifact 위치** | GitHub Actions Artifact |
+| **추가 사항**      | 통합 테스트는 `feat → dev`, `hotfix → main`에서는 백그라운드로 실행됨 |
 
-[Push] → [./gradlew test] 
-        → [./gradlew build] 
-        → [build/libs/*.jar Artifact 업로드]
+[Push] → (조건: no [no-ci]) → [./gradlew test]  
+      → [./gradlew build]  
+      → [build/libs/*.jar Artifact 업로드]
 
 ### AI
+
 
 | 항목            | 내용 |
 |------------------|------|
 | **빌드 도구**       | 없음 |
-| **산출물**         | `.py` 소스, 모델 파일, `requirements.txt` |
-| **CI 단계 작업**   | 소스 코드 패키징, 의존성 확인, artifact 업로드 |
-| **테스트 방법**      | `pytest`를 통한 유닛 테스트 |
+| **산출물**         | `.py` 소스, `requirements.txt`, 모델 파일 등 |
+| **CI 단계 작업**   | 유닛 테스트, 의존성 검증, 소스 패키징 및 artifact 업로드 |
+| **테스트 방법**      | `pytest` 기반 유닛 테스트 및 (선택적) 통합 테스트 |
 | **CD 방식**       | 수동 복사 후 서버에서 FastAPI 실행 |
 | **Artifact 위치** | GitHub Actions Artifact |
+| **추가 사항**      | 통합 테스트는 `feat → dev`, `hotfix → main`에서는 백그라운드로 실행됨 |
 
-[Push] → [pytest 실행] 
-        → [requirements.txt + 소스 패키징] 
-        → [artifact/ 디렉터리 업로드]
+[Push] → (조건: no [no-ci]) → [pytest 실행]  
+      → [requirements.txt + 소스 패키징]  
+      → [artifact/ 디렉터리 업로드]
 
 ## 설정 및 스크립트 명세
 
@@ -455,17 +459,28 @@ sudo cp -r frontend-build/* /var/www/onthetop/
 
 ### Backend
 
+Github Actions
+
 ```yaml
-name: Backend CI
+name: Backend CI/CD
 
 on:
   push:
-    branches: [main, dev]
+    branches:
+      - 'feat/**'
+      - 'hotfix/**'
+  pull_request:
+    branches:
+      - dev
+      - main
 
 jobs:
-  build:
+  unit-test-on-push:
+    if: |
+      github.event_name == 'push' &&
+      !contains(github.event.head_commit.message, '[no-ci]')
+    name: Backend Unit Test on feat/* push
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -482,6 +497,93 @@ jobs:
       - name: Run unit tests
         run: ./gradlew test
 
+      - name: Notify Failure
+        if: failure()
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          message: |
+            ❌ [feat/* push] 백엔드 유닛 테스트 실패!
+            브랜치: ${{ github.ref_name }}
+            [자세히 보기](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+  pr-workflow:
+    if: github.event_name == 'pull_request'
+    name: Backend Pull Request CI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Set up JDK
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x ./gradlew
+
+      - name: Run unit tests
+        run: ./gradlew test
+
+      - name: Notify Failure - Unit Test
+        if: failure()
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          message: |
+            ❌ [PR] 백엔드 유닛 테스트 실패!
+            브랜치: ${{ github.head_ref }} → ${{ github.base_ref }}
+            [자세히 보기](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+      - name: Run Integration Test (only dev → main)
+        if: github.base_ref == 'main' && github.head_ref == 'dev'
+        run: ./gradlew integrationTest
+
+      - name: Run Integration Test (background for feat → dev or hotfix → main)
+        if: github.base_ref == 'dev' || (startsWith(github.head_ref, 'hotfix/') && github.base_ref == 'main')
+        continue-on-error: true
+        run: ./gradlew integrationTest
+
+      - name: Notify Integration Test Failure (background)
+        if: failure() && (github.base_ref == 'dev' || startsWith(github.head_ref, 'hotfix/'))
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          message: |
+            ⚠️ [PR] 백엔드 통합 테스트 실패 (백그라운드)
+            브랜치: ${{ github.head_ref }} → ${{ github.base_ref }}
+            [자세히 보기](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+      - name: Notify Success
+        if: success() && github.base_ref == 'main'
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          message: |
+            ✅ 모든 백엔드 테스트 통과! 이제 머지 가능합니다.
+            브랜치: ${{ github.head_ref }} → ${{ github.base_ref }}
+            [자세히 보기](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+  build-artifact:
+    if: github.base_ref == 'main' || github.base_ref == 'dev'
+    name: Build Backend and Upload Artifact
+    runs-on: ubuntu-latest
+    needs: pr-workflow
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Set up JDK
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x ./gradlew
+
       - name: Build with Gradle
         run: ./gradlew clean build
 
@@ -490,7 +592,6 @@ jobs:
         with:
           name: backend-jar
           path: build/libs/*.jar
-```
 
 다운로드 및 전송
 ```bash
@@ -514,17 +615,29 @@ nohup java -jar backend-jar/*.jar --spring.profiles.active=prod > app.log 2>&1 &
 
 ### AI
 
+Github Actions
+
 ```yaml
-name: AI Server CI
+
+name: AI Server CI/CD
 
 on:
   push:
-    branches: [main, dev]
+    branches:
+      - 'feat/**'
+      - 'hotfix/**'
+  pull_request:
+    branches:
+      - dev
+      - main
 
 jobs:
-  build:
+  unit-test-on-push:
+    if: |
+      github.event_name == 'push' &&
+      !contains(github.event.head_commit.message, '[no-ci]')
+    name: AI Unit Test on feat/* push
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout source code
         uses: actions/checkout@v3
@@ -547,6 +660,100 @@ jobs:
             echo "No test directory found. Skipping tests."
           fi
 
+      - name: Notify Failure
+        if: failure()
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          message: |
+            ❌ [feat/* push] AI 유닛 테스트 실패!
+            브랜치: ${{ github.ref_name }}
+            [자세히 보기](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+  pr-workflow:
+    if: github.event_name == 'pull_request'
+    name: AI Pull Request CI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: |
+          if [ -d "tests" ]; then
+            pytest tests
+          else
+            echo "No test directory found. Skipping tests."
+          fi
+
+      - name: Notify Failure - Unit Test
+        if: failure()
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          message: |
+            ❌ [PR] AI 유닛 테스트 실패!
+            브랜치: ${{ github.head_ref }} → ${{ github.base_ref }}
+            [자세히 보기](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+      - name: Run Integration Test (only dev → main)
+        if: github.base_ref == 'main' && github.head_ref == 'dev'
+        run: pytest integration_tests || echo "No integration tests."
+
+      - name: Run Integration Test (background for feat → dev or hotfix → main)
+        if: github.base_ref == 'dev' || (startsWith(github.head_ref, 'hotfix/') && github.base_ref == 'main')
+        continue-on-error: true
+        run: pytest integration_tests || echo "No integration tests."
+
+      - name: Notify Integration Test Failure (background)
+        if: failure() && (github.base_ref == 'dev' || startsWith(github.head_ref, 'hotfix/'))
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          message: |
+            ⚠️ [PR] AI 통합 테스트 실패 (백그라운드)
+            브랜치: ${{ github.head_ref }} → ${{ github.base_ref }}
+            [자세히 보기](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+      - name: Notify Success
+        if: success() && github.base_ref == 'main'
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          message: |
+            ✅ 모든 AI 테스트 통과! 이제 머지 가능합니다.
+            브랜치: ${{ github.head_ref }} → ${{ github.base_ref }}
+            [자세히 보기](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+  package-artifact:
+    if: github.base_ref == 'main' || github.base_ref == 'dev'
+    name: Package AI Application
+    runs-on: ubuntu-latest
+    needs: pr-workflow
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
       - name: Package AI application
         run: |
           mkdir -p artifact
@@ -558,7 +765,6 @@ jobs:
         with:
           name: ai-server
           path: artifact/
-```
 
 다운로드 및 전송
 ```bash
