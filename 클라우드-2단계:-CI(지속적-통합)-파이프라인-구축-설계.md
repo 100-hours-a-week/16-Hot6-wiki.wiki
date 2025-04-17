@@ -266,7 +266,9 @@ CI는 다음과 같은 방식으로 위 문제들을 해소해줍니다.
 
 ### 아키텍처 다이어그램
 
-![image](https://github.com/user-attachments/assets/dd1beac5-83eb-4f28-97e0-40d4dfc4247b)
+![image](https://github.com/user-attachments/assets/cfb79894-733a-4e1f-8843-d7d71f0e33f8)
+
+[왜 Nginx를 사용하나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-nginx%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EB%82%98%EC%9A%94)
 
 ## 파이프라인 구성 명세
 
