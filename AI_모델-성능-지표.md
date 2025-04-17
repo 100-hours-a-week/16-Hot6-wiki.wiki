@@ -213,3 +213,35 @@ The following part of your input was truncated because `max_sequence_length` is 
 
 * 토큰 수 초과로 제대로 된 이미지 생성이 안되었을 수 있음
 
+# 적용할 최적화 기법의 구체적 계획
+
+### LoRA를 이용한 Fine-Tuning
+이미 다른 개발자들이 Fine Tuning한 LoRA들을 이용해 성능 테스트를 해본다.
+
+[1. Desk topview](https://civitai.com/models/593123?modelVersionId=662442)<br/>
+- Base Model: Stable Diffusion XL 1.0
+- File Size: 217.88 MB
+- Example Image<br/>
+  ![image](https://github.com/user-attachments/assets/8dddfccd-055b-42c4-897c-e569951c9eb1)
+
+[2. 3D Office LoRA](https://civitai.com/models/1378780/3d-office)<br/>
+- Base Model: Stable Diffusion XL 1.0
+- File Size: 217.87 MB
+- Note: 3D 기능은 필요없으므로 Trigger Words에서 `3D 0ff1c3`를 제거, 그외 필요하지 않은 부분을 prompt에서 제거하여 사용
+- Example Image<br/>
+  ![image](https://github.com/user-attachments/assets/aa535188-3f10-4fce-b455-b8fd20f07af5)
+
+### 서비스에 적합한 사진들을 많이 뽑아내어 증류후 서비스에 적합한 LoRA로 Fine-Tuning
+
+1. ChatGPT-4o를 이용해 다양한 Desk에 대한 이미지 확보
+2. 앞서 소개한 LoRA를 이용해 서비스에 적합한 다양한 이미지 확보
+
+### 모델 양자화
+
+1. 모델 양자화를 통해 모델 연산량을 줄인다.
+
+# 최적화 적용 후의 기대 성능 지표
+
+1. 우리의 서비스는 만족도가 우선이므로 해당 서비스로 만족도를 확보하는 것을 우선으로 최적화한다.<br/>
+   LoRA를 이용해 서비스에 최적화 된 이미지를 생성할 수 있도록 하는 것이 우선 목표
+2. 서비스에 최적화 된 이미지가 생성되면 모델 양자화 등을 통해 연산량을 감소시켜 사용자가 대기해야하는 시간을 줄이고 서버 부하를 줄이는 것을 목표로 최족화한다.<br/>
