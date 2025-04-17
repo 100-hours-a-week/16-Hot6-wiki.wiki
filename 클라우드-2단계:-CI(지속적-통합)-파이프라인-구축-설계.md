@@ -327,31 +327,105 @@ Github Actions
 name: Frontend CI
 
 on:
+  pull_request:
+    branches:
+      - develop
+      - main
   push:
-    branches: [main, dev]
+    branches:
+      - 'feat/**'
+      - 'hotfix/**'
 
 jobs:
-  build:
+  unit-test-on-push:
+    if: |
+      github.event_name == 'push' &&
+      !contains(github.event.head_commit.message, '[no-ci]')
+    name: Unit Test on feat/* push
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
+      - name: Checkout Source
         uses: actions/checkout@v3
 
-      - name: Install dependencies
-        run: npm install
-
-      - name: Run unit tests
-        run: npm test -- --watchAll=false
-
-      - name: Build React App
-        run: npm run build
-
-      - name: Upload build as artifact
-        uses: actions/upload-artifact@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
         with:
-          name: frontend-build
-          path: build/
+          node-version: '18'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Unit Test
+        run: npm run test
+
+      - name: Notify Failure
+        if: failure()
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          message: |
+            ❌ [feat/* push] 유닛 테스트 실패!
+            브랜치: ${{ github.ref_name }}
+            [자세히 보기](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+  pr-workflow:
+    if: github.event_name == 'pull_request'
+    name: Pull Request CI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Unit Test
+        run: npm run test
+
+      - name: Notify Failure - Unit Test
+        if: failure()
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          message: |
+            ❌ [PR] 유닛 테스트 실패!
+            브랜치: ${{ github.head_ref }} → ${{ github.base_ref }}
+            [자세히 보기](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+      - name: Run Integration Test (only dev -> main)
+        if: github.base_ref == 'main' && github.head_ref == 'develop'
+        run: npm run test:integration
+
+      - name: Run Integration Test (background for feat → dev or hotfix → main)
+        if: github.base_ref == 'develop' || (startsWith(github.head_ref, 'hotfix/') && github.base_ref == 'main')
+        continue-on-error: true
+        run: npm run test:integration
+
+      - name: Notify Integration Test Failure (background)
+        if: failure() && (github.base_ref == 'develop' || startsWith(github.head_ref, 'hotfix/'))
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          message: |
+            ⚠️ [PR] 통합 테스트 실패 (백그라운드)
+            브랜치: ${{ github.head_ref }} → ${{ github.base_ref }}
+            [자세히 보기](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+      - name: Notify Success
+        if: success() && github.base_ref == 'main'
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          message: |
+            ✅ 모든 테스트 통과! 이제 머지 가능합니다.
+            브랜치: ${{ github.head_ref }} → ${{ github.base_ref }}
+            [자세히 보기](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
 ```
 
 다운로드 및 전송
