@@ -583,10 +583,14 @@ Big Bang 방식 수작업 배포는 초기 단계에서는 빠르게 서비스�
 
 #### 1. **빌드 시 메모리 부족 (OOM)**
 
+![alt text](image.png)
+
 - 특히 **Next.js**와 같은 SSR 프레임워크는 빌드 과정에서 `2~4GB` 이상의 메모리를 요구함.
 - EC2 t2.micro 또는 t3.small과 같은 저사양 인스턴스에서는 메모리 부족(OOM)이 발생할 수 있음.
 - 실제로 `next build` 명령 실행 중 프로세스가 죽거나, SSH가 끊기는 문제가 발생했고,
+
   **swap 메모리 설정**으로 임시 해결했음.
+  https://velog.io/@luckyprice1103/AWSec2-freetier-memory-swap
 
 > 🔧 **개선 방향**: 빌드 서버와 운영 서버를 분리 → CI 서버에서 빌드하고, 결과물만 운영 서버에 배포
 
