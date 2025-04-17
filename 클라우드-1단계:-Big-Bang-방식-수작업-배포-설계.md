@@ -105,7 +105,7 @@ Big Bang 배포는 전체 시스템(프론트엔드, 백엔드, AI 서버 등)�
 
 현재 배포는 EC2 기반으로 다음과 같이 구성:
 
-![image](https://github.com/user-attachments/assets/2a77f611-e9c7-435a-b3eb-05d897878e3d)
+![image](https://github.com/user-attachments/assets/cac48c7b-0dba-45da-acb8-100915abb7ed)
 
 | 구성 요소 | 설명 |
 |-----------|------|
