@@ -91,9 +91,44 @@ async def generate_image(req: PromptRequest):
 ## `/generate` 응답 예시
 ```json
 {
-  "image_url": "https://bucket.s3.amazonaws.com/images/123.png"
+  "initial_image_url": "https://bucket.s3.amazonaws.com/images/12.png",
+  "processed_image_url": "https://bucket.s3.amazonaws.com/images/123.png",
+  "마우스": [
+    {
+      "title": "shopping mall title",
+      "price": "21990원",
+      "mall": "네이버",
+      "category3": "마우스",
+      "category4": "유선마우스",
+      "link": "https://search.shopping.naver.com/catalog/...",
+      "image": "https://... .jpg"
+    },
+    {
+      ...
+    },
+    {
+      ...
+    }
+  ],
+  "item 2": [
+    {
+      "title": "shopping mall item title",
+      "price": "N원",
+      "mall": "mall name",
+      "category3": "하위 카테고리2",
+      "category4": "하위 카테고리1",
+      "link": "shopping mall link",
+      "image": "item image url"
+    },
+    {
+      ...
+    },
+    {
+      ...
+    }
+  ],
+  ...
 }
-
 ```
 
 
@@ -137,3 +172,194 @@ async def generate_image(req: PromptRequest):
       - 예) UUID 등을 사용해 난수화
       - 타임스탬프, 혹은 “유저ID_날짜_랜덤” 형태로 정하는 방안
       - 문서에 예시로 들어두면 협업 시 편리
+
+  2. 비동기 구조 필요
+      - Stable Diffusion이나 기타 생성 모델은 1회 추론 시 수 초 ~ 수십 초 이상의 시간이 걸릴 수 있다.
+        - 이때 클라이언트는 응답을 기다리는 동안 타임아웃 발생 또는 UX 저사 문제가 발생한다.
+      1. Polling 방식(클라이언트 주기적 확인)
+          - 예시 코드
+          ```mermaid
+          sequenceDiagram
+              participant Client
+              participant API Server
+              participant Worker (GPU 서버)
+              participant S3
+
+              Client->>API Server: POST /generate
+              API Server->>Worker: 작업 큐에 등록
+              API Server-->>Client: {"task_id": "xyz123"}
+
+              loop 주기적 polling
+                  Client->>API Server: GET /result/xyz123
+                  API Server->>Worker: 상태 확인
+                  alt 작업 완료됨
+                      API Server-->>Client: {"status": "done", "image_url": "..."}
+                  else 진행중
+                      API Server-->>Client: {"status": "processing"}
+                  end
+              end
+          ```
+          * API 예시 <br/>
+            - `/generate` - POST
+              ```json
+              {
+                "prompt": "minimal wooden desk setup",
+                "negative_prompt": "people, cartoon, blurry"
+              }
+              ```
+
+              응답
+              <br/>
+
+              ```json
+              {
+                "task_id": "xyz123",
+                "status": "queued"
+              }
+              ```
+
+            - `/result/{task_id}` - GET
+              ```json
+              {
+                "status": "processing"
+              }
+              ```
+              작업이 완료되면 예시코드
+              <br/>
+
+              ```json
+              {
+                "status": "done",
+                "initial_image_url": "https://bucket.s3.amazonaws.com/images/12.png",
+                "processed_image_url": "https://bucket.s3.amazonaws.com/images/123.png",
+                "마우스": [
+                    {
+                    "title": "shopping mall title",
+                    "price": "21990원",
+                    "mall": "네이버",
+                    "category3": "마우스",
+                    "category4": "유선마우스",
+                    "link": "https://search.shopping.naver.com/catalog/...",
+                    "image": "https://... .jpg"
+                    },
+                    {
+                    ...
+                    },
+                    {
+                    ...
+                    }
+                ],
+                "item 2": [
+                    {
+                    "title": "shopping mall item title",
+                    "price": "N원",
+                    "mall": "mall name",
+                    "category3": "하위 카테고리2",
+                    "category4": "하위 카테고리1",
+                    "link": "shopping mall link",
+                    "image": "item image url"
+                    },
+                    {
+                    ...
+                    },
+                    {
+                    ...
+                    }
+                ],
+                ...
+              }
+              ```
+          - 장단점
+            | 장점 | 단점 |
+            | :---: | :--: |
+            | 구현이 단순함 | 클라이언트가 계속 확인해야 하므로 비효율 발생 가능 |
+            | 서버 부하 조절 쉬움 | 실시간 알림이 없음 (실시간성 낮음) |
+            | 대부분의 플랫폼과 호환 | polling 간격이 짧으면 DDoS처럼 될 수 있다.
+      2. Webhook 방식 (서버가 클라이언트에게 결과 전송)
+          - 예시 코드
+          ```mermaid
+          sequenceDiagram
+              participant Client
+              participant API Server
+              participant Worker
+              participant S3
+
+              Client->>API Server: POST /generate (with webhook_url)
+              API Server->>Worker: 작업 큐 등록
+              API Server-->>Client: {"task_id": "xyz123"}
+
+              Worker->>S3: 업로드
+              Worker->>Client.webhook_url: POST {task_id, image_url}
+          ```
+          * API 예시 <br/>
+            - `/generate` - POST
+              ```json
+              {
+                "prompt": "dark-themed desk with LED strip",
+                "webhook_url": "https://myapp.com/notify"
+              }
+              ```
+              응답
+              <br/>
+
+              ```json
+              {
+                "task_id": "xyz123",
+                "status": "queued"
+              }
+              ```
+            - webhook_url로 POST되는 JSON
+            <br/>
+            
+              ```json
+              {
+                "status": "done",
+                "initial_image_url": "https://bucket.s3.amazonaws.com/images/12.png",
+                "processed_image_url": "https://bucket.s3.amazonaws.com/images/123.png",
+                "마우스": [
+                    {
+                    "title": "shopping mall title",
+                    "price": "21990원",
+                    "mall": "네이버",
+                    "category3": "마우스",
+                    "category4": "유선마우스",
+                    "link": "https://search.shopping.naver.com/catalog/...",
+                    "image": "https://... .jpg"
+                    },
+                    {
+                    ...
+                    },
+                    {
+                    ...
+                    }
+                ],
+                "item 2": [
+                    {
+                    "title": "shopping mall item title",
+                    "price": "N원",
+                    "mall": "mall name",
+                    "category3": "하위 카테고리2",
+                    "category4": "하위 카테고리1",
+                    "link": "shopping mall link",
+                    "image": "item image url"
+                    },
+                    {
+                    ...
+                    },
+                    {
+                    ...
+                    }
+                ],
+                ...
+              }
+              ```
+          - 장단점
+            | 장점 | 단점 |
+            | :---: | :--: |
+            | 클라이언트가 기다릴 필요 없음 | 외부 서버가 webhook을 받도록 구성되어 있어야 함 |
+            | 사용자에게 알림 기반 UX 구현 가능 | 보안 이슈 (서명/인증 필요) |
+            | 빠른 반응성, 실시간 알림 가능 | Webhook 실패 시 retry 정책 필요  
+      3. 결론
+        - 프론트엔드 웹/앱에서 주기적으로 확인 가능한 Polling 방식을 사용할 예정
+        - 사내 연동, 백엔드 -> 백엔드 고성능 서버 통신이 필요하면 Webhook
+          - 초기 MVP, 구조 단순 -> Polling으로 시작하고 Webhook 확장 고려
