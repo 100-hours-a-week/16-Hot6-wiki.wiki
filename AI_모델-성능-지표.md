@@ -1,16 +1,24 @@
 상위 문서로 이동 : [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
 
-# 기존 모델 성능 지표
-## 개요
-|모델명|이미지 해상도|처리속도|VRAM|처리방식|
-|------|-------|----|----|-----|
-|DALL-E3|1024x1024|unknown|unknown|txt→img|
-|DeepSeek Janus Pro 7b|768x768|4.2s (5장에 약 21s)|약 40GB|txt→img|
-|Stable Diffusion v1.5|1024x1024|3s|약 11GB|img→img|
-|Stable Diffusion v2.1|1024x1024|3s|약 11GB|img→img|
-|Stable Diffusion XL|1024x1024|8s||img→img|
+# 목차
+[1. 기존 모델 성능 지표](#기존-모델-성능-지표)<br/>
+[2. 식별된 성능 분석 상세 내용](#식별된-성능-분석-상세-내용)<br/>
+[3. 적용할 최적화 기법의 구체적 계획](#적용할-최적화-기법의-구체적-계획)<br/>
+[4. 최적화 적용 후의 기대 성능](#최적화-적용-후의-기대-성능)<br/>
 
-# 식별된 성능 분석 내용
+# 기존 모델 성능 지표
+|모델명|이미지 해상도|처리속도|VRAM|처리방식|비고|사용여부|
+|-----|-------|----|----|-----|---------|---|
+|[DALL-E3](#1-dall-e3)|1024x1024|unknown|unknown|txt→img|API를 이용한 손쉬운 사용, 비용 문제|✅v1 예정|
+|[DeepSeek Janus Pro 7b](#2-deepseek-janus-pro-7b)|768x768|4.2s (5장에 약 21s)|약 40GB|txt→img|VRAM 사용대비 아쉬운 성능|❌|
+|[Stable Diffusion v1.5](#3-stable-diffusion-v15)|1024x1024|3s|약 11GB|img→img|가볍지만 아쉬운 성능|❌|
+|[Stable Diffusion v2.1](#4-stable-diffusion-v21)|1024x1024|3s|약 11GB|img→img|가볍지만 아쉬운 성능|❌|
+|[Stable Diffusion XL](#5-stable-diffusion-xl)|1024x1024|8s||img→img|LoRA를 이용해 Fine Tuning 하면 좋은 성능을 보일 것으로 예상|✅v1 이후|
+|[Stable Diffusion XL + ControlNet](#6-stable-diffusion-xl--controlnet)|1024x1024|8s||txt→img|Fine Tuning 예시|❌|
+|[HiDream I1 Full](#7-hidream-i1-full)|1024x1024|unknown|약 30GB|txt→img|Base Model이 Llama 3.1인 Fine Tuning 예시|❌|
+
+
+# 식별된 성능 분석 상세 내용
 
 Initial Image
 ![IMG_1205](https://github.com/user-attachments/assets/269a21f3-4699-408f-a09e-13073fb4b143)
@@ -26,7 +34,7 @@ blurry, low resolution, distorted, deformed, people, human, cartoon, anime, pain
 ### with ChatGPT-4o & Initial Image
 
 ### result
-![ChatGPT Image 2025년 4월 15일 오후 05_23_12](https://github.com/user-attachments/assets/9fe20851-e884-4658-b9f7-e7d4296e1e94)
+![ChatGPT Image 2025년 4월 15일 오후 05_23_12](https://github.com/user-attachments/assets/9fe20851-e884-4658-b9f7-e7d4296e1e94)
 
 ### prompt
 "A clean, modern desk setup in a bright open office, with a large LG monitor displaying "
@@ -38,7 +46,7 @@ blurry, low resolution, distorted, deformed, people, human, cartoon, anime, pain
 blurry, low resolution, distorted, deformed, people, human, cartoon, anime, painting, clutter, messy background, bad lighting, duplicate, twin, cloned
 
 ### result
-![ChatGPT Image 2025년 4월 15일 오후 09_18_28](https://github.com/user-attachments/assets/c605fd4a-3fae-4fa5-b4d2-0acd0203cf1a)
+![ChatGPT Image 2025년 4월 15일 오후 09_18_28](https://github.com/user-attachments/assets/c605fd4a-3fae-4fa5-b4d2-0acd0203cf1a)
 
 ## 2. DeepSeek Janus Pro 7b
 
@@ -240,7 +248,7 @@ The following part of your input was truncated because `max_sequence_length` is 
 
 1. 모델 양자화를 통해 모델 연산량을 줄인다.
 
-# 최적화 적용 후의 기대 성능 지표
+# 최적화 적용 후의 기대 성능
 
 1. 우리의 서비스는 만족도가 우선이므로 해당 서비스로 만족도를 확보하는 것을 우선으로 최적화한다.<br/>
    LoRA를 이용해 서비스에 최적화 된 이미지를 생성할 수 있도록 하는 것이 우선 목표
