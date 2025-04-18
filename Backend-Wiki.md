@@ -118,7 +118,7 @@ deploy |
 <br />
 
 ## ERD
-> ERD 이미지 또는 링크 삽입
+> [ERD 보기](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/ERD)
 
 <br />
 
