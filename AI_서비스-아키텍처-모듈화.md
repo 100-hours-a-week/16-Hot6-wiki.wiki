@@ -9,6 +9,8 @@
 <br/>
 <br/>
 
+---
+
 ## 서비스 아키텍처 다이어그램
 
 ```mermaid
@@ -57,7 +59,6 @@ flowchart LR
   end
 ```
 <br/>
-<br/>
 
 ---
 
@@ -77,6 +78,8 @@ flowchart LR
 | **DB (Task Repo)**    | 상태 관리 및 영속화     | - SQLAlchemy ORM을 통한 Task 상태 저장/조회/갱신                    |
 | **Schemas**           | 데이터 계약           | - Pydantic 모델로 Request/Response 스펙 정의 및 유효성 검증         |
 | **Core**              | 공통 설정 및 유틸       | - 환경변수 로드<br/>- 로깅 설정<br/>- 예외 정의<br/>- IAM 정책 관리    |
+
+<br/>
 
 ---
 
@@ -125,8 +128,9 @@ fastapi_project/                   # 프로젝트 루트
     ├── script.py.mako
     └── versions/                  # 버전별 migration 파일
 ```
+<br/>
 
-
+---
 ## 모듈 간 인터페이스 설계
 
 ### 1) API 명세
@@ -171,8 +175,9 @@ fastapi_project/                   # 프로젝트 루트
 - **비동기 작업**: FastAPI `BackgroundTasks` (추후 Celery 교체 가능)  
 - **DB 영속화**: SQLAlchemy Session을 통한 트랜잭션 관리
 
----
+<br/>
 
+---
 ## 모듈화 기대 효과 및 장점
 <br/>
 
