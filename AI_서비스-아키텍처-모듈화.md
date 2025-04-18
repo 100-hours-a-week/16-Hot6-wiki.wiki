@@ -3,358 +3,205 @@
 # 서비스 아키텍처 모듈화
 
 ## 모듈화 적용 후 새롭게 설계된 서비스 아키텍처 다이어그램
-```json
-┌───────────────────┐
-│   Frontend(사용자)  │
-└───────────────────┘
-          |  1) 이미지 업로드
-          v
-┌─────────────────────────┐
-│   Backend (REST API)    │
-│   - 이미지 수신            │
-│   - S3에 업로드           │
-└─────────────────────────┘
-          | 2) S3에 이미지 저장
-          v
-┌─────────────────────────┐
-│        AWS S3           │
-│ (원본 이미지 + AI 결과)     │
-└─────────────────────────┘
-          ^               \
-          | 3) 이미지 URL    \  4) S3에서 이미지 다운
-          |                 v
-┌─────────────────────────┐
-│  AI Model (Image Gen)   │
-│  - 이미지 생성             │
-│  - 사물 추출               │
-└─────────────────────────┘
-          | 5) 결과(생성 이미지) + 사물 URL
-          v
-┌─────────────────────────┐
-│    Backend (REST API)   │
-│  - S3에 최종 이미지 저장    │
-│  - 사물 URL + 최종 URL    │
-└─────────────────────────┘
-          | 6) Frontend로 최종결과 반환
-          v
-┌───────────────────┐
-│  Frontend(사용자)   │
-│  - 생성된 이미지      │
-│  - 사물별 링크       │
-└───────────────────┘
+
+![AI_API_다이어그램 drawio](https://github.com/user-attachments/assets/5746cbeb-e87c-46fe-b612-2381e0edb408)
+
+<br/>
+<br/>
+
+## 서비스 아키텍처 다이어그램
+
+```mermaid
+flowchart LR
+  subgraph Client
+    UI[Web/Mobile Client]
+  end
+
+  subgraph FastAPI_App
+    AGW["API Gateway\n(app/main.py)"]
+    subgraph Routers
+      V1["/api/v1/..."]
+      V2["/api/v2 (stub)"]
+    end
+    subgraph Services
+      D3[DALL·E 3 Service]
+      G4[GPT‑4o Service]
+      CUST[Custom Inference Service]
+      STG[S3 Storage Service]
+    end
+    subgraph DB
+      TASKDB[(Task Repository)]
+    end
+    subgraph Worker
+      BG[BackgroundTasks Worker]
+    end
+
+    UI --> AGW
+    AGW --> V1
+    AGW --> V2
+
+    V1 --> BG
+    V1 --> G4
+
+    BG --> D3
+    D3 --> STG
+    BG --> TASKDB
+    BG --> G4
+    G4 --> TASKDB
+
+    V2 -.-> CUST
+    CUST --> STG
+
+    TASKDB --> AGW
+    STG --- UI
+  end
 ```
-
-<br/>
-<br/>
-## 모듈화 적용 후 새롭게 설계된 서비스 아키텍처 다이어그램(PlantUML)
-
-![image](https://github.com/user-attachments/assets/02516264-cd39-4481-84b6-f153e1eeb20d)
-
 <br/>
 <br/>
 
+---
 
-## 프로젝트 아키텍처
-```json
+## 모듈별 책임 및 기능
+<br/>
 
-fastapi_project/  # 프로젝트 root 디렉토리
-│
-├── app/  # FastAPI 관련 주요 로직
-│   ├── __init__.py
-│   ├── main.py               # 여기서 app = FastAPI() 선언. Web Framework의 시작점
-│   ├── api/
-│   │   ├── __init__.py
-│   │   ├── endpoints/        # endpoint로 CRUD/API 라우팅을 정의
-│   │   │   ├── __init__.py
-│   │   │   ├── images.py     # 이미지 업로드·생성 관련 REST API
-│   │   │   └── users.py      # 예시 (사용자 관련 API)
-│   ├── core/                 # 프로젝트 전역 설정, middleware, s3 연동 설정 가능
-│   │   ├── __init__.py
-│   │   ├── config.py
-│   │   └── s3.py             # (예시) S3 업로드/다운로드 로직
-│   ├── models/               # ORM 모델 정의
-│   │   ├── __init__.py
-│   │   ├── image.py          # Image 모델 (예시)
-│   │   └── user.py           # User 모델 (예시)
-│   ├── crud/                 # DB에 대한 CRUD 함수
-│   │   ├── __init__.py
-│   │   ├── image.py          # 이미지 관련 CRUD 로직
-│   │   └── user.py           # 사용자 관련 CRUD 로직
-│   ├── schemas/              # Pydantic 스키마 (Request/Response 모델)
-│   │   ├── __init__.py
-│   │   ├── image.py          # 이미지 관련 스키마
-│   │   └── user.py           # 사용자 관련 스키마
-│   ├── db/                   # DB 세션, Base 모델 등
-│   │   ├── __init__.py
-│   │   ├── base.py
-│   │   └── session.py
-│   ├── tests/                # 테스트 코드
-│       ├── __init__.py
-│       ├── test_images.py
-│       └── test_users.py
-│
-├── .env
-├── .gitignore
-├── requirements.txt          # 의존성 패키지
-├── alembic.ini
-├── README.md
-└── alembic/
+| 모듈명                 | 책임(도메인)           | 주요 기능                                                         |
+|-----------------------|-----------------------|------------------------------------------------------------------|
+| **API Gateway**       | 진입점                | - HTTP 요청 수신<br/>- 인증/인가<br/>- 요청을 각 Router로 라우팅             |
+| **Routers (/api/v1)** | v1 엔드포인트 제공     | - `/generate`, `/prompt` 등 v1 API 정의<br/>- 요청 유효성 검사           |
+| **Routers (/api/v2)** | v2 엔드포인트 준비(Stub)| - 자체 모델 서빙을 위한 v2 API 스켈레톤                              |
+| **Services:DALL·E3**  | DALL·E 3 연동          | - DALL·E 3 HTTP API 호출로 이미지 생성                              |
+| **Services:GPT‑4o**   | GPT‑4o 연동           | - GPT‑4o HTTP API 호출로 프롬프트 생성·후처리                         |
+| **Services:Custom**   | 커스텀 모델 추론        | - 자체 모델(추론 서버) 호출                                        |
+| **Services:Storage**  | S3 업로드/다운로드     | - 입력/생성 이미지 S3 업로드<br/>- Presigned URL 관리               |
+| **Worker**            | 비동기 처리            | - BackgroundTasks 관리<br/>- 추론·업로드·연계 API 호출 트리거          |
+| **DB (Task Repo)**    | 상태 관리 및 영속화     | - SQLAlchemy ORM을 통한 Task 상태 저장/조회/갱신                    |
+| **Schemas**           | 데이터 계약           | - Pydantic 모델로 Request/Response 스펙 정의 및 유효성 검증         |
+| **Core**              | 공통 설정 및 유틸       | - 환경변수 로드<br/>- 로깅 설정<br/>- 예외 정의<br/>- IAM 정책 관리    |
+
+---
+
+## 폴더 구조
+<br/>
+
+```plaintext
+fastapi_project/                   # 프로젝트 루트
+├── app/                           # FastAPI 애플리케이션
+│   ├── main.py                    # 진입점: FastAPI() 인스턴스 생성 및 라우터 등록
+│   ├── routers/                   # HTTP 엔드포인트 정의
+│   │   ├── v1.py                  # v1: image2image 워크플로우 라우터
+│   │   └── v2.py                  # v2: 커스텀 모델 서빙용 스텁
+│   ├── services/                  # 비즈니스 로직 & 외부 API 통합
+│   │   ├── vision2text.py         # GPT‑4o 기반 image→text 변환 함수
+│   │   ├── dall_e3.py             # DALL·E 3 기반 text+image→image 생성 함수
+│   │   ├── inference.py           # image2text→image2image 전체 Orchestration
+│   │   └── storage.py             # S3 업로드/다운로드 및 Presigned URL 관리
+│   ├── core/                      # 공통 설정 & 유틸리티
+│   │   ├── config.py              # 환경변수 로드, 로깅 설정, IAM 정책
+│   │   └── errors.py              # 공통 예외 클래스 정의
+│   ├── db/                        # DB 연결 및 ORM 모델 정의
+│   │   ├── base.py                # SQLAlchemy Base 선언
+│   │   ├── session.py             # DB 세션/트랜잭션 관리
+│   │   └── models.py              # Task 등 ORM 모델 클래스
+│   ├── crud/                      # 데이터베이스 CRUD 레이어
+│   │   └── task.py                # Task 생성/조회/갱신 함수
+│   ├── schemas/                   # Pydantic 스키마 정의
+│   │   └── task.py                # TaskCreate/TaskStatus 스키마
+│   ├── worker/                    # 백그라운드 작업 정의
+│   │   └── tasks.py               # BackgroundTasks/Celery 태스크 핸들러
+│   └── ml_models/                 # ML 모델 파일 저장소
+│       ├── dalle3/                # v1 DALL·E 3 가중치·설정 파일
+│       └── custom/                # v2 자체 모델 가중치·설정 파일
+├── tests/                         # 테스트 코드
+│   ├── unit/                      # 단위 테스트
+│   │   ├── test_services.py       # 서비스 로직 테스트
+│   │   └── test_crud_task.py      # CRUD 기능 테스트
+│   └── integration/               # 통합 테스트
+│       └── test_api_v1.py         # /api/v1 end-to-end 테스트
+├── .env                           # 환경 변수 파일
+├── requirements.txt               # Python 패키지 의존성 목록
+├── README.md                      # 프로젝트 개요 및 실행 가이드
+└── alembic/                       # DB 마이그레이션 스크립트
     ├── env.py
     ├── script.py.mako
-    └── versions/
-
-
+    └── versions/                  # 버전별 migration 파일
 ```
 
-<br/>
-<br/>
 
-## 프로젝트 아키텍처
-```json
+## 모듈 간 인터페이스 설계
 
-fastapi_project/  # 프로젝트 root 디렉토리
-│
-├── app/  # FastAPI 관련 주요 로직
-│   ├── __init__.py
-│   ├── main.py               # 여기서 app = FastAPI() 선언. Web Framework의 시작점
-│   ├── api/
-│   │   ├── __init__.py
-│   │   ├── endpoints/        # endpoint로 CRUD/API 라우팅을 정의
-│   │   │   ├── __init__.py
-│   │   │   ├── images.py     # 이미지 업로드·생성 관련 REST API
-│   │   │   └── users.py      # 예시 (사용자 관련 API)
-│   ├── core/                 # 프로젝트 전역 설정, middleware, s3 연동 설정 가능
-│   │   ├── __init__.py
-│   │   ├── config.py
-│   │   └── s3.py             # (예시) S3 업로드/다운로드 로직
-│   ├── models/               # ORM 모델 정의
-│   │   ├── __init__.py
-│   │   ├── image.py          # Image 모델 (예시)
-│   │   └── user.py           # User 모델 (예시)
-│   ├── crud/                 # DB에 대한 CRUD 함수
-│   │   ├── __init__.py
-│   │   ├── image.py          # 이미지 관련 CRUD 로직
-│   │   └── user.py           # 사용자 관련 CRUD 로직
-│   ├── schemas/              # Pydantic 스키마 (Request/Response 모델)
-│   │   ├── __init__.py
-│   │   ├── image.py          # 이미지 관련 스키마
-│   │   └── user.py           # 사용자 관련 스키마
-│   ├── db/                   # DB 세션, Base 모델 등
-│   │   ├── __init__.py
-│   │   ├── base.py
-│   │   └── session.py
-│   ├── tests/                # 테스트 코드
-│       ├── __init__.py
-│       ├── test_images.py
-│       └── test_users.py
-│
-├── .env
-├── .gitignore
-├── requirements.txt          # 의존성 패키지
-├── alembic.ini
-├── README.md
-└── alembic/
-    ├── env.py
-    ├── script.py.mako
-    └── versions/
-```
+### 1) API 명세
 
-<br/>
+| 엔드포인트                         | Method               | 요청 본문 (Request)                                 | 응답 본문 (Response)                                                         |
+|-----------------------------------|----------------------|-----------------------------------------------------|------------------------------------------------------------------------------|
+| POST `/api/v1/generate`           | multipart/form-data  | `file: UploadFile`                                  | `TaskStatus` (id, status, input_url)                                         |
+| GET  `/api/v1/generate/{task_id}` | —                    | —                                                   | `TaskStatus` (id, status, input_url, output_url, product_url, error)         |
+| POST `/api/v1/prompt`             | application/json     | `{ "image_url": "string" }`                         | `{ "prompt": "string" }`                                                     |
+| POST `/api/v2/generate` (stub)    | application/json     | `{ /* v2 input spec */ }`                           | `{ /* v2 output spec */ }`                                                   |
+
+### 2) 데이터 포맷
+
+- **TaskStatus**  
+  ```jsonc
+  {
+    "id": "uuid",
+    "status": "pending | completed | failed",
+    "input_url": "https://.../inputs/uuid.png",
+    "output_url": "https://.../outputs/uuid.png",    // optional
+    "product_url": "https://shopping.naver.com/...", // optional
+    "error": "string"                                // optional
+  }
+  ```
+
+- **PromptRequest**  
+  ```json
+  { "image_url": "https://.../outputs/uuid.png" }
+  ```
+
+- **PromptResponse**  
+  ```json
+  { "prompt": "생성된 이미지에 대한 설명 혹은 태그" }
+  ```
+
+### 3) 통신 방식
+
+- **내부 모듈 호출**: Python 함수 호출  
+  - ex) `inference.background_generate(task_id)`
+- **외부 서비스 호출**: HTTP REST API  
+  - DALL·E 3, GPT‑4o, Naver Shopping API
+- **비동기 작업**: FastAPI `BackgroundTasks` (추후 Celery 교체 가능)  
+- **DB 영속화**: SQLAlchemy Session을 통한 트랜잭션 관리
+
+---
+
+## 모듈화 기대 효과 및 장점
 <br/>
 
-## 각 모듈의 책임(domain)과 기능에 대한 설명
-1. app/main.py
-    - 전체 앱을 생성하는 create_app() 함수 내에서, images.py 등에 정의된 라우터 등록
-    - 예시코드(app/main.py)
-    ```python
-    from fastapi import FastAPI
-    from app.api.endpoints import images, users
+- **단일 책임 원칙(SRP) 적용**  
+  - 모듈별 관심사 분리 → 코드 가독성·유지보수성 향상  
+- **독립적 개발·테스트**  
+  - 서비스, 스토리지, DB를 각자 Mock/Stubs로 분리 → 병렬 개발 가능  
+- **확장성**  
+  - v2 커스텀 모델 추가 시 `services/custom.py` + `routers/v2.py`만 구현 → 타 모듈 재사용  
+- **배포 유연성**  
+  - 모듈별 컨테이너화/스케일링 가능 (API 서버, 워커, DB, 스토리지)  
+- **장애 격리**  
+  - 한 모듈 장애 시 전체 서비스 영향 최소화  
+- **변경 용이성**  
+  - 예: DALL·E 3 → 다른 모델 전환 시 `services/dall_e3.py`만 수정  
 
-    def create_app() -> FastAPI:
-        app = FastAPI(title="My FastAPI Project")
+---
 
-        # 라우터 등록
-        app.include_router(images.router)   # 이미지 생성, 업로드 등
-        app.include_router(users.router)    # 사용자 관련 API (예시)
-
-        return app
-
-    app = create_app()
-
-    ```
-2. app/api/endpoints/images.py
-    1. POST /api/v1/images : 이미지 업로드
-    2. POST /api/v1/images/generate : 모델 생성 요청
-    3. GET /api/v1/images/generate/{requestID} : 생성 결과 조회
-    - 실제 비즈니스 로직(예: S3 업로드, DB CRUD, AI 모델 호출)은 core/, crud/, models 등의 필요한 위치에서 가져와서 사용
-    - 예시코드(app/api/endpoints/images.py)
-    ```python
-    from fastapi import APIRouter, UploadFile, File, HTTPException
-    from typing import List, Optional
-    from app.schemas.image import ImageUploadResponse, ImageGenerateRequest, ImageGenerateResponse
-    # 필요한 경우: from app.core.s3 import upload_to_s3, get_s3_url 등
-    #             from app.crud.image import create_image, get_image_by_id 등
-
-    router = APIRouter()
-
-    @router.post("/api/v1/images", response_model=ImageUploadResponse)
-    async def upload_image(file: UploadFile = File(...)):
-        """
-        1) 사용자가 업로드한 이미지를 S3(또는 다른 저장소)에 저장 후 imageId, imageUrl을 반환
-        """
-        if not file:
-            raise HTTPException(status_code=400, detail="No file provided")
-
-        # (예) S3 업로드 로직
-        # saved_url = upload_to_s3(file)
-        saved_url = "https://s3.amazonaws.com/your-bucket/abc123.jpg"
-        
-        # DB 저장(옵션)
-        # image_obj = create_image(...)
-        image_id = "abc123"
-
-        return ImageUploadResponse(imageId=image_id, imageUrl=saved_url)
-
-    @router.post("/api/v1/images/generate", response_model=ImageGenerateResponse)
-    async def generate_image(payload: ImageGenerateRequest):
-        """
-        2) 업로드된 원본 이미지(imageId)와 prompt를 받아 AI 모델(DALL·E 3 등)로 생성 요청
-        """
-        # 유효한 이미지 ID인지 확인
-        # image_obj = get_image_by_id(payload.imageId)
-        # if not image_obj:
-        #     raise HTTPException(status_code=404, detail="Image not found")
-
-        # AI 모델 서버 호출 or 내부 함수 호출
-        # requestId = queue_generation_task(payload)
-        request_id = "gen-xyz789"
-        status = "processing"
-
-        return ImageGenerateResponse(requestId=request_id, status=status)
-
-    @router.get("/api/v1/images/generate/{requestId}")
-    async def get_generation_result(requestId: str):
-        """
-        3) 이미지 생성 작업 결과(완료/실패 여부, 생성된 이미지 URL, 사물 추출 정보 등)를 조회
-        """
-        # db_result = check_generation_task(requestId)
-        # if not db_result:
-        #     raise HTTPException(status_code=404, detail="Request ID not found")
-
-        # 예시 결과
-        return {
-            "requestId": requestId,
-            "status": "completed",
-            "generatedImageUrl": "https://s3.amazonaws.com/your-bucket/result/gen-xyz789.jpg",
-            "objects": [
-                {
-                    "itemName": "LED 무드등",
-                    "naverShoppingUrl": "https://m.shopping.naver.com/.../lamp"
-                }
-            ]
-        }
-
-    ```
+## 모듈화 설계가 서비스 시나리오에 부합함을 보여주는 근거
 <br/>
 
-3. app/schemas/image.py
-    - Pydantic 스키마를 통해 Request/Response 구조를 명확히 정의
-    - 예시코드(app/schemas/image.py)
-    ```python
-    from pydantic import BaseModel
-    from typing import Optional
-
-    class ImageUploadResponse(BaseModel):
-        imageId: str
-        imageUrl: str
-
-    class ImageGenerateRequest(BaseModel):
-        imageId: str
-        prompt: Optional[str] = None
-        options: Optional[dict] = None
-
-    class ImageGenerateResponse(BaseModel):
-        requestId: str
-        status: str
-    ```
-<br/>
-
-4. app/core/s3.py
-    - AWS S3에 업로드/다운로드하는 로직.
-    - 프로젝트 환경에 맞게 IAM 역할, region, 버킷 이름등을 설정
-    - 예시코드(app/core/s3.py)
-    ```python
-    import boto3
-    from fastapi import UploadFile
-
-    def upload_to_s3(file: UploadFile) -> str:
-        """
-        S3 업로드 로직
-        """
-        # s3 = boto3.client('s3')
-        # key = generate_file_key(file.filename)
-        # s3.upload_fileobj(file.file, "my-bucket", key)
-        # return f"https://s3.amazonaws.com/my-bucket/{key}"
-        return "S3 URL placeholder"
-
-    def get_s3_url(key: str) -> str:
-        """
-        S3에 있는 파일의 경로를 반환(필요 시 프리사인 URL 생성)
-        """
-        return f"https://s3.amazonaws.com/my-bucket/{key}"
-    ```
-<br/>
-
-5. app/models/images.py(예시)
-    - 예시코드(app/models/images.py)
-<br/>
-
-    ```python
-    from sqlalchemy import Column, String, DateTime
-    from app.db.base import Base
-    import datetime
-
-    class Image(Base):
-        __tablename__ = "images"
-
-        image_id = Column(String, primary_key=True, index=True)
-        image_url = Column(String, nullable=False)
-        created_at = Column(DateTime, default=datetime.datetime.utcnow)
-    ```
-
-6. app/crud/images.py
-    - DB 세션을 통해 이미지 정보(image_id, image_url 등)을 저장/조회
-    - 예시코드(app/crud/images.py)
-    ```python
-    from sqlalchemy.orm import Session
-    from app.models.image import Image
-    # from app.schemas.image import ...
-
-    def create_image(db: Session, image_id: str, image_url: str) -> Image:
-        db_image = Image(image_id=image_id, image_url=image_url)
-        db.add(db_image)
-        db.commit()
-        db.refresh(db_image)
-        return db_image
-
-    def get_image_by_id(db: Session, image_id: str) -> Image:
-        return db.query(Image).filter(Image.image_id == image_id).first()
-
-    ```
-<br/>
-
-* 각 모듈의 책임(domain)과 기능에 대한 정리
-    1. 위 구조는 FastAPI 표준 패턴(routers, models, schemas, crud)을 따라 작성하였다.
-        - 이미지 업로드 -> AI 모델 생성 요청 -> 생성 결과 조회 같은 업무 흐름을 깔끔히 분리했습니다.
-    2. app/api/endpoints/ 폴더에서 REST API 라우팅만 책임지고,
-        - 비즈니스 로직이나 DB 접근은 crud/, S3 업로드 등의 외부 연동 로직은 core/
-        - 데이터 구조(Pydantic)는 schemas/, ORM 모델은 models/로 분리하여 결합도를 낮췄다.
-    3. 이런 구조 덕에, 로직 변경(예 : S3에서 다른 스토리지로 교체)가 발생해도, core/s3.py만 수정하면 되고,
-        - AI 모델 교체 시에도 images.py 중 생성 로직만 교체하면 되므로, 프로젝트 유지보스가 수월해진다.
-    - 이처럼 디렉토리 구조와 역할 분리가 잘 되어 있으면, 팀 협업과 기능 확장 시에도 코드를 쉽게 찾고 수정 할 수 있다. *py 파일은 단일 책임 원칙을 최대한 지키도록 유지하면서 더욱 깔끔한 서비스를 구현할 수 있다.
-    * 데이터 로직 관련 이슈를 위한 방법(S3 한정)
-        - 팀에서 “우리는 클라우드 부서가 마이크로서비스 형태로 제공하는 API를 쓰도록 정했다”면, FastAPI 내 S3 로직 대신, 해당 API 호출 부분만 구현하면 된다.
-        - “우리는 클라우드팀이 S3 생성·권한 설정만 담당하고, 코드는 FastAPI 내부에서 S3로 직접 연결한다”면, 지금처럼 core/s3.py 같은 파일에서 boto3로 연동하면 된다.
-
-<br/>
-
+1. **모델 교체 시나리오**  
+   - DALL·E 3 API 버전 변경 혹은 중단 발생 → `services/dall_e3.py` 로직만 수정 후 배포  
+2. **기능 확장 시나리오**  
+   - 사용자 요청 시 이미지 태깅 + 감정 분석 추가 → `services/gpt4o.py`에 새로운 함수 추가 + `routers/v1.py` 엔드포인트 확장  
+3. **성능 확장 시나리오**  
+   - 추론 지연 증가 시 → Worker 컨테이너만 수평 확장, API 서버는 가볍게 유지  
+4. **팀 협업 시나리오**  
+   - Frontend 팀: API Gateway·Router 스펙 작업  
+   - Backend 팀: Service·DB 모듈 구현  
+   - DevOps 팀: 인프라(컨테이너·네트워크·IAM) 구성  
+   → 역할 구분 명확, 병목 없는 병렬 작업 가능  
