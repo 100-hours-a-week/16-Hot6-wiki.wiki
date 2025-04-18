@@ -265,7 +265,7 @@ CI는 다음과 같은 방식으로 위 문제들을 해소해줍니다.
 
 ### CI 파이프라인 다이어그램
 
-![image](https://github.com/user-attachments/assets/9817d1f7-ace6-4ca0-8e5e-f94ef8644d85)
+![image](https://github.com/user-attachments/assets/d400e05b-4afd-4feb-88f5-921ef756e526)
 
 ### 아키텍처 다이어그램
 
