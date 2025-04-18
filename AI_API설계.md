@@ -1,6 +1,8 @@
 상위 문서로 이동 : [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
 
 # API의 엔드포인트 목록과 기능 설명
+***
+
 |Endpoint|Method|설명|
 |---|--|---------|
 |`/v1/generate`|POST|텍스트 프롬프트를 입력받아 이미지를 생성|
@@ -24,7 +26,7 @@ POST /generate ──▶ [FastAPI 서버]
   "initial_image_url": "https://bucket.s3.amazonaws.com/images/12.png",
 }
 ```
-### 1. image_url
+### 1. initial_image_url
 **`type`** : string<br/>
 <br/>
 **S3에 저장된 원본 이미지의 URL**
@@ -356,4 +358,4 @@ async def generate_image(req: PromptRequest):
       3. 결론
         - 프론트엔드 웹/앱에서 주기적으로 확인 가능한 Polling 방식을 사용할 예정
         - 사내 연동, 백엔드 -> 백엔드 고성능 서버 통신이 필요하면 Webhook
-          - 초기 MVP, 구조 단순 -> Polling으로 시작하고 Webhook 확장 고려
+          - 초기 MVP, 구조 단순 -> Polling으로 시작하고 Webhook 확장 고려````````````
