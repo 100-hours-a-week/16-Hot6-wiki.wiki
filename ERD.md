@@ -10,7 +10,7 @@
 | 카테부 닉네임 | nickname_kakao | VARCHAR(20) |  |  |  |  |  |  |
 | 익명 닉네임 | nickname_community | VARCHAR(20) |  | Y |  |  |  |  |
 | 포인트 | point | INT |  | Y | 0 |  |  | UNSIGNED |
-| 프로필 사진 | profile_path | VARCHAR(255) |  | Y | /basic.png |  |  |  |
+| 프로필 사진 | image_path | VARCHAR(255) |  | Y | /basic.png |  |  |  |
 | 활성상태 | is_active | BOOLEAN |  | Y | true |  |  |  |
 | 생성일자 | created_at | TIMESTAMP |  | Y |  |  |  |  |
 | 수정일자 | updated_at | TIMESTAMP |  | Y | created_at |  |  |  |
@@ -27,7 +27,7 @@
 | nickname_kakao | 카카오 인증 후 사용하는 카테부 이름입니다. 로그인 후 첫 사용자 인증 이후 설정 가능하며 최대 20자까지 입력됩니다. |
 | nickname_community | 커뮤니티 활동 시 사용하는 익명 닉네임입니다. 회원가입 시 랜덤으로 기본값이 제공되며 변경 가능합니다. 최대 20자까지 입력됩니다. |
 | point | 사용자의 포인트입니다. 기본값은 0이며, 음수는 허용되지 않습니다. |
-| profile_path | 사용자 프로필 이미지 경로입니다. 기본값은 `"/basic.png"` 입니다. |
+| image_path | 사용자 프로필 이미지 경로입니다. 기본값은 `"/basic.png"` 입니다. |
 | is_active | 사용자의 활성 상태를 나타냅니다. 탈퇴 시 30일 유예기간이 제공되며 기본값은 `true`입니다. |
 | created_at | 사용자 가입 시각입니다. `TIMESTAMP` 타입입니다. |
 | updated_at | 마지막 수정 시각입니다. 기본값은 `created_at`과 같으며, 이후 수정 시 갱신됩니다. |
@@ -95,7 +95,7 @@ NOTEBOOK(노트북) 등 | Y |  |  |  |  |
 | 상품 가격 | point | INT |  | Y |  |  |  | UNSIGNED |
 | 수량 | count | INT |  | Y |  |  |  | UNSIGNED |
 | 특가상태 | is_discounted | BOOLEAN |  | Y | False |  |  |  |
-| 상품이미지 | product_image_path | VARCHAR(255) |  | Y |  |  |  |  |
+| 상품이미지 | image_path | VARCHAR(255) |  | Y |  |  |  |  |
 
 ### 내용
 
@@ -108,7 +108,7 @@ NOTEBOOK(노트북) 등 | Y |  |  |  |  |
 | point | 상품 가격입니다. 포인트 단위이며 음수는 허용되지 않습니다. |
 | count | 현재 판매 가능한 수량입니다. |
 | is_discounted | 상품이 현재 특가 상태인지 여부를 나타냅니다. 기본값은 `false`입니다. |
-| product_image_path | 상품 이미지 경로입니다. |
+| image_path | 상품 이미지 경로입니다. |
 
 ---
 
@@ -118,14 +118,14 @@ NOTEBOOK(노트북) 등 | Y |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 서비스 특가 상품 식별자 | id | BIGINT |  | Y |  | Y |  | AUTO_INCREMENT |
 | 서비스 상품 식별자 | service_product_id | BIGINT |  | Y |  |  | Y | ON DELETE CASCADE |
-| 특가 종류 | discount_type | ENUM | BASIC,
+| 특가 종류 | type | ENUM | BASIC,
 SPECIAL | Y | BASIC |  |  | 일반 특가일 경우
 : BASIC
 깜짝 특가일 경우
 : SPECIAL |
-| 할인가 | discount_price | INT |  | Y |  |  |  | UNSIGNED |
-| 할인율 | discount_rate | DECIMAL |  | Y |  |  |  |  |
-| 특가 수량 | discount_count | INT |  | Y |  |  |  |  |
+| 할인가 | price | INT |  | Y |  |  |  | UNSIGNED |
+| 할인율 | rate | DECIMAL |  | Y |  |  |  |  |
+| 특가 수량 | count | INT |  | Y |  |  |  |  |
 | 시작기간 | started_at | TIMESTAMP |  | Y |  |  |  |  |
 | 만료기간 | expires_at | TIMESTAMP |  | Y |  |  |  |  |
 
@@ -135,10 +135,10 @@ SPECIAL | Y | BASIC |  |  | 일반 특가일 경우
 | --- | --- |
 | id | 서비스 특가 상품을 식별하는 고유 번호입니다. `BIGINT` 타입으로 자동 증가하며 기본 키(`PK`)입니다. |
 | service_product_id | 어떤 상품이 특가 대상인지 나타내는 외래 키(`FK`)입니다. `service_product.id` 참조, `ON DELETE CASCADE`. |
-| discount_type | 특가 종류입니다. `ENUM`으로 특가 정책에 따라 데이터가 저장됩니다. |
-| discount_price | 할인 적용된 가격입니다. `상품 가격 - 상품 가격 x 할인율`의 값으로 저장됩니다. |
-| discount_rate | 할인율입니다. `DECIMAL(2,1)` 형식이며 `0.1~1.0` 범위를 갖습니다. |
-| discount_count | 특가로 제공되는 수량입니다. |
+| type | 특가 종류입니다. `ENUM`으로 특가 정책에 따라 데이터가 저장됩니다. |
+| price | 할인 적용된 가격입니다. `상품 가격 - 상품 가격 x 할인율`의 값으로 저장됩니다. |
+| rate | 할인율입니다. `DECIMAL(2,1)` 형식이며 `0.1~1.0` 범위를 갖습니다. |
+| count | 특가로 제공되는 수량입니다. |
 | started_at | 특가 시작 시각입니다. |
 | expires_at | 특가 종료 시각입니다. |
 
@@ -182,7 +182,7 @@ DESKSETUP(데스크셋업) | Y |  |  |  |  |
 | 이미지 식별자 | id | BIGINT |  | Y |  | Y |  | AUTO_INCREMENT |
 | 사용자 식별자 | user_id | BIGINT |  | Y |  |  | Y | image_type이 AI일 경우 <br>- SET NULL(Soft delete) <br>image_type이 ORIGINAL 또는 FREE일 경우<br>- ON DELETE CASCADE |
 | 게시글 식별자 | post_id | BIGINT |  |  |  |  | Y | image_type이 AI일 경우 <br>- SET NULL(Soft delete) <br>image_type이 ORIGINAL 또는 FREE일 경우<br>- ON DELETE CASCADE |
-| 이미지 종류 | image_type | ENUM | ORIGINAL(원본)<br>AI(AI가 생성한 이미지)FREE(자유 게시판 이미지) | Y |  |  |  |  |
+| 이미지 종류 | type | ENUM | ORIGINAL(원본)<br>AI(AI가 생성한 이미지)FREE(자유 게시판 이미지) | Y |  |  |  |  |
 | 게시글 종류 | post_type | ENUM | DESKSETUP(데스크셋업)<br>FREE(자유)<br>NONE(해당없음) | Y |  |  |  |  |
 | 이미지 경로 | image_path | VARCHAR(255) |  | Y |  |  |  |  |
 | 이미지 생성일자 | created_at | TIMESTAMP |  |  | NULL |  |  |  |
@@ -194,7 +194,7 @@ DESKSETUP(데스크셋업) | Y |  |  |  |  |
 | id | 이미지를 식별하는 고유 번호입니다. `BIGINT` 타입으로 자동 증가하며 기본 키(`PK`)입니다. |
 | user_id | 이미지 소유 사용자 ID입니다. `user.id`를 참조하며 `image_type`에 따라 삭제 정책이 다릅니다. |
 | post_id | 이미지가 포함된 게시글 ID입니다. `post.id`를 참조하며 `image_type`에 따라 삭제 정책이 다릅니다. |
-| image_type | 이미지의 유형입니다. `ORIGINAL`, `AI`, `FREE` 값을 가지는 `ENUM`입니다. |
+| type | 이미지의 유형입니다. `ORIGINAL`, `AI`, `FREE` 값을 가지는 `ENUM`입니다. |
 | post_type | 이미지가 포함된 게시글 유형입니다. `DESKSETUP`, `FREE`, `NONE` 중 하나입니다. |
 | image_path | 이미지 저장 경로입니다. |
 | created_at | 이미지 생성 시간입니다. AI 이미지의 경우에만 입력됩니다. |
@@ -251,7 +251,9 @@ DESKSETUP(데스크셋업) | Y |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 스크랩 식별자 | id | BIGINT |  | Y |  | Y |  | AUTO_INCREMENT |
 | 사용자 식별자 | user_id | BIGINT |  | Y |  |  | Y | ON DELETE CASCADE |
-| 게시글 식별자 | post_id | BIGINT |  | Y |  |  | Y | ON DELETE CASCADE |
+| 게시글 식별자 | post_id | BIGINT |  |  | NULL |  | Y | ON DELETE CASCADE |
+| 상품 식별자 | service_product_id | BIGINT |  |  | NULL |  | Y | ON DELETE CASCADE | 
+| 스크랩 종류 | type | ENUM | POST<br>PRODUCT | Y |  |  |  |  |
 | 활성상태 | is_active | BOOLEAN |  | Y | True |  |  |  |
 | 작성시간 | created_at | TIMESTAMP |  | Y |  |  |  |  |
 
@@ -260,6 +262,8 @@ DESKSETUP(데스크셋업) | Y |  |  |  |  |
 | id | 게시글을 식별하는 고유 번호입니다. `BIGINT` 타입으로 자동 증가하며 기본 키(`PK`)입니다. |
 | user_id | 스크랩을 한 사용자 ID입니다. `user.id` 참조, `ON DELETE CASCADE`입니다. |
 | post_id | 스크랩된 게시글 ID입니다. `post.id` 참조, `ON DELETE CASCADE`입니다. |
+| service_product_id | 스크랩된 서비스 상품입니다. service_product.id 참조, ON DELETE CASCADE입니다. |
+| type | 스크랩의 유형입니다. POST, PRODUCT 값을 가지는 ENUM입니다. |
 | is_active | 스크랩 상태입니다. `True` 또는 `False`로 토글되며 재사용됩니다. |
 | created_at | 스크랩이 생성된 시각입니다. |
 
@@ -321,9 +325,9 @@ DESKSETUP(데스크셋업) | Y |  |  |  |  |
 | ai_image_id | 관련된 AI 이미지 ID입니다. `Image.id`를 참조하며 `SET NULL`입니다. |
 | name | 추천 데스크 셋업 상품의 상품명입니다. |
 | price | 추천 데스크 셋업 상품의 가격입니다. |
-| product_place | 추천 데스크 셋업 상품의 판매처입니다.(Ex. 네이버, 쿠팡 등) |
-| product_url | 추천 데스크 셋업 상품의 판매 사이트입니다. |
-| product_image_url | 추천 데스크 셋업 상품의 이미지 경로입니다. |
+| purchase_place | 추천 데스크 셋업 상품의 판매처입니다.(Ex. 네이버, 쿠팡 등) |
+| purchase_url | 추천 데스크 셋업 상품의 판매 사이트입니다. |
+| image_url | 추천 데스크 셋업 상품의 이미지 경로입니다. |
 
 ---
 
