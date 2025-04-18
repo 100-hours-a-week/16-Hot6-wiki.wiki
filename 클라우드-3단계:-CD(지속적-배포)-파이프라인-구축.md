@@ -40,33 +40,39 @@
 
 ### prod
 
-0. Github Actions 아티펙트 준비 완료
-1. Cloud Engineer 배포 시작 트리거  
+```
+0.   Github Actions 아티펙트 준비 완료
+1.   Cloud Engineer 배포 시작 트리거  
 2-1. FE 정적 자산 S3 업로드 (v2)  
 2-2. BE/AI 서버 인스턴스 준비 (v2) 
-3. v1 BE 서버가 특정 HTTP 응답(배포 중인 걸 나타내는 상태 코드가 있다면 그걸로 등)
-4. CloudFront 오리진 전환 v1 → v2
-5. CloudFront 캐시 무효화
-6. LB 타겟 그룹에 v2로 전환
-7. 수동 테스트  
+3.   v1 BE 서버가 특정 HTTP 응답(배포 중인 걸 나타내는 상태 코드가 있다면 그걸로 등)
+4.   CloudFront 오리진 전환 v1 → v2
+5.   CloudFront 캐시 무효화
+6.   LB 타겟 그룹에 v2로 전환
+7.   수동 테스트  
 8-1. 테스트 통과: v1 제거 및 배포 완료
-8-2. 테스트 실패: v1 으로 롤팩
+8-2. 테스트 실패: v1 으로 롤백
+```
 
 ### dev
 
 #### FE
+```
 0. Github Actions 아티펙트 준비 완료
 1. 정적 파일 S3 업로드
 2. CloudFront 캐시 무효화
+```
 
 #### BE/AI
 
+```
 0. Github Actions 아티펙트 준비 완료
 1. Shared 서버 SSH 접속
 2. 개발 서버 SSH 접속
 3. 아티펙트 다운로드
 4. 서버 재시작(Systemctl)
 5. 배포 완료 / 실패 시 알람 전송
+```
 
 ## CD 설계 설명서
 
