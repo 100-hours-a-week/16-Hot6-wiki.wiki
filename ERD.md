@@ -88,8 +88,7 @@
 | 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 상품 식별자 | id | BIGINT |  | Y |  | Y |  | AUTO_INCREMENT |
-| 상품 분류 | tag | ENUM | MOUSE(마우스),
-NOTEBOOK(노트북) 등 | Y |  |  |  |  |
+| 상품 분류 | tag | ENUM | MOUSE(마우스)<br>NOTEBOOK(노트북) 등 | Y |  |  |  |  |
 | 상품명 | name | VARCHAR(30) |  | Y |  |  |  |  |
 | 상품 설명 | description | TEXT |  | Y |  |  |  |  |
 | 상품 가격 | point | INT |  | Y |  |  |  | UNSIGNED |
@@ -118,11 +117,7 @@ NOTEBOOK(노트북) 등 | Y |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 서비스 특가 상품 식별자 | id | BIGINT |  | Y |  | Y |  | AUTO_INCREMENT |
 | 서비스 상품 식별자 | service_product_id | BIGINT |  | Y |  |  | Y | ON DELETE CASCADE |
-| 특가 종류 | type | ENUM | BASIC,
-SPECIAL | Y | BASIC |  |  | 일반 특가일 경우
-: BASIC
-깜짝 특가일 경우
-: SPECIAL |
+| 특가 종류 | type | ENUM | BASIC<br>SPECIAL | Y | BASIC |  |  | 일반 특가일 경우<br>: BASIC<br>깜짝 특가일 경우<br>: SPECIAL |
 | 할인가 | price | INT |  | Y |  |  |  | UNSIGNED |
 | 할인율 | rate | DECIMAL |  | Y |  |  |  |  |
 | 특가 수량 | count | INT |  | Y |  |  |  |  |
@@ -150,8 +145,7 @@ SPECIAL | Y | BASIC |  |  | 일반 특가일 경우
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 게시글 식별자 | id | BIGINT |  | Y |  | Y |  | AUTO_INCREMENT |
 | 사용자 식별자 | user_id | BIGINT |  | Y |  |  | Y | ON DELETE CASCADE |
-| 분류 | type | ENUM | FREE(자유),
-DESKSETUP(데스크셋업) | Y |  |  |  |  |
+| 분류 | type | ENUM | FREE(자유)<br>DESKSETUP(데스크셋업) | Y |  |  |  |  |
 | 제목 | title | VARCHAR(26) |  | Y |  |  |  |  |
 | 본문 | content | TEXT |  | Y |  |  |  |  |
 | 댓글수 | comment_count | INT |  | Y | 0 |  |  | UNSIGNED |
@@ -340,10 +334,7 @@ DESKSETUP(데스크셋업) | Y |  |  |  |  |
 | 송신 사용자 식별자 | sender_user_id | BIGINT |  | Y |  |  | Y | ON DELETE CASCADE |
 | 게시글 식별자 | post_id | BIGINT |  | Y |  |  | Y | ON DELETE CASCADE |
 | 댓글 식별자 | comment_id | BIGINT |  |  | NULL |  | Y | ON DELETE CASCADE |
-| 알림 유형 | type | ENUM | COMMENT(댓글),
-RECOMMENT(대댓글),
-LIKE(좋아요),
-SCRAP(스크랩) | Y |  |  |  |  |
+| 알림 유형 | type | ENUM | COMMENT(댓글)<br>RECOMMENT(대댓글)<br>LIKE(좋아요)<br>SCRAP(스크랩) | Y |  |  |  |  |
 | 확인 상태 | is_read | BOOLEAN |  | Y | False |  |  |  |
 | 생성일시 | created_at | TIMESTAMP |  | Y |  |  |  |  |
 
