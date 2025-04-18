@@ -23,6 +23,22 @@
 
 ## CD 파이프라인 흐름도
 
+### prod
+
+![image](https://github.com/user-attachments/assets/77179ff9-fecd-4cbd-9972-7d7a4d7a7fec)
+
+0. Github Actions 아티펙트 준비 완료
+1. BE/AI 서버 인스턴스 준비 (v2) 
+2. FE 정적 자산 업로드 (S3에 /v2/)
+3. v1 BE 서버가 특정 HTTP 응답(배포 중인 걸 나타내는 상태 코드가 있다면 그걸로 등)
+4. CloudFront 오리진 전환 → /v2/
+5. CloudFront 캐시 무효화
+6. LB 타겟 그룹에 v2만 남도록
+7. 테스트 후 문제 없으면 롤백 조건 설정하고 완료
+8. 만약 문제 발생 시 v1으로 다시 전환하고 v1은 정상 응답함
+
+### dev
+
 ## CD 설계 설명서
 
 ## 설정 및 스크립트 명세
