@@ -11,11 +11,28 @@
 
 # 흐름도
 ```text
-POST /generate ──▶ [FastAPI 서버]
-                     └── Stable Diffusion으로 이미지 생성
-                     └── 이미지 → S3 업로드
-                     └── S3 URL 생성
-         ◀──────── 응답: { "image_url": "https://bucket.s3.amazonaws.com/..." }
+클라이언트 ──▶ FastAPI 서버
+               └── User Input 수신 (이미지 + 텍스트)
+
+               └── Image-to-Text 모델 실행
+                   └── 이미지에서 물품 및 텍스트 정보 추출
+
+               └── Queue 판별
+                   └── 데스크 이미지인지 판단
+
+                   └── Yes일 경우:
+                       └── Prompt 구성 (Image + Text + LoRA)
+                       └── Prompt Engineering 적용
+                       └── Stable Diffusion 모델로 합성 이미지 생성
+
+                   └── 아니거나 오류 발생 시:
+                       └── Naver Shopping API 호출
+                       └── 최저가 링크 및 물품 URL 확보
+
+               └── 최종 이미지 S3에 저장
+               └── S3 이미지 URL 생성
+
+클라이언트 ◀── 응답
 ```
 # `generate` 입⋅출력 명세
 
