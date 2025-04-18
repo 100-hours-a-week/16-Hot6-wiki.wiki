@@ -3,7 +3,7 @@
 # API의 엔드포인트 목록과 기능 설명
 |Endpoint|Method|설명|
 |---|--|---------|
-|`/generate`|POST|텍스트 프롬프트를 입력받아 이미지를 생성|
+|`/v1/generate`|POST|텍스트 프롬프트를 입력받아 이미지를 생성|
 |`/healthcheck`|GET|서버 상태를 확인 (GCP 이용하므로 check가 필요하다고 판단됨)|
 |`/info`|GET|사용 중인 모델 정보 및 설정 반환 (서버 버전, 해상도 등)|
 
@@ -21,13 +21,7 @@ POST /generate ──▶ [FastAPI 서버]
 
 ```json
 {
-  "image_url": "https://bucket.s3.amazonaws.com/images/12.png",
-  "prompt": "Given this desk photo, generate a realistic image by compositing a desk setup that aesthetically matches and complements the existing environment.",
-  "negative_prompt": "blurry, low resolution, distorted, deformed, people, human, cartoon, anime, painting, clutter, messy background, bad lighting, duplicate, twin, cloned",
-  "num_inference_steps": 50,
-  "guidance_scale": 7.5,
-  "height": 1024,
-  "width": 1024
+  "initial_image_url": "https://bucket.s3.amazonaws.com/images/12.png",
 }
 ```
 ### 1. image_url
