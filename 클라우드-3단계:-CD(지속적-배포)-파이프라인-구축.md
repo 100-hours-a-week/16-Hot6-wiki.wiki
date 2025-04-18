@@ -23,23 +23,36 @@
 
 ## CD 파이프라인 흐름도
 
+<table>
+  <tr>
+    <th>✅ Dev 환경 CI/CD 흐름도</th>
+    <th>✅ Prod 환경 Delivery 시나리오</th>
+  </tr>
+  <tr>
+    <td>
+      <img src="https://github.com/user-attachments/assets/2463eb06-3cfe-471e-abed-a4c4b862aa2f" width="400">
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/afcf1a02-c199-4cd8-a40f-c9ee206e8a01" width="400">
+    </td>
+  </tr>
+</table>
+
 ### prod
 
-![image](https://github.com/user-attachments/assets/661cc34b-6a5d-4dbe-affd-ecbab304e2d2)
-
 0. Github Actions 아티펙트 준비 완료
-1. BE/AI 서버 인스턴스 준비 (v2) 
-2. FE 정적 자산 업로드 (S3에 /v2/)
+1. Cloud Engineer 배포 시작 트리거  
+2-1. FE 정적 자산 S3 업로드 (v2)  
+2-2. BE/AI 서버 인스턴스 준비 (v2) 
 3. v1 BE 서버가 특정 HTTP 응답(배포 중인 걸 나타내는 상태 코드가 있다면 그걸로 등)
-4. CloudFront 오리진 전환 → /v2/
+4. CloudFront 오리진 전환 v1 → v2
 5. CloudFront 캐시 무효화
-6. LB 타겟 그룹에 v2만 남도록
-7. 테스트 후 문제 없으면 롤백 조건 설정하고 완료
-8. 만약 문제 발생 시 v1으로 다시 전환하고 v1은 정상 응답함
+6. LB 타겟 그룹에 v2로 전환
+7. 수동 테스트  
+8-1. 테스트 통과: v1 제거 및 배포 완료
+8-2. 테스트 실패: v1 으로 롤팩
 
 ### dev
-
-![image](https://github.com/user-attachments/assets/705f5a11-0938-43f8-879f-84eb92bfed3e)
 
 #### FE
 0. Github Actions 아티펙트 준비 완료
@@ -54,7 +67,6 @@
 3. 아티펙트 다운로드
 4. 서버 재시작(Systemctl)
 5. 배포 완료 / 실패 시 알람 전송
-
 
 ## CD 설계 설명서
 
