@@ -267,6 +267,8 @@ CI는 다음과 같은 방식으로 위 문제들을 해소해줍니다.
 
 ![image](https://github.com/user-attachments/assets/cd7b0446-d7dd-4384-95be-48fb90c6dd82)
 
+[아키텍처 설명 포함 링크](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5%EC%9D%84-%EA%B7%B8%EB%A0%87%EA%B2%8C-%EC%88%98%EB%A6%BD%ED%96%88%EB%82%98%EC%9A%94)
+
 ### 아키텍처 다이어그램
 
 ![image](https://github.com/user-attachments/assets/cfb79894-733a-4e1f-8843-d7d71f0e33f8)
