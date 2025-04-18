@@ -176,7 +176,7 @@
 | 이미지 식별자 | id | BIGINT |  | Y |  | Y |  | AUTO_INCREMENT |
 | 사용자 식별자 | user_id | BIGINT |  | Y |  |  | Y | image_type이 AI일 경우 <br>- SET NULL(Soft delete) <br>image_type이 ORIGINAL 또는 FREE일 경우<br>- ON DELETE CASCADE |
 | 게시글 식별자 | post_id | BIGINT |  |  |  |  | Y | image_type이 AI일 경우 <br>- SET NULL(Soft delete) <br>image_type이 ORIGINAL 또는 FREE일 경우<br>- ON DELETE CASCADE |
-| 이미지 종류 | type | ENUM | ORIGINAL(원본)<br>AI(AI가 생성한 이미지)FREE(자유 게시판 이미지) | Y |  |  |  |  |
+| 이미지 종류 | type | ENUM | ORIGINAL(원본)<br>AI(AI가 생성한 이미지)<br>FREE(자유 게시판 이미지) | Y |  |  |  |  |
 | 게시글 종류 | post_type | ENUM | DESKSETUP(데스크셋업)<br>FREE(자유)<br>NONE(해당없음) | Y |  |  |  |  |
 | 이미지 경로 | image_path | VARCHAR(255) |  | Y |  |  |  |  |
 | 이미지 생성일자 | created_at | TIMESTAMP |  |  | NULL |  |  |  |
