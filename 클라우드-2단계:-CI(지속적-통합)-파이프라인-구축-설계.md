@@ -772,8 +772,10 @@ jobs:
         with:
           name: ai-server
           path: artifact/
+```
 
 다운로드 및 전송
+
 ```bash
 scp -i ~/.ssh/your-key.pem ai-server.zip your-user@your-ai-server:/home/ubuntu/onthetop-ai
 ```
