@@ -39,9 +39,82 @@
 
 ### dev
 
+![image](https://github.com/user-attachments/assets/705f5a11-0938-43f8-879f-84eb92bfed3e)
+
+#### FE
+0. Github Actions 아티펙트 준비 완료
+1. 정적 파일 S3 업로드
+2. CloudFront 캐시 무효화
+
+#### BE/AI
+
+0. Github Actions 아티펙트 준비 완료
+1. Shared 서버 SSH 접속
+2. 개발 서버 SSH 접속
+3. 아티펙트 다운로드
+4. 서버 재시작(Systemctl)
+5. 배포 완료 / 실패 시 알람 전송
+
+
 ## CD 설계 설명서
 
 ## 설정 및 스크립트 명세
+
+### BE / AI systemd 서버 설정 및 배포 명령
+
+#### Spring
+
+```ini
+[Unit]
+Description=Spring Boot Backend Service
+After=network.target
+
+[Service]
+User=ec2-user
+ExecStart=/usr/bin/java -jar /home/ec2-user/artifacts/backend-latest.jar
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+````
+
+#### FastAPI
+
+```ini
+[Unit]
+Description=FastAPI AI Service
+After=network.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user/onthetop-ai
+ExecStart=/home/ec2-user/onthetop-ai/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+```
+
+#### 배포
+
+```bash
+# Spring
+sudo systemctl restart backend.service
+
+# FastAPI
+sudo systemctl restart ai.service
+```
+
+### Github Actions
+
+#### React
+
+#### Spring
+
+#### FastAPI
 
 ## MVP 버전 아키텍처
 
