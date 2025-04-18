@@ -25,7 +25,7 @@
 
 ### prod
 
-![image](https://github.com/user-attachments/assets/77179ff9-fecd-4cbd-9972-7d7a4d7a7fec)
+![image](https://github.com/user-attachments/assets/661cc34b-6a5d-4dbe-affd-ecbab304e2d2)
 
 0. Github Actions 아티펙트 준비 완료
 1. BE/AI 서버 인스턴스 준비 (v2) 
