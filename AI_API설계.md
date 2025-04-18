@@ -127,6 +127,37 @@ async def generate_image(req: PromptRequest):
 }
 ```
 
+### 1. initial_image_url
+**`type`** : string<br/>
+<br/>
+**S3에 저장된 원본 이미지의 URL**
+<br/>
+
+### 2. processed_image_url
+**`type`** : string<br/>
+<br/>
+**AI모델을 이용한 합성된 이미지**
+<br/>
+
+### 3. Item_i
+**`type`** : list<br/>
+<br/>
+**추천된 아이템 이름, 아이템에 대한 세부정보 포함**
+<br/>
+- title: 쇼핑몰 판매 페이지의 title<br/>
+  `type`: string
+- price: 해당 제품의 가격<br/>
+  `type`: string
+- mall: 쇼핑몰 이름(쇼핑몰이 없으면 네이버로 return)<br/>
+  `type`: string
+- category3: 하위 카테고리2 (ex. 마우스)<br/>
+  `type`: string
+- category4: 하위 카테고리1 (ex. 유선마우스)<br/>
+  `type`: string
+- link: 상품 판매 페이지 링크<br/>
+  `type`: string
+- image: 상품 대표 이미지<br/>
+  `type`: string
 
 ## 오류 처리 방안 및 예외 사항
 - 유효성 검사(Validation)
