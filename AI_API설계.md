@@ -406,4 +406,4 @@ async def generate_image(req: PromptRequest):
       3. 결론
         - 프론트엔드 웹/앱에서 주기적으로 확인 가능한 Polling 방식을 사용할 예정
         - 사내 연동, 백엔드 -> 백엔드 고성능 서버 통신이 필요하면 Webhook
-          - 초기 MVP, 구조 단순 -> Polling으로 시작하고 Webhook 확장 고려````````````
+          - 초기 MVP, 구조 단순 -> Polling으로 시작하고 Webhook 확장 고려
