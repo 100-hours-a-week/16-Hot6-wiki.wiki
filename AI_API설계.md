@@ -38,7 +38,7 @@
 
 `/generate` - POST
 
-```json
+```jsonc
 {
   "initial_image_url": "https://bucket.s3.amazonaws.com/images/12.png",
 }
@@ -102,7 +102,7 @@ async def generate_image(req: PromptRequest):
 ```
 
 ## `/generate` 응답 예시
-```json
+```jsonc
 {
   "initial_image_url": "https://bucket.s3.amazonaws.com/images/12.png",
   "processed_image_url": "https://bucket.s3.amazonaws.com/images/123.png",
@@ -255,7 +255,7 @@ async def generate_image(req: PromptRequest):
               응답
               <br/>
 
-              ```json
+              ```jsonc
               {
                 "task_id": "xyz123",
                 "status": "queued"
@@ -263,7 +263,7 @@ async def generate_image(req: PromptRequest):
               ```
 
             - `/result/{task_id}` - GET
-              ```json
+              ```jsonc
               {
                 "status": "processing"
               }
@@ -271,7 +271,7 @@ async def generate_image(req: PromptRequest):
               작업이 완료되면 예시코드
               <br/>
 
-              ```json
+              ```jsonc
               {
                 "status": "done",
                 "initial_image_url": "https://bucket.s3.amazonaws.com/images/12.png",
@@ -355,7 +355,7 @@ async def generate_image(req: PromptRequest):
             - webhook_url로 POST되는 JSON
             <br/>
             
-              ```json
+              ```jsonc
               {
                 "status": "done",
                 "initial_image_url": "https://bucket.s3.amazonaws.com/images/12.png",
