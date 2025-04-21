@@ -1,44 +1,9 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
 
 ## 서비스 아키텍처 다이어그램
 
-```mermaid
-flowchart LR
-  subgraph Client
-    UI[Web/Mobile Client]
-  end
+![AI_API_다이어그램-v1 서비스 아키텍처 drawio](https://github.com/user-attachments/assets/06033377-1434-4407-8c0b-67cee24b1f4e)
 
-  subgraph FastAPI_App
-    AGW["API Gateway\n(app/main.py)"]
-    subgraph Routers
-      V1["/app/routers/generated/v1/..."]
-      V2["/app/routers/generated/v2 (stub)"]
-    end
-    subgraph Services
-      Classify(Classify_cnn Service)
-      D3[DALL·E 3 Service]
-      G4[GPT‑4o Service]
-      CUST[Custom Inference Service]
-      STG[S3 Storage Service]
-    end
-
-    UI --> AGW
-    AGM --> Classify
-    Classify --> V1
-    Classify --> V2
-    Classify --> AGW
-    AGW --> UI
-
-    V1 --> G4
-    G4 --> D3
-    D3 --> STG
-    STG --> AGW
-
-    V2 --> CUST
-    CUST --> STG
-    STG --> AGW
-
-  end
-```
 
 ---
 
