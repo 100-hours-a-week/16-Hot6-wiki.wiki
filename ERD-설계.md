@@ -494,7 +494,7 @@ created_at | 스크랩이 생성된 시각입니다.
     - 한 개의 게시글에서 여러 알림을 보낼 수 있어 Notification 테이블과 연결됨 (`1 : N`)
     - 한 개의 댓글은 여러 알림을 보낼 수 있어 Notification 테이블과 연결됨 (`1 : N`)
 ---
-<h2>포인트 내역 테이블 (PointTransaction)</h2>
+<h2>포인트 내역 테이블 (PointHistory)</h2>
 
 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
 -- | -- | -- | -- | -- | -- | -- | -- | --
