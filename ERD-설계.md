@@ -377,17 +377,13 @@ updated_at | 대댓글 수정 시각입니다. 생성 시 created_at과 동일�
 작성시간 | created_at | TIMESTAMP |   | Y |   |   |   |  
 
 
-<!-- notionvc: 6c479e1e-e6ba-4ab5-9c8b-1096d9b5a662 -->
-
-
 ### 내용
 항목 | 내용
 -- | --
 id | 게시글을 식별하는 고유 번호입니다. BIGINT 타입으로 자동 증가하며 기본 키(PK)입니다.
 user_id | 스크랩을 한 사용자 ID입니다. user.id 참조, ON DELETE CASCADE입니다.
-post_id | 스크랩된 게시글 ID입니다. post.id 참조, ON DELETE CASCADE입니다.
-service_product_id | 스크랩된 서비스 상품입니다. service_product.id 참조, ON DELETE CASCADE입니다.
-type | 스크랩의 유형입니다.(POST, PRODUCT : 게시글, 상품)
+type | 스크랩의 유형입니다.(POST, PRODUCT , RECOMMEND: 게시글, 상품, 추천 상품)
+target_id | 스크랩 적용 대상의 pk 값입니다. (post_id, service_product_id, desk_setup_id)
 is_active | 스크랩 상태입니다. True 또는 False로 토글되며 재사용됩니다.
 created_at | 스크랩이 생성된 시각입니다.
 
