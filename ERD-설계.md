@@ -494,20 +494,19 @@ created_at | 스크랩이 생성된 시각입니다.
     - 한 개의 게시글에서 여러 알림을 보낼 수 있어 Notification 테이블과 연결됨 (`1 : N`)
     - 한 개의 댓글은 여러 알림을 보낼 수 있어 Notification 테이블과 연결됨 (`1 : N`)
 ---
-<h2>포인트 내역 테이블 (PointHistory)</h2>
+## 포인트 내역 테이블 (PointHistory)
 
 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
 -- | -- | -- | -- | -- | -- | -- | -- | --
 포인트 사용 내역 식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
 사용자 식별자 | user_id | BIGINT |   | Y |   |   | Y | ON DELETE CASCADE
-변화량 | amount | INT |   | Y |   |   |   |  
+변화량 | amount | INT |   | Y |   |   |   | UNSIGNED
 처리 후 포인트 | balance_after | INT |   | Y |   |   |   |  
 처리 유형 | type | VARCHAR(20) |   | Y |   |   |   |  
 사용/적립 사유 | description | VARCHAR(30) |   | Y |   |   |   |  
 생성일시 | created_at | TIMESTAMP |   | Y |   |   |   |  
 
-<h3>내용</h3>
-
+### 내용
 항목 | 내용
 -- | --
 id | 포인트 내역을 식별하는 고유 번호입니다. BIGINT 타입으로 자동 증가하며 기본 키(PK)입니다.
@@ -518,5 +517,6 @@ type | 포인트 처리 유형입니다. (EARN, USE, REVERT : 적립, 사용, �
 description | 사용/적립 사유입니다.
 created_at | 포인트 내역 생성 시각입니다.
 
-
-<!-- notionvc: 55eb5526-5214-44b8-a07f-5f416aeda86b -->
+- 설명: 포인트 적립 내역을 관리하는 테이블입니다.
+- 기능적 역할
+    - 한 명의 사용자는 여러 포인트 적립 내역을 가질 수 있어 User 테이블과 연결됨 (`1 : N`)
