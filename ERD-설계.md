@@ -2,117 +2,155 @@
 
 ## 사용자 테이블 (User)
 
-| 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 사용자식별자 | id | BIGINT |  | Y |  | Y |  | AUTO_INCREMENT |
-| 권한 | role | VARCHAR(30) |  | Y |  |  |  |  |
-| 이메일 | email | VARCHAR(255) |   | Y |   |   |   |  
-| 제공기업번호 | provider_id | VARCHAR(50) |  | Y |  |  |  |  |
-| 카테부 닉네임 | nickname_kakao | VARCHAR(20) |  |  |  |  |  |  |
-| 익명 닉네임 | nickname_community | VARCHAR(20) |  | Y |  |  |  |  |
-| 포인트 | point | INT |  | Y | 0 |  |  | UNSIGNED |
-| 프로필 사진 | image_path | VARCHAR(255) |  | Y | /basic.png |  |  |  |
-| 활성상태 | is_active | BOOLEAN |  | Y | true |  |  |  |
-| 생성일자 | created_at | TIMESTAMP |  | Y |  |  |  |  |
-| 수정일자 | updated_at | TIMESTAMP |  | Y | created_at |  |  |  |
+컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
+-- | -- | -- | -- | -- | -- | -- | -- | --
+사용자식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
+이메일 | email | VARCHAR(255) |   | Y |   |   |   |  
+권한 | role | VARCHAR(30) |   | Y |   |   |   |  
+카테부 닉네임 | nickname_kakao | VARCHAR(20) |   |   |   |   |   |  
+익명 닉네임 | nickname_community | VARCHAR(20) |   | Y |   |   |   |  
+포인트 | point | INT |   | Y | 0 |   |   | UNSIGNED
+프로필 사진 | image_path | VARCHAR(255) |   | Y | /basic.png |   |   |  
+활성상태 | is_active | BOOLEAN |   | Y | TRUE |   |   |  
+생성일자 | created_at | TIMESTAMP |   | Y |   |   |   |  
+수정일자 | updated_at | TIMESTAMP |   | Y | created_at |   |   |  
+삭제일자 | deleted_at | TIMESTAMP |   |   | NULL |   |   |  
 
 ### 내용
 
-| 항목 | 설명 |
-| --- | --- |
-| id | 사용자를 식별하는 고유 번호입니다. `BIGINT` 타입으로 자동 증가하며 기본 키(`PK`)입니다. |
-| role | 사용자의 권한을 나타냅니다. (ADMIN, USER : 관리자, 사용자) |
-| email | 사용자의 이메일을 나타냅니다. |
-| provider_id | 해당 OAuth 제공자에서의 사용자 고유 ID입니다. 중복 없이 유일해야 하며, 일반적으로 20자 ~ 30자 이내로 구성되어 최대 50자로 지정합니다. |
-| provider + provider_id | 조회 시 복합키로 사용되고 `UNIQUE` 해야한다. |
-| nickname_kakao | 카카오 인증 후 사용하는 카테부 이름입니다. 로그인 후 첫 사용자 인증 이후 설정 가능하며 최대 20자까지 입력됩니다. |
-| nickname_community | 커뮤니티 활동 시 사용하는 익명 닉네임입니다. 회원가입 시 랜덤으로 기본값이 제공되며 변경 가능합니다. 최대 20자까지 입력됩니다. |
-| point | 사용자의 포인트입니다. 기본값은 0이며, 음수는 허용되지 않습니다. |
-| image_path | 사용자 프로필 이미지 경로입니다. 기본값은 `"/basic.png"` 입니다. |
-| is_active | 사용자의 활성 상태를 나타냅니다. 탈퇴 시 30일 유예기간이 제공되며 기본값은 `true`입니다. |
-| created_at | 사용자 가입 시각입니다. `TIMESTAMP` 타입입니다. |
-| updated_at | 마지막 수정 시각입니다. 기본값은 `created_at`과 같으며, 이후 수정 시 갱신됩니다. |
-| deleted_at | 회원 탈퇴 시각입니다. 기본값은 NULL입니다. |
+항목 | 설명
+-- | --
+id | 사용자를 식별하는 고유 번호입니다. BIGINT 타입으로 자동 증가하며 기본 키(PK)입니다.
+email | 사용자의 이메일을 나타냅니다.
+role | 사용자의 권한을 나타냅니다. (ADMIN, USER : 관리자, 사용자)
+nickname_kakao | 카카오 인증 후 사용하는 카테부 이름입니다. 로그인 후 첫 사용자 인증 이후 설정 가능하며 최대 20자까지 입력됩니다.
+nickname_community | 커뮤니티 활동 시 사용하는 익명 닉네임입니다. 회원가입 시 랜덤으로 기본값이 제공되며 변경 가능합니다. 최대 20자까지 입력됩니다.
+point | 사용자의 포인트입니다. 기본값은 0이며, 음수는 허용되지 않습니다.
+image_path | 사용자 프로필 이미지 경로입니다. 기본값은 "/basic.png" 입니다.
+is_active | 사용자의 활성 상태를 나타냅니다. 탈퇴 시 30일 유예기간이 제공되며 기본값은 true입니다.
+created_at | 사용자 가입 시각입니다. TIMESTAMP 타입입니다.
+updated_at | 마지막 수정 시각입니다. 기본값은 created_at과 같으며, 이후 수정 시 갱신됩니다.
+deleted_at | 회원 탈퇴 시각입니다. 기본값은 NULL입니다.
+
+- nickname_kakao가 nullable한 이유는 OAuth 가입 후 인증번호를 통한 카테부 사용자 인증 후 사용자가 카테부에서 사용하는 닉네임을 설정하도록 하기 위함이다.
+    - 설정하지 않으면 포인트로 특가 제품 구매 시 수령 불가
+
+<br>
+
+- 설명: 사용자 정보를 관리하는 테이블입니다.
+- 기능적 역할
+    - 한 명의 사용자는 하나의 OAuth 토큰을 가질 수 있어 OAuthToken 테이블과 연결됨 (`1 : 1`)
+    - 한 명의 사용자는 여러 주문을 진행할 수 있어 Order 테이블과 연결됨 (`1 : N`)
+    - 한 명의 사용자는 여러 게시글을 작성할 수 있어 Post 테이블과 연결됨 (`1 : N`)
+    - 한 명의 사용자는 여러 댓글을 작성할 수 있어 Comment 테이블과 연결됨 (`1 : N`)
+    - 한 명의 사용자는 여러 대댓글을 작성할 수 있어 Recomment 테이블과 연결됨 (`1 : N`)
+    - 한 명의 사용자는 여러 게시물에 좋아요를 누를 수 있어 Like 테이블과 연결됨 (`1 : N`)
+    - 한 명의 사용자는 여러 게시물을 스크랩할 수 있어 Bookmark 테이블과 연결됨 (`1 : N`)
+    - 한 명의 사용자는 여러 알림을 받을 수 있어 Notification 테이블과 연결됨 (`1 : N`)
+    - 한 명의 사용자는 여러 생성 이미지를 가질 수 있어 AiImage 테이블과 연결됨 (`1 : N`)
+
 ---
 
 ## OAuth 토큰 테이블 (OAuthToken)
 
-| 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| OAuth식별자 | id | BIGINT |  | Y |  | Y |  | AUTO_INCREMENT |
-| 사용자식별자 | user_id | BIGINT |  | Y |  |  | Y | ON DELETE CASCADE |
-| 제공기업명 | provider | VARCHAR(30) |  | Y |  |  |  |  |
-| 접근 토큰 | access_token | TEXT |  | Y |  |  |  |  |
-| 리프레쉬 토큰 | refresh_token | TEXT |  | Y |  |  |  |  |
-| 생성일자 | created_at | TIMESTAMP |  | Y |  |  |  |  |
-| 수정일자 | updated_at | TIMESTAMP |  | Y | created_at |  |  |  |
+컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
+-- | -- | -- | -- | -- | -- | -- | -- | --
+OAuth식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
+사용자식별자 | user_id | BIGINT |   | Y |   |   | Y | ON DELETE CASCADE
+제공기업명 | provider | VARCHAR(30) |   | Y |   |   |   |  
+제공기업번호 | provider_id | VARCHAR(50) |   | Y |   |   |   |  
+접근 토큰 | access_token | TEXT |   | Y |   |   |   |  
+리프레쉬 토큰 | refresh_token | TEXT |   | Y |   |   |   |  
+생성일자 | created_at | TIMESTAMP |   | Y |   |   |   |  
+수정일자 | updated_at | TIMESTAMP |   | Y | created_at |   |   |  
 
 ### 내용
 
-| 항목 | 설명 |
-| --- | --- |
-| id | 각 토큰의 고유 식별자입니다. `BIGINT` 타입, 자동 증가, 기본 키(`PK`)입니다. |
-| user_id | 어떤 사용자에게 발급된 토큰인지 나타내는 외래 키(`FK`)입니다. `user.id`를 참조하며 `ON DELETE CASCADE`가 적용됩니다. |
-| provider | OAuth 제공자 이름입니다. 예: kakao. 최대 30자로 지정합니다 |
-| access_token | API 요청 시 사용하는 접근 토큰입니다. |
-| refresh_token | `access_token`이 만료되었을 때 새로 발급받기 위한 토큰입니다. |
-| created_at | 토큰 생성 시각입니다. |
-| updated_at | 토큰 수정 시각입니다. 생성 시 `created_at`과 같으며 이후 수정되면 갱신됩니다. |
-| ~~expires_at~~ | ~~접근 토큰이 만료되는 시간입니다. 이 값을 기준으로 재발급 필요 여부를 판단합니다.~~ |
+항목 | 설명
+-- | --
+id | 각 토큰의 고유 식별자입니다. BIGINT 타입, 자동 증가, 기본 키(PK)입니다.
+user_id | 어떤 사용자에게 발급된 토큰인지 나타내는 외래 키(FK)입니다. user.id를 참조하며 ON DELETE CASCADE가 적용됩니다.
+provider | OAuth 제공자 이름입니다. (예: kakao) 일반적으로 12자 ~ 20자 이내로 구성되어 최대 30자로 지정합니다.
+provider_id | 해당 OAuth 제공자에서의 사용자 고유 ID입니다. 일반적으로 20자 ~ 30자 이내로 구성되어 최대 50자로 지정합니다.
+access_token | API 요청 시 사용하는 접근 토큰입니다.
+refresh_token | access_token이 만료되었을 때 새로 발급받기 위한 토큰입니다.
+created_at | 토큰 생성 시각입니다.
+updated_at | 토큰 수정 시각입니다. 생성 시 created_at과 같으며 이후 수정되면 갱신됩니다.
 
+- 설명: 사용자의 OAuth 토큰 정보를 관리하는 테이블입니다.
+- 기능적 역할
+    - 한 명의 사용자는 하나의 OAuth 토큰을 가질 수 있어 User 테이블과 연결됨 (`1 : 1`)
 ---
 
 ## 주문 테이블 (Order)
 
-| 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 주문 식별자 | id | BIGINT |  | Y |  | Y |  | AUTO_INCREMENT |
-| 사용자 식별자 | user_id | BIGINT |  | Y |  |  | Y | SET NULL(Soft delete) |
-| 제품 식별자 | product_id | BIGINT |  | Y |  |  | Y | SET NULL(Soft delete) |
-| 제품 가격 | price | INT |  | Y |  |  |  | UNSIGNED |
-| 구매 수량 | count | INT |  | Y |  |  |  | UNSIGNED |
-| 주문상태 | status | VARCHAR(30) |  |  |  |  |  |  |
-| 주문일시 | ordered_at | TIMESTAMP |  | Y |  |  |  |  |
+컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
+-- | -- | -- | -- | -- | -- | -- | -- | --
+주문 식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
+사용자 식별자 | user_id | BIGINT |   | Y |   |   | Y | SET NULL(Soft delete)
+제품 식별자 | product_id | BIGINT |   | Y |   |   | Y | SET NULL(Soft delete)
+제품 가격 | price | INT |   | Y |   |   |   | UNSIGNED
+구매 수량 | count | INT |   | Y |   |   |   | UNSIGNED
+주문상태 | status | VARCHAR(30) |   | Y | PAID(주문완료) |   |   |  
+주문일시 | ordered_at | TIMESTAMP |   | Y |   |   |   |  
 
 ### 내용
 
-| 컬럼명 | 내용 |
-| --- | --- |
-| id | 주문 정보를 식별하는 고유 번호입니다. `BIGINT` 타입으로 자동 증가하며 기본 키(`PK`)입니다. |
-| user_id | 주문한 사용자 ID입니다. 외래 키(`FK`)로 `user.id`를 참조하며, 사용자 삭제 시 `SET NULL`로 설정됩니다. |
-| product_id | 주문된 상품의 ID입니다. 외래 키(`FK`)로 `product.id`를 참조하며, 상품 삭제 시 `SET NULL`로 설정됩니다. |
-| price | 주문 당시의 상품 가격입니다. |
-| count | 주문 수량입니다. 음수는 허용되지 않습니다. |
-| status | 주문 상태입니다. (PAID, CONFIRMED, DELIVERED; 결제 완료, 주문 확인, 배송 완료) |
-| ordered_at | 주문한 시간입니다. `TIMESTAMP` 타입입니다. |
+컬럼명 | 내용
+-- | --
+id | 주문 정보를 식별하는 고유 번호입니다. BIGINT 타입으로 자동 증가하며 기본 키(PK)입니다.
+user_id | 주문한 사용자 ID입니다. 외래 키(FK)로 user.id를 참조하며, 사용자 삭제 시 SET NULL로 설정됩니다.
+product_id | 주문된 상품의 ID입니다. 외래 키(FK)로 product.id를 참조하며, 상품 삭제 시 SET NULL로 설정됩니다.
+price | 주문 당시의 상품 가격입니다. 음수는 허용되지 않습니다.
+count | 주문 수량입니다. 음수는 허용되지 않습니다.
+status | 주문 상태입니다. (PAID, CONFIRMED, DELIVERED; 결제 완료, 주문 확인, 배송 완료)
+ordered_at | 주문한 시간입니다. TIMESTAMP 타입입니다.
+
+- price 반정규화(제품 정보 변경 시 이전 정보를 확인할 방법이 없다.)
+    - 제품가격: 특가 당시에 구입한 품목이 다시 원가로 돌아 갔을 때, 이전에 구입했던 금액을 조회할 방법이 없다.
+
+<br>
+
+- 설명: 사용자의 주문 정보를 관리하는 테이블입니다.
+- 기능적 역할
+    - 한 명의 사용자는 여러 주문을 진행할 수 있어 User 테이블과 연결됨 (`1 : N`)
+    - 하나의 주문은 하나의 상품을 구매할 수 있어 ServiceProduct 테이블과 연결됨 (`1 : 1`)
+
+---
 
 ## 서비스 상품 테이블 (ServiceProduct)
 
-| 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 상품 식별자 | id | BIGINT |  | Y |  | Y |  | AUTO_INCREMENT |
-| 상품 분류 | type | VARCHAR(30) |  | Y |  |  |  |  |
-| 상품명 | name | VARCHAR(30) |  | Y |  |  |  |  |
-| 상품 설명 | description | TEXT |  | Y |  |  |  |  |
-| 상품 가격 | point | INT |  | Y |  |  |  | UNSIGNED |
-| 수량 | count | INT |  | Y |  |  |  | UNSIGNED |
-| 특가상태 | is_discounted | BOOLEAN |  | Y | False |  |  |  |
-| 활성상태 | is_active | BOOLEAN |  | Y | True |  |  |  |
-| 상품이미지 | image_path | VARCHAR(255) |  | Y |  |  |  |  |
+컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
+-- | -- | -- | -- | -- | -- | -- | -- | --
+상품 식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
+상품 분류 | type | VARCHAR(30) |   | Y |   |   |   |  
+상품명 | name | VARCHAR(30) |   | Y |   |   |   |  
+상품 설명 | description | TEXT |   | Y |   |   |   |  
+상품 가격 | point | INT |   | Y |   |   |   | UNSIGNED
+수량 | count | INT |   | Y |   |   |   | UNSIGNED
+특가상태 | is_discounted | BOOLEAN |   | Y | FALSE |   |   |  
+판매활성상태 | is_active | BOOLEAN |   | Y | TRUE |   |   |  
+상품이미지 | image_path | VARCHAR(255) |   | Y |   |   |   |  
 
 ### 내용
 
-| 항목 | 내용 |
-| --- | --- |
-| id | 서비스 상품을 식별하는 고유 번호입니다. `BIGINT` 타입으로 자동 증가하며 기본 키(`PK`)입니다. |
-| type | 상품 분류입니다.(MOUSE, NOTEBOOK : 마우스, 키보드) |
-| name | 상품명입니다. 최대 30자까지 입력 가능합니다. |
-| description | 상품에 대한 상세 설명입니다. |
-| point | 상품 가격입니다. 포인트 단위이며 음수는 허용되지 않습니다. |
-| count | 현재 판매 가능한 수량입니다. |
-| is_discounted | 상품이 현재 특가 상태인지 여부를 나타냅니다. 기본값은 `false`입니다. |
-| is_active | 상품의 활성 상태입니다. 기본값은 'true'입니다. |
-| image_path | 상품 이미지 경로입니다. |
+항목 | 내용
+-- | --
+id | 서비스 상품을 식별하는 고유 번호입니다. BIGINT 타입으로 자동 증가하며 기본 키(PK)입니다.
+type | 상품 분류입니다. (MOUSE, NOTEBOOK : 마우스, 키보드)
+name | 상품명입니다. 최대 30자까지 입력 가능합니다.
+description | 상품에 대한 상세 설명입니다. 최대 1000자까지 입력가능합니다.
+point | 상품 가격입니다. 포인트 단위이며 음수는 허용되지 않습니다.
+count | 현재 판매 가능한 수량입니다.
+is_discounted | 상품이 현재 특가 상태인지 여부를 나타냅니다. 기본값은 ‘false'입니다.
+is_active | 상품의 판매 활성 상태입니다. 기본값은 'true'입니다.
+image_path | 상품 이미지 경로입니다.
+
+- 설명: 판매하는 상품 정보를 저장하는 테이블입니다.
+- 기능적 역할
+    - 하나의 상품은 여러 주문에 포함될 수 있어 Order 테이블과 연결됨 (`1 : N`)
+    - 하나의 상품은 하나의 특가 정보만 가져 ServiceDiscountProduct 테이블과 연결됨 (`1 : 1`)
+    - 하나의 상품은 여러 스크랩을 가질 수 있어 Bookmark 테이블과 연결됨 (`1 : N`)
 
 ---
 
@@ -142,8 +180,10 @@
 | started_at | 특가 시작 시각입니다. |
 | expires_at | 특가 종료 시각입니다. |
 
+- 설명: 특가 상품 정보를 저장하는 테이블입니다.
+- 기능적 역할
+    - 하나의 상품은 하나의 특가 이벤트만 가져 ServiceProduct 테이블과 연결됨 (`1 : 1`)
 ---
-
 ## 게시판 테이블 (Post)
 
 | 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
@@ -174,40 +214,84 @@
 | created_at | 게시글 작성일자를 나타냅니다. 서버 시간을 반영하기 위해 `TIMESTAMP` 타입을 사용합니다. |
 | updated_at | 게시글 수정일자를 나타냅니다. 기본값은 `created_at`으로 지정하고 자동 수정 일자 반영을 위해 `TIMESTAMP` 타입을 사용합니다. |
 
-### 이미지 테이블 (Image)
+- is_deleted 추가하고 삭제 시 비즈니스 로직에서 type 체크 후 자유 게시판이면 CASCADE 날리고 생성형 AI 이미지가 포함된 게시글이면 update로 soft delete 진행
 
-| 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 이미지 식별자 | id | BIGINT |  | Y |  | Y |  | AUTO_INCREMENT |
-| 사용자 식별자 | user_id | BIGINT |  | Y |  |  | Y | image_type이 AI일 경우 <br>- SET NULL(Soft delete) <br>image_type이 ORIGINAL 또는 FREE일 경우<br>- ON DELETE CASCADE |
-| 게시글 식별자 | post_id | BIGINT |  |  |  |  | Y | image_type이 AI일 경우 <br>- SET NULL(Soft delete) <br>image_type이 ORIGINAL 또는 FREE일 경우<br>- ON DELETE CASCADE |
-| 이미지 종류 | type | VARCHAR(30) |  | Y |  |  |  |  |
-| 정렬 순서 | sequence | INT |  | Y |  |  |  |  |
-| 이미지 경로 | image_path | VARCHAR(255) |  | Y |  |  |  |  |
-| 이미지 생성일자 | created_at | TIMESTAMP |  |  | NULL |  |  |  |
+<br>
+
+- 설명: 게시글 정보를 관리하는 테이블입니다.
+- 기능적 역할
+    - 한 명의 사용자는 여러 게시글을 작성할 수 있어 User 테이블과 연결됨 (`1 : N`)
+    - 한 개의 게시글에는 여러 이미지 파일이 존재할 수 있어 PostImage 테이블과 연결됨 (`1 : N`)
+    - 한 개의 게시글에는 하나의 AI 생성 이미지를 등록할 수 있어 AiImage 테이블과 연결됨 (`1 : 1`)
+    - 한 개의 게시글에 여러 댓글이 달릴 수 있어 Comment 테이블과 연결됨 (`1 : N`)
+    - 한 개의 게시글은 여러 좋아요를 가질 수 있어 Like 테이블과 연결됨 (`1 : N`)
+    - 한 개의 게시글은 여러 스크랩을 가질 수 있어 Bookmark 테이블과 연결됨 (`1 : N`)
+    - 한 개의 게시글에서 여러 알림을 보낼 수 있어 Notification 테이블과 연결됨 (`1 : N`)
+
+---
+## 게시글 이미지 테이블 (PostImage)
+
+
+컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
+-- | -- | -- | -- | -- | -- | -- | -- | --
+이미지 식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
+게시글 식별자 | post_id | BIGINT |   | Y |   |   | Y | 게시글 type이 DESKSETUP일 경우<br>- SET NULL(Soft delete)<br>게시글 type이 FREE일 경우<br>- ON DELETE CASCADE
+정렬 순서 | sequence | INT |   | Y |   |   |   |  
+이미지 접근 경로 | image_uuid | VARCHAR(255) |   | Y |   |   |   |  
 
 ### 내용
 
-| 항목 | 내용 |
-| --- | --- |
-| id | 이미지를 식별하는 고유 번호입니다. `BIGINT` 타입으로 자동 증가하며 기본 키(`PK`)입니다. |
-| user_id | 이미지 소유 사용자 ID입니다. `user.id`를 참조하며 `image_type`에 따라 삭제 정책이 다릅니다. |
-| post_id | 이미지가 포함된 게시글 ID입니다. `post.id`를 참조하며 `image_type`에 따라 삭제 정책이 다릅니다. |
-| type | 이미지의 유형입니다.(ORIGINAL, AI, FREE : 원본, AI이미지, 자유게시판) |
-| sequence | 이미지의 정렬 순서입니다. 게시글 작성 경우에만 입력됩니다. 기본값은 NULL 입니다. |
-| image_path | 이미지 저장 경로입니다. |
-| created_at | 이미지 생성 시간입니다. AI 이미지의 경우에만 입력됩니다. 기본값은 NULL 입니다. |
+항목 | 내용
+-- | --
+id | 이미지를 식별하는 고유 번호입니다. BIGINT 타입으로 자동 증가하며 기본 키(PK)입니다.
+post_id | 이미지가 포함된 게시글 ID입니다. post.id를 참조하며 Post 테이블의 type에 따라 삭제 정책이 다릅니다.
+type | 이미지의 유형입니다. 이미지의 유형입니다.(ORIGINAL, AI, FREE : 원본, AI이미지, 자유게시판)
+sequence | 이미지의 정렬 순서입니다. 게시글 작성 경우에만 값을 입력합니다.
+image_uuid | 이미지 저장 경로입니다.
 
+- 설명: 서비스에 쓰이는 이미지를 관리하는 테이블입니다.(AI 생성, 게시글)
+- 기능적 역할
+    - 한 개의 게시글은 여러 이미지를 포함할 수 있어 Post 테이블과 연결됨 (`1 : N`)
 ---
+## 데스크 셋업 AI 이미지 테이블(AiImage)
 
-### 게시글 좋아요 테이블 (Like)
+컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
+-- | -- | -- | -- | -- | -- | -- | -- | --
+이미지 식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
+사용자 식별자 | user_id | BIGINT |   | Y |   |   | Y | ON DELETE CASCADE
+게시글 식별자 | post_id | BIGINT |   |   | NULL |   | Y | SET NULL(Soft delete)
+원본사진 | before_image_path | VARCHAR(255) |   | Y |   |   |   |  
+생성사진 | after_image_path | VARCHAR(255) |   | Y |   |   |   |  
+생성일시 | created_at | TIMESTAMP |   | Y |   |   |   |  
+
+### 내용
+항목 | 내용
+-- | --
+id | 이미지를 식별하는 고유 번호입니다. BIGINT 타입으로 자동 증가하며 기본 키(PK)입니다.
+user_id | 이미지 소유 사용자 ID입니다. user.id를 참조하며 image_type에 따라 삭제 정책이 다릅니다.
+post_id | 이미지가 포함된 게시글 ID입니다. SET NULL 조건으로 soft-delete 정책을 따릅니다.
+before_image_id | 원본 이미지 저장 경로입니다.
+after_image_id | AI 생성 이미지 저장 경로입니다.
+created_at | 이미지 생성 시간입니다.
+
+- post_id가 nullable인 이유는 데스크 추천 이미지만 생성하고 게시글을 작성하지 않는 경우가 있기 때문입니다.
+
+<br>
+
+- 설명: 서비스에 쓰이는 이미지를 관리하는 테이블입니다.(AI 생성, 게시글)
+- 기능적 역할
+    - 한 명의 사용자는 여러 AI 이미지를 생성할 수 있어 User 테이블과 연결됨 (`1 : N`)
+    - 한 개의 게시글은 여러 이미지를 포함할 수 있어 Post 테이블과 연결됨 (`1 : N`)
+    - 한 개의 이미지는 여러 추천 아이템을 포함할 수 있어 DeskProduct 테이블과 연결됨 (`1 : N`)
+---
+## 게시글 좋아요 테이블 (Like)
 
 | 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 좋아요 식별자 | id | BIGINT |  | Y |  | Y |  | AUTO_INCREMENT |
 | 사용자 식별자 | user_id | BIGINT |  | Y |  |  | Y | ON DELETE CASCADE |
 | 게시글 식별자 | post_id | BIGINT |  | Y |  |  | Y | ON DELETE CASCADE |
-| 활성상태 | is_active | BOOLEAN |  | Y | True |  |  |  |
+| 활성상태 | is_active | BOOLEAN |  | Y | TRUE |  |  |  |
 | 작성시간 | created_at | TIMESTAMP |  | Y |  |  |  |  |
 
 | 항목 | 내용 |
@@ -218,9 +302,12 @@
 | is_active | 좋아요 상태입니다. `True` 또는 `False`로 토글되며 재사용됩니다. |
 | created_at | 좋아요가 생성된 시각입니다. |
 
+- 설명: 게시글에 달린 좋아요를 관리하는 테이블입니다.
+- 기능적 역할
+    - 한 명의 사용자는 여러 좋아요를 누를 수 있어 User 테이블과 연결됨 (`1 : N`)
+    - 한 개의 게시글은 여러 좋아요를 가질 수 있어 Post 테이블과 연결됨 (`1 : N`)
 ---
-
-### 게시글 댓글 테이블 (Comment)
+## 게시글 댓글 테이블 (Comment)
 
 | 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -242,33 +329,67 @@
 | created_at | 댓글 작성 시각입니다. |
 | updated_at | 댓글 수정 시각입니다. 생성 시 `created_at`과 동일하며 수정 시 자동 갱신됩니다. |
 
+- 설명: 댓글을 관리하는 테이블입니다.
+- 기능적 역할
+    - 한 명의 사용자는 여러 댓글을 작성할 수 있어 User 테이블과 연결됨 (`1 : N`)
+    - 한 개의 게시글은 여러 댓글을 가질 수 있어 Post 테이블과 연결됨 (`1 : N`)
+    - 한 개의 댓글은 여러 개의 대댓글을 가질 수 있어 Recomment 테이블과 연결됨 (`1 : N`)
+    - 한 개의 댓글은 여러 알림을 보낼 수 있어 Notification 테이블과 연결됨 (`1 : N`)
 ---
+## 게시글 대댓글 테이블 (Recomment)
+컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
+-- | -- | -- | -- | -- | -- | -- | -- | --
+대댓글 식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
+사용자 식별자 | user_id | BIGINT |   | Y |   |   | Y | ON DELETE CASCADE
+댓글 식별자 | comment_id | BIGINT |   | Y |   |   | Y | ON DELETE CASCADE
+본문 | content | TEXT |   | Y |   |   |   |  
+작성시간 | created_at | TIMESTAMP |   | Y |   |   |   |  
+수정시간 | updated_at | TIMESTAMP |   | Y | created_at |   |   |  
 
-### 게시글 스크랩 테이블 (Bookmark)
+### 내용
+항목 | 내용
+-- | --
+id | 대댓글을 식별하는 고유 번호입니다. BIGINT 타입으로 자동 증가하며 기본 키(PK)입니다.
+user_id | 대댓글 작성자 ID입니다. user.id 참조, ON DELETE CASCADE입니다.
+comment_id | 대댓글이 작성된 댓글 ID입니다. post.id 참조, ON DELETE CASCADE입니다.
+content | 대댓글 본문입니다. 최대 500자 까지 작성 가능합니다.
+created_at | 대댓글 작성 시각입니다.
+updated_at | 대댓글 수정 시각입니다. 생성 시 created_at과 동일하며 수정 시 자동 갱신됩니다.
 
-| 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 스크랩 식별자 | id | BIGINT |  | Y |  | Y |  | AUTO_INCREMENT |
-| 사용자 식별자 | user_id | BIGINT |  | Y |  |  | Y | ON DELETE CASCADE |
-| 게시글 식별자 | post_id | BIGINT |  |  | NULL |  | Y | ON DELETE CASCADE |
-| 상품 식별자 | service_product_id | BIGINT |  |  | NULL |  | Y | ON DELETE CASCADE | 
-| 스크랩 종류 | type | VARCHAR(30) |  | Y |  |  |  |  |
-| 활성상태 | is_active | BOOLEAN |  | Y | True |  |  |  |
-| 작성시간 | created_at | TIMESTAMP |  | Y |  |  |  |  |
-
-| 항목 | 내용 |
-| --- | --- |
-| id | 게시글을 식별하는 고유 번호입니다. `BIGINT` 타입으로 자동 증가하며 기본 키(`PK`)입니다. |
-| user_id | 스크랩을 한 사용자 ID입니다. `user.id` 참조, `ON DELETE CASCADE`입니다. |
-| post_id | 스크랩된 게시글 ID입니다. `post.id` 참조, `ON DELETE CASCADE`입니다. |
-| service_product_id | 스크랩된 서비스 상품입니다. service_product.id 참조, ON DELETE CASCADE입니다. |
-| type | 스크랩의 유형입니다.(POST, PRODUCT : 게시글, 제품) |
-| is_active | 스크랩 상태입니다. `True` 또는 `False`로 토글되며 재사용됩니다. |
-| created_at | 스크랩이 생성된 시각입니다. |
-
+- 설명: 대댓글을 관리하는 테이블입니다.
+- 기능적 역할
+    - 한 개의 댓글은 여러 개의 대댓글을 가질 수 있어 Recomment 테이블과 연결됨 (`1 : N`)
 ---
+## 게시글 스크랩 테이블 (Bookmark)
 
-### 추천 상품 메인 카테고리 테이블 (ProductMainCategory)
+컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
+-- | -- | -- | -- | -- | -- | -- | -- | --
+스크랩 식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
+사용자 식별자 | user_id | BIGINT |   | Y |   |   | Y | ON DELETE CASCADE
+게시글 식별자 | post_id | BIGINT |   |   | NULL |   | Y | ON DELETE CASCADE
+서비스 상품 식별자 | service_product_id | BIGINT |   |   | NULL |   | Y | ON DELETE CASCADE
+스크랩 종류 | type | VARCHAR(30) |   | Y |   |   |   |  
+활성상태 | is_active | BOOLEAN |   | Y | TRUE |   |   |  
+작성시간 | created_at | TIMESTAMP |   | Y |   |   |   |  
+
+### 내용
+항목 | 내용
+-- | --
+id | 게시글을 식별하는 고유 번호입니다. BIGINT 타입으로 자동 증가하며 기본 키(PK)입니다.
+user_id | 스크랩을 한 사용자 ID입니다. user.id 참조, ON DELETE CASCADE입니다.
+post_id | 스크랩된 게시글 ID입니다. post.id 참조, ON DELETE CASCADE입니다.
+service_product_id | 스크랩된 서비스 상품입니다. service_product.id 참조, ON DELETE CASCADE입니다.
+type | 스크랩의 유형입니다.(POST, PRODUCT : 게시글, 상품)
+is_active | 스크랩 상태입니다. True 또는 False로 토글되며 재사용됩니다.
+created_at | 스크랩이 생성된 시각입니다.
+
+- 설명: 사용자가 스크랩한 정보를 관리하는 테이블입니다.
+- 기능적 역할
+    - 한 명의 사용자는 여러 스크랩을 가질 수 있어 User 테이블과 연결됨 (`1 : N`)
+    - 한 개의 게시글은 여러 스크랩을 가질 수 있어 Post 테이블과 연결됨 (`1 : N`)
+    - 한 개의 상품은 여러 스크랩을 가질 수 있어  ServiceProduct 테이블과 연결됨 (`1 : N`)
+---
+## 추천 상품 메인 카테고리 테이블 (ProductMainCategory)
 
 | 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -282,9 +403,11 @@
 | id | 추천 상품 메인 카테고리를 식별하는 고유 번호입니다. `BIGINT` 타입으로 자동 증가하며 기본 키(`PK`)입니다. |
 | name | 추천 데스크 셋업 상품의 대분류 카테고리명입니다. |
 
+- 설명: 상품의 메인 카테고리를 관리하는 테이블입니다.
+- 기능적 역할
+    - 한 개의 메인 카테고리는 여러 서브 카테고리를 가질 수 있어 ProductSubCategory 테이블과 연결됨 (`1 : N`)
 ---
-
-### 추천 상품 서브 카테고리 테이블 (ProductSubCategory)
+## 추천 상품 서브 카테고리 테이블 (ProductSubCategory)
 
 | 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -300,9 +423,13 @@
 | main_category_id | 상위 메인 카테고리 ID입니다. `ProductMainCategory.id`를 참조하며, `SET NULL`입니다. |
 | name | 추천 데스크 셋업 상품의 소분류 카테고리명입니다. |
 
+- 설명: 상품의 서브 카테고리를 관리하는 테이블입니다.
+- 기능적 역할
+    - 한 개의 메인 카테고리는 여러 서브 카테고리를 가질 수 있어 ProductMainCategory 테이블과 연결됨 (`1 : N`)
+    - 한 개의 서브 카테고리는 여러 추천 데스크 상품을 가질 수 있어 DeskProduct 테이블과 연결됨 (`1 : N`)
 ---
 
-### 추천 데스크 셋업 상품
+## 추천 데스크 셋업 상품 (DeskProduct)
 
 | 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -328,9 +455,14 @@
 | purchase_url | 추천 데스크 셋업 상품의 판매 사이트입니다. |
 | image_url | 추천 데스크 셋업 상품의 이미지 경로입니다. |
 
+- 설명: AI가 추천한 데스크 셋업 상품을 관리하는 테이블입니다.
+- 기능적 역할
+    - 한 개의 서브 카테고리는 여러 추천 데스크 상품을 가질 수 있어 ProductSubCategory 테이블과 연결됨 (`1 : N`)
+    - 한 개의 생성 이미지는 여러 추천 데스크 상품을 가질 수 있어 Image 테이블과 연결됨 (`1 : N`)
+- 이용
+    - 추후에 생성된 빈도가 높은 데스크 셋업 상품을 구매해서 상품 판매에 이용가능합니다.
 ---
-
-### 알림 테이블 (Notification)
+## 알림 테이블 (Notification)
 
 | 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -340,9 +472,10 @@
 | 게시글 식별자 | post_id | BIGINT |  | Y |  |  | Y | ON DELETE CASCADE |
 | 댓글 식별자 | comment_id | BIGINT |  |  | NULL |  | Y | ON DELETE CASCADE |
 | 알림 유형 | type | VARCHAR(30) |  | Y |  |  |  |  |
-| 확인 상태 | is_read | BOOLEAN |  | Y | False |  |  |  |
+| 확인 상태 | is_read | BOOLEAN |  | Y | FALSE |  |  |  |
 | 생성일시 | created_at | TIMESTAMP |  | Y |  |  |  |  |
 
+### 내용
 | 항목 | 내용 |
 | --- | --- |
 | id | 알림을 식별하는 고유 번호입니다. `BIGINT` 타입으로 자동 증가하며 기본 키(PK)입니다. |
