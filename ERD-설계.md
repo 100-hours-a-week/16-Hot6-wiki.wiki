@@ -361,7 +361,7 @@ updated_at | 대댓글 수정 시각입니다. 생성 시 created_at과 동일�
 - 기능적 역할
     - 한 개의 댓글은 여러 개의 대댓글을 가질 수 있어 Recomment 테이블과 연결됨 (`1 : N`)
 ---
-## 게시글 스크랩 테이블 (Bookmark)
+## 스크랩 테이블 (Scrap)
 
 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
 -- | -- | -- | -- | -- | -- | -- | -- | --
@@ -429,7 +429,6 @@ created_at | 스크랩이 생성된 시각입니다.
     - 한 개의 메인 카테고리는 여러 서브 카테고리를 가질 수 있어 ProductMainCategory 테이블과 연결됨 (`1 : N`)
     - 한 개의 서브 카테고리는 여러 추천 데스크 상품을 가질 수 있어 DeskProduct 테이블과 연결됨 (`1 : N`)
 ---
-
 ## 추천 데스크 셋업 상품 (DeskProduct)
 
 | 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
