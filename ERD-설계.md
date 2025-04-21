@@ -163,7 +163,7 @@ image_path | 상품 이미지 경로입니다.
 | 특가 종류 | type | VARCHAR(30) |  | Y |  |  |  |  |
 | 할인가 | price | INT |  | Y |  |  |  | UNSIGNED |
 | 할인율 | rate | DECIMAL |  | Y |  |  |  |  |
-| 특가 수량 | count | INT |  | Y |  |  |  |  |
+| 특가 수량 | count | INT |  | Y |  |  |  | UNSIGNED |
 | 시작기간 | started_at | TIMESTAMP |  | Y |  |  |  |  |
 | 만료기간 | expires_at | TIMESTAMP |  | Y |  |  |  |  |
 
@@ -236,7 +236,7 @@ image_path | 상품 이미지 경로입니다.
 -- | -- | -- | -- | -- | -- | -- | -- | --
 이미지 식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
 게시글 식별자 | post_id | BIGINT |   | Y |   |   | Y | 게시글 type이 DESKSETUP일 경우<br>- SET NULL(Soft delete)<br>게시글 type이 FREE일 경우<br>- ON DELETE CASCADE
-정렬 순서 | sequence | INT |   | Y |   |   |   |  
+정렬 순서 | sequence | INT |   | Y |   |   |   | UNSIGNED
 이미지 접근 경로 | image_uuid | VARCHAR(255) |   | Y |   |   |   |  
 
 ### 내용
@@ -438,7 +438,7 @@ created_at | 스크랩이 생성된 시각입니다.
 | 서브 카테고리 식별자 | sub_category_id | BIGINT |  | Y |  |  | Y | SET NULL(Soft delete) |
 | 생성 이미지 식별자 | ai_image_id | BIGINT |  | Y |  |  | Y | SET NULL(Soft delete) |
 | 상품명 | name | VARCHAR(50) |  | Y |  |  |  |  |
-| 상품 가격 | price | INT |  | Y |  |  |  |  |
+| 상품 가격 | price | INT |  | Y |  |  |  | UNSIGNED |
 | 판매처 | purchase_place | VARCHAR(30) |  | Y |  |  |  |  |
 | 구매링크 | purchase_url | VARCHAR(255) |  | Y |  |  |  |  |
 | 상품 이미지 | image_url | VARCHAR(255) |  | Y |  |  |  |  |
@@ -501,7 +501,7 @@ created_at | 스크랩이 생성된 시각입니다.
 포인트 사용 내역 식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
 사용자 식별자 | user_id | BIGINT |   | Y |   |   | Y | ON DELETE CASCADE
 변화량 | amount | INT |   | Y |   |   |   | UNSIGNED
-처리 후 포인트 | balance_after | INT |   | Y |   |   |   |  
+처리 후 포인트 | balance_after | INT |   | Y |   |   |   | UNSIGNED
 처리 유형 | type | VARCHAR(20) |   | Y |   |   |   |  
 사용/적립 사유 | description | VARCHAR(30) |   | Y |   |   |   |  
 생성일시 | created_at | TIMESTAMP |   | Y |   |   |   |  
