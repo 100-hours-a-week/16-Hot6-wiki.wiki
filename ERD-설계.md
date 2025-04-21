@@ -263,7 +263,7 @@ image_uuid | 이미지 저장 경로입니다.
 -- | -- | -- | -- | -- | -- | -- | -- | --
 이미지 식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
 사용자 식별자 | user_id | BIGINT |   | Y |   |   | Y | ON DELETE CASCADE
-게시글 식별자 | post_id | BIGINT |   |   | NULL |   | Y | SET NULL(Soft delete)
+게시글 식별자 | post_id | BIGINT |   | Y | 0 |   |  | 
 원본사진 | before_image_path | VARCHAR(255) |   | Y |   |   |   |  
 생성사진 | after_image_path | VARCHAR(255) |   | Y |   |   |   |  
 생성일시 | created_at | TIMESTAMP |   | Y |   |   |   |  
@@ -273,7 +273,7 @@ image_uuid | 이미지 저장 경로입니다.
 -- | --
 id | 이미지를 식별하는 고유 번호입니다. BIGINT 타입으로 자동 증가하며 기본 키(PK)입니다.
 user_id | 이미지 소유 사용자 ID입니다. user.id를 참조하며 image_type에 따라 삭제 정책이 다릅니다.
-post_id | 이미지가 포함된 게시글 ID입니다. SET NULL 조건으로 soft-delete 정책을 따릅니다.
+post_id | 이미지가 포함된 게시글 ID로 논리적 관계로 정의합니다.
 before_image_id | 원본 이미지 저장 경로입니다.
 after_image_id | AI 생성 이미지 저장 경로입니다.
 created_at | 이미지 생성 시간입니다.
