@@ -73,7 +73,7 @@ fastapi_project/                   # 프로젝트 루트
 |-----------------------------------|----------------------|-----------------------------------------------------|------------------------------------------------------------------------------|
 | POST `/app/routers/classify`           |application/json  | `{initial_image_url: "str"}`                                  | - `TaskStatus` : True  <br/> - `TaskStatus` : False                                        |
 | GET `/app/routers/healthcheck` | —                    | —                                                   | `"status": "healthy"`        |
-| GET `/app/routers/info`             | -     | -                         | `Info`                                                     |
+| GET `/app/routers/info`             | —     | —                         | `Info`                                                     |
 | POST `/app/routers/v1/generate` | application/json     | `{ "image_url": "string" }`                           | `PromptResponse` (initial_image_url, processed_image_url, products)                                                   |
 
 ### 2) 데이터 포맷
