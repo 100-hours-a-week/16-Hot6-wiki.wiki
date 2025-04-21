@@ -228,6 +228,75 @@ GCP에서는 **글로벌(Global) 단위의 VPC**를 제공합니다.
 
 ### 왜 도메인 기반 라우팅을 사용하나요?
 
+서비스를 구성하는 컴포넌트가 여러 개일수록, **도메인 기반 라우팅**은 가장 직관적이면서도 유연한 설계 전략이 됩니다.  
+특히 `onthe-top.com` 서비스에서는 **CloudFront, HTTPS Load Balancer 등 다양한 네트워크 구성 요소를 거치며 아키텍처가 자주 변하기 때문에**, 도메인을 기반으로 라우팅 경로를 설계하는 방식이 가장 효과적이었습니다.
+
+#### 우리가 사용한 도메인 전략
+
+```text
+https://onthe-top.com              → 메인 서비스 (CloudFront + S3)
+https://www.onthe-top.com          → 동일 메인 서비스 (www 리디렉션 포함)
+https://backend.onthe-top.com      → 운영용 백엔드 서버 (HTTPS LB → GCE)
+https://ai.onthe-top.com           → 운영용 AI 서버 (HTTPS LB → GCE)
+
+https://dev.onthe-top.com          → 개발용 프론트엔드 (CloudFront + S3)
+https://dev-backend.onthe-top.com  → 개발용 백엔드 (HTTPS LB → GCE)
+https://dev-ai.onthe-top.com       → 개발용 AI 서버 (HTTPS LB → GCE)
+```
+
+각 도메인은 **컴포넌트의 목적과 환경(prod/dev)**에 따라 명확히 분리되며,  
+이는 곧 **운영 환경과 개발 환경을 동시에 안정적으로 관리할 수 있게 해줍니다.**
+
+#### 왜 Path 기반(/api, /admin 등)이 아닌 도메인 기반인가?
+
+| 구분 | Path 기반 | 도메인 기반 |
+|------|-----------|---------------|
+| 설정 | 한 도메인에 여러 Path로 구성 | 각 컴포넌트를 도메인으로 분리 |
+| 예시 | `onthe-top.com/api`, `onthe-top.com/admin` | `backend.onthe-top.com`, `ai.onthe-top.com` |
+| 장점 | 설정이 간단하고 URL이 짧음 | **인프라 구성 유연성↑**, HTTPS 인증 관리 용이, 서비스별 분리배포 가능 |
+| 단점 | 인프라 분리 어려움 | 도메인 관리 필요, SSL 인증서 분산 가능성 |
+
+> 우리는 Path 기반이 아닌 **도메인 기반**을 선택하여,  
+> 서비스 구조가 바뀌더라도 **DNS/Route 53만 수정하면 전체 구조에 영향 없이 유지보수 가능**하도록 설계했습니다.
+
+#### CloudFront 및 HTTPS LB에서의 도메인 매핑
+
+- CloudFront는 **도메인 단위로 캐시/오리진/인증서 설정**이 분리됩니다.
+- HTTPS LB(GCP)는 **도메인 → 백엔드 서비스 매핑**이 핵심이며,  
+  여러 호스트네임을 **한 Load Balancer 내에서 라우팅** 가능하도록 지원합니다.
+
+이러한 기능을 활용하기 위해 도메인을 서비스 단위로 나눈 것이며,  
+아래와 같은 구조로 아키텍처 변경에도 쉽게 대응할 수 있습니다:
+
+```text
+https://backend.onthe-top.com   → LB → backend-v1-group  
+                             → backend-v2-group (blue/green 전환)
+
+https://ai.onthe-top.com       → LB → ai-group  
+```
+
+#### 아키텍처 변경 시 내성 확보
+
+도메인 기반 구조를 사용하면 다음과 같은 아키텍처 변화에도 유연하게 대응할 수 있습니다:
+
+- 기존 VM → Kubernetes 전환
+- HTTPS LB → Nginx + Certbot 전환
+- 인스턴스 수직 확장 → 수평 확장 전환
+- Blue-Green 배포 시 도메인 그대로 유지하면서 **Target만 변경**
+
+도메인을 고정함으로써 **외부 사용자는 변화를 느끼지 못한 채 내부 구조만 유연하게 변경**할 수 있습니다.
+
+#### 결론
+
+> 도메인 기반 라우팅은 단순히 URL을 보기 좋게 만드는 것이 아니라,  
+> **변화에 강한 아키텍처**, **컴포넌트별 배포 독립성**, **운영/개발 환경 분리**를 동시에 달성하는 전략입니다.
+
+- 서비스 명확도 향상 (역할 기반 도메인 분리)
+- CloudFront, HTTPS LB 등 클라우드 네이티브 인프라 활용 극대화
+- Blue-Green 전환, 스케일링, 인증서 갱신 등에서 유연성 확보
+
+[🔝 Top](#cloud-why-문서)
+
 ---
 
 ### 왜 VPN을 사용하나요?
