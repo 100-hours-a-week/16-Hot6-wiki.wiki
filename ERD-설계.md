@@ -128,6 +128,7 @@ ordered_at | 주문한 시간입니다. TIMESTAMP 타입입니다.
 상품 설명 | description | TEXT |   | Y |   |   |   |  
 상품 가격 | point | INT |   | Y |   |   |   | UNSIGNED
 수량 | count | INT |   | Y |   |   |   | UNSIGNED
+스크랩 수 | scrap_count | INT |   | Y | 0 |   |   | UNSIGNED
 특가상태 | is_discounted | BOOLEAN |   | Y | FALSE |   |   |  
 판매활성상태 | is_active | BOOLEAN |   | Y | TRUE |   |   |  
 상품이미지 | image_path | VARCHAR(255) |   | Y |   |   |   |  
@@ -142,6 +143,7 @@ name | 상품명입니다. 최대 30자까지 입력 가능합니다.
 description | 상품에 대한 상세 설명입니다. 최대 1000자까지 입력가능합니다.
 point | 상품 가격입니다. 포인트 단위이며 음수는 허용되지 않습니다.
 count | 현재 판매 가능한 수량입니다.
+scrap_count | 추천 데스크 셋업 상품의 스크랩 수입니다.
 is_discounted | 상품이 현재 특가 상태인지 여부를 나타냅니다. 기본값은 ‘false'입니다.
 is_active | 상품의 판매 활성 상태입니다. 기본값은 'true'입니다.
 image_path | 상품 이미지 경로입니다.
@@ -196,6 +198,7 @@ image_path | 상품 이미지 경로입니다.
 | 댓글수 | comment_count | INT |  | Y | 0 |  |  | UNSIGNED |
 | 좋아요수 | like_count | INT |  | Y | 0 |  |  | UNSIGNED |
 | 조회수 | view_count | INT |  | Y | 0 |  |  | UNSIGNED |
+| 스크랩 수 | scrap_count | INT |   | Y | 0 |   |   | UNSIGNED |
 | 작성시간 | created_at | TIMESTAMP |  | Y |  |  |  |  |
 | 수정시간 | updated_at | TIMESTAMP |  | Y | created_at |  |  |  |
 
@@ -211,6 +214,7 @@ image_path | 상품 이미지 경로입니다.
 | comment_count | 게시글 댓글수를 나타냅니다. 기본값은 0으로 지정합니다. |
 | like_count | 게시글 좋아요수를 나타냅니다. 기본값은 0으로 지정합니다. |
 | view_count | 게시글 조회수를 나타냅니다. 기본값은 0으로 지정합니다. |
+| scrap_count | 추천 데스크 셋업 상품의 스크랩 수입니다. |
 | created_at | 게시글 작성일자를 나타냅니다. 서버 시간을 반영하기 위해 `TIMESTAMP` 타입을 사용합니다. |
 | updated_at | 게시글 수정일자를 나타냅니다. 기본값은 `created_at`으로 지정하고 자동 수정 일자 반영을 위해 `TIMESTAMP` 타입을 사용합니다. |
 
@@ -367,11 +371,14 @@ updated_at | 대댓글 수정 시각입니다. 생성 시 created_at과 동일�
 -- | -- | -- | -- | -- | -- | -- | -- | --
 스크랩 식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
 사용자 식별자 | user_id | BIGINT |   | Y |   |   | Y | ON DELETE CASCADE
-게시글 식별자 | post_id | BIGINT |   |   | NULL |   | Y | ON DELETE CASCADE
-서비스 상품 식별자 | service_product_id | BIGINT |   |   | NULL |   | Y | ON DELETE CASCADE
 스크랩 종류 | type | VARCHAR(30) |   | Y |   |   |   |  
+스크랩 대상 | target_id | BIGINT |   | Y |   |   |   |  
 활성상태 | is_active | BOOLEAN |   | Y | TRUE |   |   |  
 작성시간 | created_at | TIMESTAMP |   | Y |   |   |   |  
+
+
+<!-- notionvc: 6c479e1e-e6ba-4ab5-9c8b-1096d9b5a662 -->
+
 
 ### 내용
 항목 | 내용
@@ -438,6 +445,7 @@ created_at | 스크랩이 생성된 시각입니다.
 | 생성 이미지 식별자 | ai_image_id | BIGINT |  | Y |  |  | Y | SET NULL(Soft delete) |
 | 상품명 | name | VARCHAR(50) |  | Y |  |  |  |  |
 | 상품 가격 | price | INT |  | Y |  |  |  | UNSIGNED |
+| 스크랩 수 | scrap_count | INT |   | Y | 0 |   |   | UNSIGNED |
 | 판매처 | purchase_place | VARCHAR(30) |  | Y |  |  |  |  |
 | 구매링크 | purchase_url | VARCHAR(255) |  | Y |  |  |  |  |
 | 상품 이미지 | image_url | VARCHAR(255) |  | Y |  |  |  |  |
@@ -451,6 +459,7 @@ created_at | 스크랩이 생성된 시각입니다.
 | ai_image_id | 관련된 AI 이미지 ID입니다. `Image.id`를 참조하며 `SET NULL`입니다. |
 | name | 추천 데스크 셋업 상품의 상품명입니다. |
 | price | 추천 데스크 셋업 상품의 가격입니다. |
+| scrap_count | 추천 데스크 셋업 상품의 스크랩 수입니다. |
 | purchase_place | 추천 데스크 셋업 상품의 판매처입니다.(Ex. 네이버, 쿠팡 등) |
 | purchase_url | 추천 데스크 셋업 상품의 판매 사이트입니다. |
 | image_url | 추천 데스크 셋업 상품의 이미지 경로입니다. |
