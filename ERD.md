@@ -1,4 +1,4 @@
-> [ERD Cloud](> [ERD 보기](https://www.erdcloud.com/d/MhcWZL5ne9EtEcEbe)
+> [ERD Cloud 보기](https://www.erdcloud.com/d/MhcWZL5ne9EtEcEbe)
 
 ## 사용자 테이블 (User)
 
