@@ -15,6 +15,8 @@
 
 ## 설계
 
+[왜 CD 과정이 필요한가요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-cd-%EA%B3%BC%EC%A0%95%EC%9D%B4-%ED%95%84%EC%9A%94%ED%95%9C%EA%B0%80%EC%9A%94)
+
 1. CD 적용 범위 및 방식 결정
 
 dev에는 자동 CI/CD (deployment), prod에는 수동으로 deploy를 진행합니다(delivery)  
