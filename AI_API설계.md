@@ -19,7 +19,7 @@
                            └── img2txt
                            └── txt2img
                            └── 백엔드 request /generated
-                     └── if False:
+                     └── elif False:
                            └── 응답 False ──▶ 백엔드
 ```
 # `classify` - POST 입⋅출력 예시
