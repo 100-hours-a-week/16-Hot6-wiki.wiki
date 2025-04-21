@@ -78,6 +78,22 @@ fastapi_project/                   # 프로젝트 루트
 
 ### 2) 데이터 포맷
 
+- **`TaskStatus` : True**  
+  ```json
+  {
+    "initial_image_url": "https://bucket.s3.amazonaws.com/images/12.png", 
+    "classify": true
+  }
+  ```
+
+- **`TaskStatus` : False**  
+  ```json
+  {
+    "initial_image_url": "https://bucket.s3.amazonaws.com/images/12.png", 
+    "classify": False
+  }
+  ```
+
 - **PromptResponse**  
 ```json
  {
@@ -125,21 +141,6 @@ fastapi_project/                   # 프로젝트 루트
 }
 ```
 
-- **`TaskStatus` : True**  
-  ```json
-  {
-    "initial_image_url": "https://bucket.s3.amazonaws.com/images/12.png", 
-    "classify": true
-  }
-  ```
-
-- **`TaskStatus` : False**  
-  ```json
-  {
-    "initial_image_url": "https://bucket.s3.amazonaws.com/images/12.png", 
-    "classify": False
-  }
-  ```
 
 ### 3) 통신 방식
 
