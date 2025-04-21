@@ -444,7 +444,7 @@ created_at | 스크랩이 생성된 시각입니다.
 | 스크랩 수 | scrap_count | INT |   | Y | 0 |   |   | UNSIGNED |
 | 판매처 | purchase_place | VARCHAR(30) |  | Y |  |  |  |  |
 | 구매링크 | purchase_url | VARCHAR(255) |  | Y |  |  |  |  |
-| 상품 이미지 | image_url | VARCHAR(255) |  | Y |  |  |  |  |
+| 상품 이미지 | image_path | VARCHAR(255) |  | Y |  |  |  |  |
 
 ### 내용
 
@@ -458,7 +458,7 @@ created_at | 스크랩이 생성된 시각입니다.
 | scrap_count | 추천 데스크 셋업 상품의 스크랩 수입니다. |
 | purchase_place | 추천 데스크 셋업 상품의 판매처입니다.(Ex. 네이버, 쿠팡 등) |
 | purchase_url | 추천 데스크 셋업 상품의 판매 사이트입니다. |
-| image_url | 추천 데스크 셋업 상품의 이미지 경로입니다. |
+| image_path | 추천 데스크 셋업 상품의 이미지 경로입니다. |
 
 - 설명: AI가 추천한 데스크 셋업 상품을 관리하는 테이블입니다.
 - 기능적 역할
