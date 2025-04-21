@@ -9,7 +9,7 @@
 > - [CD 파이프라인 흐름도](#cd-파이프라인-흐름도)
 > - [CD 설계 설명서](#cd-설계-설명서)
 > - [설정 및 스크립트 명세](#설정-및-스크립트-명세)
-> - [MVP 버전 아키텍처](#-MVP-버전-아키텍처)
+> - [MVP 버전 아키텍처](#mvp-버전-아키텍처)
 
 <br>
 
@@ -17,9 +17,15 @@
 
 1. CD 적용 범위 및 방식 결정
 
-2. CD 파이프라인 설계
+dev에는 자동 CI/CD (deployment), prod에는 수동으로 deploy를 진행합니다(delivery)  
+아래 위키 문서에서 왜 각각을 그렇게 구분했는지 상세히 작성했습니다.
 
-3. 파이프라인 구성 명세
+[왜 이 dev 구조인가요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-%EC%9D%B4-dev-%EA%B5%AC%EC%A1%B0%EC%9D%B8%EA%B0%80%EC%9A%94)  
+[왜 이 prod 구조인가요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-%EC%9D%B4-prod-%EA%B5%AC%EC%A1%B0%EC%9D%B8%EA%B0%80%EC%9A%94)
+
+2. CD 아키텍처 설계
+
+CD 아키텍처는 위와 같습니다. 다만 아래 스크립트들은 차후 적용될 [MVP 버전 아키텍처](#mvp-버전-아키텍처)에 맞추어 작성되었습니다.
 
 ## CD 파이프라인 흐름도
 
@@ -490,5 +496,3 @@ jobs:
 ![alt text](image-17.png)
 
 [왜 CloudFront를 사용했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-cloudfront%EB%A5%BC-%EB%8F%84%EC%9E%85%ED%96%88%EB%82%98%EC%9A%94)
-
-## (옵션) 추가 자료
