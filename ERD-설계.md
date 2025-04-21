@@ -278,7 +278,8 @@ before_image_id | 원본 이미지 저장 경로입니다.
 after_image_id | AI 생성 이미지 저장 경로입니다.
 created_at | 이미지 생성 시간입니다.
 
-- post_id가 nullable인 이유는 데스크 추천 이미지만 생성하고 게시글을 작성하지 않는 경우가 있기 때문입니다.
+- 게시글 상세 조회 시 `post.id`와 AiImage의 post_id, user_id를 조인하여 이미지를 날리는 방식 사용
+- 게시글 작성 시 값이 제대로 들어갔는지 유효성 검사 필요
 
 <br>
 
