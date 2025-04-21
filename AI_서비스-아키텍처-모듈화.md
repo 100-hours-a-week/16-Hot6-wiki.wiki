@@ -94,6 +94,19 @@ fastapi_project/                   # 프로젝트 루트
   }
   ```
 
+- **INFO**
+  ```bash
+  gcloud compute health-checks create http gpu-health-check \
+    --port=8080 \
+    --request-path="/health" \
+    --check-interval=10s \
+    --timeout=5s \
+    --unhealthy-threshold=3 \
+    --healthy-threshold=2 \
+    --description="GPU 서버 nvidia‑smi 검사용"
+  ```
+
+
 - **PromptResponse**  
 ```json
  {
