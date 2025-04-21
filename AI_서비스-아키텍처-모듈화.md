@@ -33,9 +33,9 @@ fastapi_project/                   # 프로젝트 루트
 │   │   ├── classify.py            # 전달받은 이미지가 desk 사진이면 처리 완료 후 콜백 요청
 │   │   ├── healthcheck.py         # 서버 상태를 확인하는 엔드포인트
 │   │   ├── info.py                # 사용 중인 모델 정보 및 설정 반환(서버 버전, 해상도 등)
-│   │   ├── generated/             # 백엔드 요청
-│   │   │   ├── v1.py              # v1: image2image 워크플로우 라우터(비동기 넣기)
-│   │   │   └── v2.py              # v2: 커스텀 모델 서빙용 스텁
+│   │   └── generated/             # 백엔드 요청
+│   │       ├── v1.py              # v1: image2image 워크플로우 라우터(비동기 넣기)
+│   │       └── v2.py              # v2: 커스텀 모델 서빙용 스텁
 │   ├── services/                  # 비즈니스 로직 & 외부 API 통합
 │   │   ├── desk_classify.py       # Desk 확인 유무 판단 함수
 │   │   ├── vision2text.py         # GPT‑4o 기반 image→text 변환 함수
