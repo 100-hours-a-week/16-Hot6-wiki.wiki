@@ -25,9 +25,7 @@ dev에는 자동 CI/CD (deployment), prod에는 수동으로 deploy를 진행합
 
 2. CD 아키텍처 설계
 
-![image](https://github.com/user-attachments/assets/4ffe2974-b7d6-45ab-a744-e5120e64685c)
-
-CD 아키텍처는 위와 같습니다. 아래 스크립트들은 아래 구체적인 아키텍처인 [MVP 버전 아키텍처](#mvp-버전-아키텍처)에 맞추어 작성되었습니다.
+CD 아키텍처는 위와 같습니다. 다만 아래 스크립트들은 차후 적용될 [MVP 버전 아키텍처](#mvp-버전-아키텍처)에 맞추어 작성되었습니다.
 
 ## CD 파이프라인 흐름도
 
@@ -395,7 +393,7 @@ on:
       - dev
 
 jobs:
-  deploy-fe-dev:
+  deploy-fe:
     runs-on: ubuntu-latest
 
     steps:
@@ -405,40 +403,22 @@ jobs:
       - name: Build Frontend
         run: |
           cd frontend
-          npm ci
+          npm install
           npm run build
 
-      - name: Compress Build Artifacts
+      - name: Upload to S3
         run: |
-          cd frontend
-          tar -czf dist.tar.gz dist
+          aws s3 sync ./frontend/dist s3://${{ secrets.S3_BUCKET_DEV }} --delete
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ap-northeast-2
 
-      - name: Copy to Dev via Jump Server
+      - name: Invalidate CloudFront (optional)
         run: |
-          JUMP_HOST=${{ secrets.JUMP_HOST }}
-          DEV_HOST=${{ secrets.DEV_HOST }}
-          SSH_KEY=${{ secrets.SSH_KEY_DEV }}
-
-          # 1. Copy dist.tar.gz to Jump Server
-          scp -i "$SSH_KEY" -o StrictHostKeyChecking=no \
-            ./frontend/dist.tar.gz ec2-user@$JUMP_HOST:/home/ec2-user/
-
-          # 2. SSH into Jump Server and SCP to Target Dev Host
-          ssh -i "$SSH_KEY" -o StrictHostKeyChecking=no ec2-user@$JUMP_HOST << EOF
-            scp -o StrictHostKeyChecking=no /home/ec2-user/dist.tar.gz ec2-user@$DEV_HOST:/home/ec2-user/
-            
-            ssh -o StrictHostKeyChecking=no ec2-user@$DEV_HOST << INNER
-              mkdir -p /home/ec2-user/frontend
-              tar -xzf /home/ec2-user/dist.tar.gz -C /home/ec2-user/frontend --strip-components=1
-
-              # Replace default nginx served directory (optional)
-              sudo rm -rf /var/www/html/*
-              sudo cp -r /home/ec2-user/frontend/* /var/www/html/
-
-              sudo systemctl reload nginx
-              echo "✅ FE deployment complete"
-            INNER
-          EOF
+          aws cloudfront create-invalidation \
+            --distribution-id ${{ secrets.CLOUDFRONT_ID_DEV }} \
+            --paths "/*"
 ```
 
 #### Dev Backend
