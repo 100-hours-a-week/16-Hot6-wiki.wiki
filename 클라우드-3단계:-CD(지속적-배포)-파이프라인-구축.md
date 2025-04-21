@@ -25,7 +25,7 @@ dev에는 자동 CI/CD (deployment), prod에는 수동으로 deploy를 진행합
 
 2. CD 아키텍처 설계
 
-![image](https://github.com/user-attachments/assets/0e2bbb48-0ad9-41c4-bc22-702204974ba1)
+![image](https://github.com/user-attachments/assets/a5426cb2-3606-404a-9664-5d26a52e2101)
 
 CD 아키텍처는 위와 같습니다. 아래 스크립트들은 구체적인 아키텍처인 [MVP 버전 아키텍처](#mvp-버전-아키텍처)에 맞추어 작성되었습니다.
 
