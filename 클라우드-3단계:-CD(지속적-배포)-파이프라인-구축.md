@@ -30,10 +30,10 @@
   </tr>
   <tr>
     <td>
-      <img src="https://github.com/user-attachments/assets/2463eb06-3cfe-471e-abed-a4c4b862aa2f" width="400">
+      <img src="https://github.com/user-attachments/assets/dea2c0c5-1c61-4bb0-8872-3e061954ea16" width="400">
     </td>
     <td>
-      <img src="https://github.com/user-attachments/assets/afcf1a02-c199-4cd8-a40f-c9ee206e8a01" width="400">
+      <img src="https://github.com/user-attachments/assets/bfff5e19-cced-4250-9838-1bb918ebf687" width="400">
     </td>
   </tr>
 </table>
