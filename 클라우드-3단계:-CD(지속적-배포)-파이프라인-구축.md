@@ -45,7 +45,7 @@
 1.   Cloud Engineer 배포 시작 트리거  
 2-1. FE 정적 자산 S3 업로드 (v2)  
 2-2. BE/AI 서버 인스턴스 준비 (v2) 
-3.   v1 BE 서버가 특정 HTTP 응답(배포 중인 걸 나타내는 상태 코드가 있다면 그걸로 등)
+3.   v1 서버로 오는 요청은 Nginx가 HTTP 상태 코드 503 응답(배포 중이라는 의미)
 4.   CloudFront 오리진 전환 v1 → v2
 5.   CloudFront 캐시 무효화
 6.   LB 타겟 그룹에 v2로 전환
@@ -128,11 +128,360 @@ sudo systemctl restart ai.service
 
 ### Github Actions
 
-#### React
+#### Prod 배포
 
-#### Spring
+```yaml
+name: Blue-Green Deploy to Production
 
-#### FastAPI
+on:
+  workflow_dispatch:
+
+jobs:
+  blue-green-deploy:
+    name: Blue-Green Deploy
+    runs-on: ubuntu-latest
+    env:
+      PROJECT_ID: ${{ secrets.GCP_PROJECT }}
+      REGION: asia-northeast3
+      ZONE: asia-northeast3-a
+      BACKEND_SERVICE: my-backend-service
+      S3_BUCKET: ${{ secrets.S3_BUCKET_NAME }}
+
+    steps:
+      - name: Checkout Infra Repo
+        uses: actions/checkout@v3
+
+      - name: Auth to GCP
+        uses: google-github-actions/auth@v1
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Setup gcloud CLI
+        uses: google-github-actions/setup-gcloud@v1
+        with:
+          project_id: ${{ env.PROJECT_ID }}
+
+      - name: Auth to AWS (for CloudFront)
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-northeast-2
+
+      - name: Determine Current Target Group
+        id: determine-group
+        run: |
+          CURRENT_GROUP=$(gcloud compute backend-services describe "$BACKEND_SERVICE" \
+            --global \
+            --format="value(backends[].group)")
+
+          if echo "$CURRENT_GROUP" | grep -q "green"; then
+            echo "NEXT_GROUP=backend-blue-group" >> $GITHUB_ENV
+            echo "NEXT_TEMPLATE=backend-blue-template" >> $GITHUB_ENV
+            echo "PREV_GROUP=backend-green-group" >> $GITHUB_ENV
+          else
+            echo "NEXT_GROUP=backend-green-group" >> $GITHUB_ENV
+            echo "NEXT_TEMPLATE=backend-green-template" >> $GITHUB_ENV
+            echo "PREV_GROUP=backend-blue-group" >> $GITHUB_ENV
+          fi
+
+      - name: Upload new FE static files to S3
+        run: |
+          aws s3 sync ./frontend/dist s3://$S3_BUCKET/v2 --delete
+
+      - name: Create Instance Template for ${{ env.NEXT_GROUP }}
+        run: |
+          gcloud compute instance-templates create "$NEXT_TEMPLATE" \
+            --machine-type=e2-medium \
+            --image-family=ubuntu-2204-lts \
+            --image-project=ubuntu-os-cloud \
+            --metadata=startup-script='#! /bin/bash
+              cd /home/ec2-user
+              wget https://example.com/backend-latest.jar -O backend.jar
+              nohup java -jar backend.jar --spring.profiles.active=prod > app.log 2>&1 &' \
+            --tags=http-server \
+            --region=$REGION
+
+      - name: Create New Instance Group for ${{ env.NEXT_GROUP }}
+        run: |
+          gcloud compute instance-groups managed create "$NEXT_GROUP" \
+            --base-instance-name="$NEXT_GROUP" \
+            --size=2 \
+            --template="$NEXT_TEMPLATE" \
+            --zone=$ZONE
+
+      - name: Wait for Instances to Start
+        run: |
+          echo "⏳ Waiting 90s for app to boot..."
+          sleep 90
+
+      - name: SSH into Jump Server and Deploy Backend + AI
+        run: |
+          JUMP_HOST=your-jump-host
+          TARGET_HOST=your-target-server
+          
+          echo "SSH to Jump Server ($JUMP_HOST)"
+
+          ssh -o StrictHostKeyChecking=no ec2-user@$JUMP_HOST << 'EOS'
+
+            echo "Cloning Cloud Repository..."
+            if [ -d "cloud-repo" ]; then
+              cd infra-repo && git pull
+            else
+              git clone https://github.com/your-org/your-repo.git cloud-repo
+              cd cloud-repo
+            fi
+
+            echo "🚚 Copying Scripts to Target Host ($TARGET_HOST)..."
+            scp -o StrictHostKeyChecking=no ./scripts/deploy-backend.sh ec2-user@$TARGET_HOST:/home/ec2-user/deploy-backend.sh
+            scp -o StrictHostKeyChecking=no ./scripts/deploy-ai.sh ec2-user@$TARGET_HOST:/home/ec2-user/deploy-ai.sh
+
+            echo "🚀 Executing Scripts on Target Host..."
+            ssh -o StrictHostKeyChecking=no ec2-user@$TARGET_HOST << 'INNER'
+              chmod +x deploy-backend.sh
+              chmod +x deploy-ai.sh
+
+              sudo ./deploy-backend.sh
+              sudo ./deploy-ai.sh
+            INNER
+
+          EOS
+
+      # 이곳에 v1 503 전환 로직 추가
+
+      - name: Get Current CloudFront Config
+        id: get-config
+        run: |
+          aws cloudfront get-distribution-config \
+            --id ${{ secrets.CLOUDFRONT_ID }} > dist-config.json
+          echo "etag=$(jq -r '.ETag' dist-config.json)" >> $GITHUB_OUTPUT
+          echo "origin=$(jq -r '.DistributionConfig.DefaultCacheBehavior.TargetOriginId' dist-config.json)" >> $GITHUB_OUTPUT
+
+      - name: Determine Next Origin
+        id: determine-origin
+        run: |
+          if [ "${{ steps.get-config.outputs.origin }}" == "s3-blue" ]; then
+            echo "NEXT_ORIGIN=s3-green" >> $GITHUB_ENV
+          else
+            echo "NEXT_ORIGIN=s3-blue" >> $GITHUB_ENV
+          fi
+
+      - name: Switch CloudFront Origin
+        run: |
+          jq --arg origin "$NEXT_ORIGIN" \
+            '.DistributionConfig.DefaultCacheBehavior.TargetOriginId = $origin' dist-config.json > new-config.json
+
+          aws cloudfront update-distribution \
+            --id ${{ secrets.CLOUDFRONT_ID }} \
+            --distribution-config file://new-config.json \
+            --if-match "${{ steps.get-config.outputs.etag }}"
+
+      - name: Invalidate CloudFront Cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id ${{ secrets.CLOUDFRONT_ID }} \
+            --paths "/*"
+
+      - name: Switch LB to ${{ env.NEXT_GROUP }}
+        run: |
+          gcloud compute backend-services update "$BACKEND_SERVICE" \
+            --global \
+            --instance-groups="$NEXT_GROUP" \
+            --instance-group-zone=$ZONE
+
+      - name: Manual Verification
+        run: |
+          echo "✅ Please verify deployment at https://onthe-top.com"
+          echo "🧹 Once verified, run apply workflow to delete previous group: $PREV_GROUP"
+```
+
+#### Prod 배포 완료(기존 버전 삭제)
+
+```yaml
+name: Finalize Deployment (Delete v1)
+
+on:
+  workflow_dispatch:
+    inputs:
+      group_to_delete:
+        description: "Enter the instance group to delete (e.g., backend-blue-group)"
+        required: true
+
+jobs:
+  delete-old:
+    name: Remove Previous Version (v1)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Delete old instance group
+        run: |
+          gcloud compute instance-groups managed delete ${{ github.event.inputs.group_to_delete }} \
+            --zone ${{ env.REGION }}-a --quiet
+
+      - name: Notify
+        run: echo "🧹 이전 인스턴스 그룹 (${{ github.event.inputs.group_to_delete }}) 삭제 완료. 배포 최종 완료."
+```
+
+#### Prod 배포 롤백
+
+```yaml
+name: Rollback Deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      rollback_target_group:
+        description: "복구할 인스턴스 그룹 이름 (예: backend-blue-group)"
+        required: true
+      delete_group:
+        description: "삭제할 신규 인스턴스 그룹 이름 (예: backend-green-group)"
+        required: true
+
+jobs:
+  rollback:
+    name: Rollback to Previous Version
+    runs-on: ubuntu-latest
+    env:
+      PROJECT_ID: ${{ secrets.GCP_PROJECT }}
+      REGION: asia-northeast3
+      ZONE: asia-northeast3-a
+      BACKEND_SERVICE: my-backend-service
+
+    steps:
+      - name: Auth to GCP
+        uses: google-github-actions/auth@v1
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Setup gcloud
+        uses: google-github-actions/setup-gcloud@v1
+        with:
+          project_id: ${{ env.PROJECT_ID }}
+
+      - name: 🔁 Revert LB to ${{ github.event.inputs.rollback_target_group }}
+        run: |
+          gcloud compute backend-services update "$BACKEND_SERVICE" \
+            --global \
+            --instance-groups=${{ github.event.inputs.rollback_target_group }} \
+            --instance-group-zone=${{ env.ZONE }}
+
+      - name: ❌ Delete broken group ${{ github.event.inputs.delete_group }}
+        run: |
+          gcloud compute instance-groups managed delete ${{ github.event.inputs.delete_group }} \
+            --zone ${{ env.ZONE }} --quiet
+
+      - name: ✅ Notify
+        run: |
+          echo "🔁 롤백 완료: LB는 ${{ github.event.inputs.rollback_target_group }}로 복구되었습니다."
+          echo "🗑️ 실패한 그룹(${{ github.event.inputs.delete_group }})은 삭제되었습니다."
+```
+
+#### Dev Frontend
+
+```yaml
+name: Deploy FE to Dev
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  deploy-fe:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v3
+
+      - name: Build Frontend
+        run: |
+          cd frontend
+          npm install
+          npm run build
+
+      - name: Upload to S3
+        run: |
+          aws s3 sync ./frontend/dist s3://${{ secrets.S3_BUCKET_DEV }} --delete
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ap-northeast-2
+
+      - name: Invalidate CloudFront (optional)
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id ${{ secrets.CLOUDFRONT_ID_DEV }} \
+            --paths "/*"
+```
+
+#### Dev Backend
+
+```yaml
+name: Deploy BE to Dev
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  deploy-be:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v3
+
+      - name: Build Spring Boot JAR
+        run: |
+          cd backend
+          ./gradlew clean build -x test
+
+      - name: Copy Artifact via SSH
+        run: |
+          scp -o StrictHostKeyChecking=no backend/build/libs/*.jar ec2-user@${{ secrets.DEV_SERVER_IP }}:/home/ec2-user/artifacts/backend-latest.jar
+
+      - name: Restart Backend Service
+        run: |
+          ssh -o StrictHostKeyChecking=no ec2-user@${{ secrets.DEV_SERVER_IP }} \
+            "sudo systemctl restart backend.service"
+```
+
+#### Dev AI
+
+```yaml
+name: Deploy AI to Dev
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  deploy-ai:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v3
+
+      - name: Zip AI Source
+        run: |
+          cd ai
+          zip -r ai.zip .
+
+      - name: Transfer Code via SCP
+        run: |
+          scp -o StrictHostKeyChecking=no ai/ai.zip ec2-user@${{ secrets.DEV_SERVER_IP }}:/home/ec2-user/ai.zip
+
+      - name: Deploy and Restart AI
+        run: |
+          ssh -o StrictHostKeyChecking=no ec2-user@${{ secrets.DEV_SERVER_IP }} << 'EOS'
+            unzip -o /home/ec2-user/ai.zip -d /home/ec2-user/onthetop-ai
+            sudo systemctl restart ai.service
+          EOS
+```
 
 ## MVP 버전 아키텍처
 
