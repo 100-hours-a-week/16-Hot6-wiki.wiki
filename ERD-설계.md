@@ -525,3 +525,35 @@ created_at | 포인트 내역 생성 시각입니다.
 - 설명: 포인트 적립 내역을 관리하는 테이블입니다.
 - 기능적 역할
     - 한 명의 사용자는 여러 포인트 적립 내역을 가질 수 있어 User 테이블과 연결됨 (`1 : N`)
+---
+## 조회 시 인덱스 전략
+> 복합 인덱스는 1~3개 컬럼까지만 조합하는 게 가장 이상적입니다.<br>카디널리티 > WHERE > ORDER BY 순으로 우선 배치 고려
+
+- 게시글 조회
+    - (created_at) - 전체 게시글 조회 (default: 최신순)
+    - (type, created_at DESC) - 최신순 정렬
+    - (type, view_count DESC) - 조회순 정렬
+    - (type, like_count DESC) - 좋아요순 정렬
+    - (user_id, created_at DESC) - 내 글 보기
+- 스크랩 종류별 조회
+    - (user_id, created_at DESC) - 전체 스크랩북 조회
+    - (user_id, type, created_at DESC) - 게시글 또는 상품 스크랩북 조회)
+- 특가 종류별 조회 - 미해결
+    - (score) - 전체 특가 상품 조회
+    - (service_product.type, score) - 특정 특가 상품 전체 조회 (ex. 무드등)
+        - type : 상품 종류
+        - score : 가중치
+    - (service_discount_product.type, score) - 일일 또는 일반 특가 상품 전체 조회 (오늘 특가)
+        - type : 특가 종류
+        - score : 가중치
+    - (service_product.type, service_discount_product.type, score) - 오늘 특가 또는 이벤트 특가의 특정 상품 조회 (오늘 특가 → 무드등)
+- 인기 데스크 셋업 게시글 조회 - 미해결
+    - (score) - 메인페이지 인기 데스크 셋업 게시글 조회 (LIMIT 7 해서 7개까지 보여지도록 하기)
+- 오늘의 추천 아이템 리스트 조회 - 미해결
+    - (score) - 메인페이지 오늘의 추천 아이템 조회 (LIMIT 7 해서 7개까지 보여지도록 하기)
+- 개인 데스크 셋업 보기 조회
+    - (user_id + created_at DESC)
+- 구매내역 조회
+    - (user_id, created_at DESC)
+- 포인트 내역 조회
+    - (user_id, created_at DESC)
