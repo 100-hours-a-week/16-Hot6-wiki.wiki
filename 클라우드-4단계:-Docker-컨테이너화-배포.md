@@ -179,23 +179,43 @@ jobs:
       - name: Checkout Source
         uses: actions/checkout@v3
 
-      - name: Copy docker-compose and .env
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v1
+        with:
+          credentials_json: '${{ secrets.GCP_SA_KEY }}'
+
+      - name: Copy docker-compose.yml
         run: |
           scp -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
               backend/docker-compose.yml \
               ec2-user@${{ secrets.BE_DEV_HOST }}:/home/ec2-user/dev/backend/docker-compose.yml
 
-          gcloud secrets versions access latest --secret=dev-backend-env \
-              > .env
+      - name: Fetch Secret from Secret Manager and Transfer
+        run: |
+          set -euo pipefail
 
+          # Retrieve secret
+          gcloud secrets versions access latest \
+            --secret=dev-backend-env > backend.env
+
+          # Mask all lines (invisible in logs)
+          while IFS= read -r line; do
+            echo "::add-mask::$line"
+          done < backend.env
+
+          # Transfer .env file via SSH
           scp -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
-              .env \
+              backend.env \
               ec2-user@${{ secrets.BE_DEV_HOST }}:/home/ec2-user/dev/backend/.env
+
+          # Remove local file
+          rm -f backend.env
 
       - name: Deploy Backend with Compose
         run: |
           ssh -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
               ec2-user@${{ secrets.BE_DEV_HOST }} << 'EOS'
+                set -euo pipefail
                 cd /home/ec2-user/dev/backend
                 docker-compose pull
                 docker-compose down
@@ -221,23 +241,43 @@ jobs:
       - name: Checkout Source
         uses: actions/checkout@v3
 
-      - name: Copy docker-compose and .env
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v1
+        with:
+          credentials_json: '${{ secrets.GCP_SA_KEY }}'
+
+      - name: Copy docker-compose.yml
         run: |
           scp -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
               ai/docker-compose.yml \
               ec2-user@${{ secrets.AI_DEV_HOST }}:/home/ec2-user/dev/ai/docker-compose.yml
 
-          gcloud secrets versions access latest --secret=dev-ai-env \
-              > .env
+      - name: Fetch Secret from Secret Manager and Transfer
+        run: |
+          set -euo pipefail
 
+          # Secret 가져오기
+          gcloud secrets versions access latest \
+            --secret=dev-ai-env > ai.env
+
+          # 로그 노출 방지를 위한 마스킹
+          while IFS= read -r line; do
+            echo "::add-mask::$line"
+          done < ai.env
+
+          # .env 전송
           scp -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
-              .env \
+              ai.env \
               ec2-user@${{ secrets.AI_DEV_HOST }}:/home/ec2-user/dev/ai/.env
+
+          # 로컬 .env 제거
+          rm -f ai.env
 
       - name: Deploy AI with Compose
         run: |
           ssh -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
               ec2-user@${{ secrets.AI_DEV_HOST }} << 'EOS'
+                set -euo pipefail
                 cd /home/ec2-user/dev/ai
                 docker-compose pull
                 docker-compose down
