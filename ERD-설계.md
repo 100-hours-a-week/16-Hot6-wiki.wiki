@@ -12,6 +12,7 @@
 포인트 | point | INT |   | Y | 0 |   |   | UNSIGNED
 프로필 사진 | image_path | VARCHAR(255) |   | Y | /basic.png |   |   |  
 활성상태 | is_active | BOOLEAN |   | Y | TRUE |   |   |  
+인증여부 | is_verified | BOOLEAN |   | Y | FALSE |   |   |  
 생성일자 | created_at | TIMESTAMP |   | Y |   |   |   |  
 수정일자 | updated_at | TIMESTAMP |   | Y | created_at |   |   |  
 삭제일자 | deleted_at | TIMESTAMP |   |   | NULL |   |   |  
@@ -28,6 +29,7 @@ nickname_community | 커뮤니티 활동 시 사용하는 익명 닉네임입니
 point | 사용자의 포인트입니다. 기본값은 0이며, 음수는 허용되지 않습니다.
 image_path | 사용자 프로필 이미지 경로입니다. 기본값은 "/basic.png" 입니다.
 is_active | 사용자의 활성 상태를 나타냅니다. 탈퇴 시 30일 유예기간이 제공되며 기본값은 true입니다.
+is_verified | 사용자 인증 여부입니다. 기본값은 false입니다.
 created_at | 사용자 가입 시각입니다. TIMESTAMP 타입입니다.
 updated_at | 마지막 수정 시각입니다. 기본값은 created_at과 같으며, 이후 수정 시 갱신됩니다.
 deleted_at | 회원 탈퇴 시각입니다. 기본값은 NULL입니다.
