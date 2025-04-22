@@ -77,9 +77,10 @@ Docker 배포**에서 Kubeadm 오케스트레이션으로 확장한 이유는, *
 
 ## Kubeadm 클러스터 구조 다이어그램
 
-### 왜 외부 etcd를 사용하나요?
-- 트래픽이 증가 함에 따라 pod 수 자동 증가(HPA)합니다.
-- GitOps 기반 배포 (ArgoCD)를 사용하여 배포 일관성을 확보합니다.
+### 1. 클러스터 인프라 관점 아키텍처
+![alt text](image-23.png)
+
+[왜 외부 etcd를 사용하나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-%EC%99%B8%EB%B6%80-etcd%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EB%82%98%EC%9A%94)
 
 ## 오케스트레이션 설계 설명
 
