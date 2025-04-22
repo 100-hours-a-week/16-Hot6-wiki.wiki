@@ -74,7 +74,6 @@ Docker 배포**에서 Kubeadm 오케스트레이션으로 확장한 이유는, *
 ### 1. 클러스터 인프라 관점 아키텍처(Dev)
 ![alt text](image-25.png)
 
----
 
 ## 전체 구조 개요
 
@@ -86,11 +85,8 @@ Docker 배포**에서 Kubeadm 오케스트레이션으로 확장한 이유는, *
 4. **내장 etcd 구성**  
 5. **모니터링 시스템 (Prometheus + Grafana)**
 
----
 
 ## 구성 요소별 분석
-
----
 
 ### 1. 개발자 (Developer)
 - 개발자는 `kubectl` 또는 CI 파이프라인을 통해 **마스터 노드의 API Server**에 직접 연결
@@ -98,7 +94,6 @@ Docker 배포**에서 Kubeadm 오케스트레이션으로 확장한 이유는, *
 
 > 운영 환경에서는 Load Balancer를 통해 접근하지만, Dev 환경에서는 직접 Master Node에 연결해도 충분합니다.
 
----
 
 ### 2. Master Node (1개)
 Master 노드는 클러스터의 제어 역할을 수행하며, 다음 컴포넌트를 포함합니다:
@@ -113,7 +108,6 @@ Master 노드는 클러스터의 제어 역할을 수행하며, 다음 컴포넌
 
 > 단일 마스터 구조로 비용을 절감하고 구성도 단순화되었습니다.
 
----
 
 ### 3. Worker Node (1개)
 Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음과 같은 요소를 포함합니다:
@@ -126,20 +120,17 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 
 > 실험 및 단일 애플리케이션 테스트에 적합한 경량 구성입니다.
 
----
 
 ### 4. etcd (내장)
 - `etcd`는 마스터 노드 내부에 내장되어 구성되며, 클러스터 상태를 저장합니다.
 - 운영환경과 달리 HA 구성을 하지 않아도 되며, 단일 노드만으로 충분합니다.
 
----
 
 ### 5. Prometheus + Grafana
 - `exporter`에서 노출한 메트릭을 Prometheus가 수집하고,
 - Grafana를 통해 클러스터 상태를 시각화합니다.
 - 개발 환경에서도 모니터링을 통해 리소스 사용량, 동작 상태를 확인 할 수 있습니다.
 
----
 
 ## 구조 요약
 
@@ -151,7 +142,6 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 | 워커 노드 | kubelet, proxy, CRI | 앱 실행 환경 |
 | 모니터링 | Prometheus, Grafana | 메트릭 수집 및 시각화 |
 
----
 
 ## 중요 포인트
 
@@ -168,7 +158,6 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 ### 2. 클러스터 인프라 관점 아키텍처(Prod)
 ![alt text](image-23.png)
 
----
 
 ## 전체 구조 개요
 
@@ -180,7 +169,6 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 4. **External etcd Cluster (3개 노드 구성)**  
 5. **모니터링 시스템 (Prometheus + Grafana)**
 
----
 
 ## 구성 요소별 분석
 
@@ -188,7 +176,6 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 - 사용자는 **Load Balancer**를 통해 Kubernetes API에 접근
 - Load Balancer는 요청을 마스터 노드 3개 중 하나의 **API Server**로 분산시킵니다.
 
----
 
 ### 2. Worker Nodes (3~ 개)
 각 워커 노드에는 다음 구성요소가 존재합니다.:
@@ -201,7 +188,6 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 
 > 워커 노드에서는 실제 애플리케이션 Pod들이 실행됩니다.
 
----
 
 ### 3. Master Nodes (3~ 개)
 각 마스터 노드는 Control Plane 구성 요소를 포함합니다.:
@@ -215,20 +201,15 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 
 > **여러개로 구성된 이유**: 고가용성 + etcd quorum 확보
 
----
-
 ### 4. External etcd Cluster (3개)
 - `etcd1`, `etcd2`, `etcd3` → 클러스터의 상태 정보를 저장하는 분산 DB
 - 각 etcd는 별도의 외부에서 독립 실행
 - 마스터 노드에서 etcd에 연결됨 (dashed line)
 
----
 
 ### 5. Prometheus + Grafana
 - Prometheus가 `exporter`로부터 메트릭을 수집합니다.
 - Grafana가 Prometheus 데이터를 시각화하여 관리자에게 보여줍니다.
-
----
 
 ## 구조 요약
 
@@ -240,7 +221,6 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 | etcd 클러스터 | etcd1~3 | 상태 저장, 고가용성 |
 | 모니터링 | Prometheus, Grafana | 메트릭 수집 및 시각화 |
 
----
 
 ##  중요 포인트
 - **HA 구성** (마스터 3개 + etcd 3개)
@@ -250,6 +230,7 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 
 [왜 클러스터 인프라 관점 아키텍처(Prod)를 저렇게 구성했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-prod-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B4%80%EC%A0%90-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EB%A5%BC-%EC%A0%80%EB%A0%87%EA%B2%8C-%EA%B5%AC%EC%84%B1%ED%96%88%EB%82%98%EC%9A%94)
 
+---
 
 ## 오케스트레이션 설계 설명
 
