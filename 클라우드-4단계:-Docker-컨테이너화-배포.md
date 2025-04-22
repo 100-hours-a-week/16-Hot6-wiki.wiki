@@ -333,7 +333,6 @@ networks:
 정확한 배포 플로우는 CD 문서의 [CD 파이프라인 흐름도](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-3%EB%8B%A8%EA%B3%84:-CD(%EC%A7%80%EC%86%8D%EC%A0%81-%EB%B0%B0%ED%8F%AC)-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95#cd-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%ED%9D%90%EB%A6%84%EB%8F%84) 섹션을 참고해 주세요.  
 
 
-
 ```yaml
 name: Blue-Green Deploy to Production
 
@@ -341,8 +340,13 @@ on:
   workflow_dispatch:
 
 jobs:
-  deploy-prod:
+  deploy:
+    name: Deploy to ${{ matrix.target }}
     runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        target_id: [prod1, prod2]
 
     env:
       BACKEND_BASE_PORT: 8080
@@ -352,37 +356,46 @@ jobs:
       - name: Checkout Source
         uses: actions/checkout@v3
 
-      - name: Authenticate to Google Cloud
+      - name: Authenticate to GCP
         uses: google-github-actions/auth@v1
         with:
           credentials_json: '${{ secrets.GCP_SA_KEY }}'
 
+      - name: Map Instance IP by Target ID
+        id: map-ip
+        run: |
+          if [ "${{ matrix.target_id }}" = "prod1" ]; then
+            echo "TARGET_IP=${{ secrets.PROD_INSTANCE_1 }}" >> $GITHUB_ENV
+          elif [ "${{ matrix.target_id }}" = "prod2" ]; then
+            echo "TARGET_IP=${{ secrets.PROD_INSTANCE_2 }}" >> $GITHUB_ENV
+          else
+            echo "❌ Unknown target_id: ${{ matrix.target_id }}"
+            exit 1
+          fi
+
       - name: Determine Free Ports on Target Host
         id: determine-port
         run: |
-          JUMP_HOST=${{ secrets.JUMP_HOST }}
-          TARGET_HOST=${{ secrets.PROD_SERVER_IP }}
-
-          BACKEND_PORT=$(ssh -o ProxyJump=ec2-user@$JUMP_HOST ec2-user@$TARGET_HOST '
+          BACKEND_PORT=$(ssh -o ProxyJump=ec2-user@$JUMP ec2-user@$TARGET '
             if ! ss -tulpn | grep -q ":8080"; then echo 8080;
             elif ! ss -tulpn | grep -q ":8081"; then echo 8081;
             else echo "error"; fi
           ')
 
-          AI_PORT=$(ssh -o ProxyJump=ec2-user@$JUMP_HOST ec2-user@$TARGET_HOST '
+          AI_PORT=$(ssh -o ProxyJump=ec2-user@$JUMP ec2-user@$TARGET '
             if ! ss -tulpn | grep -q ":8000"; then echo 8000;
             elif ! ss -tulpn | grep -q ":8001"; then echo 8001;
             else echo "error"; fi
           ')
 
           if [[ "$BACKEND_PORT" == "error" || "$AI_PORT" == "error" ]]; then
-            echo "No free port available." && exit 1
+            echo "No free port available" && exit 1
           fi
 
           echo "BACKEND_PORT=$BACKEND_PORT" >> $GITHUB_ENV
           echo "AI_PORT=$AI_PORT" >> $GITHUB_ENV
+          echo "TARGET=$TARGET" >> $GITHUB_ENV
 
-          # 파생 이름
           if [[ "$BACKEND_PORT" == "8080" ]]; then
             echo "BACKEND_NAME=backend-blue" >> $GITHUB_ENV
             echo "BACKEND_ALIAS=backend-blue" >> $GITHUB_ENV
@@ -404,35 +417,36 @@ jobs:
           gcloud secrets versions access latest --secret=prod-backend-env > backend.env
           gcloud secrets versions access latest --secret=prod-ai-env > ai.env
 
-      - name: Append Port Metadata to backend.env
-        run: |
           echo "BACKEND_HOST_PORT=${{ env.BACKEND_PORT }}" >> backend.env
           echo "BACKEND_CONTAINER_NAME=${{ env.BACKEND_NAME }}" >> backend.env
           echo "BACKEND_ALIAS=${{ env.BACKEND_ALIAS }}" >> backend.env
 
-      - name: Append Port Metadata to ai.env
-        run: |
           echo "AI_HOST_PORT=${{ env.AI_PORT }}" >> ai.env
           echo "AI_CONTAINER_NAME=${{ env.AI_NAME }}" >> ai.env
           echo "AI_ALIAS=${{ env.AI_ALIAS }}" >> ai.env
+
+      - name: Ensure Remote Directory Exists
+        run: |
+          ssh -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
+              ec2-user@$TARGET_IP "mkdir -p /home/ec2-user/prod"
 
       - name: Transfer docker-compose.yml and env files
         run: |
           scp -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
               backend/docker-compose.yml \
-              ec2-user@${{ secrets.PROD_SERVER_IP }}:/home/ec2-user/prod/docker-compose.yml
+              ec2-user@$TARGET_IP:/home/ec2-user/prod/docker-compose.yml
 
           scp -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
               backend.env \
-              ec2-user@${{ secrets.PROD_SERVER_IP }}:/home/ec2-user/prod/.backend.env
+              ec2-user@$TARGET_IP:/home/ec2-user/prod/.backend.env
 
           scp -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
               ai.env \
-              ec2-user@${{ secrets.PROD_SERVER_IP }}:/home/ec2-user/prod/.ai.env
+              ec2-user@$TARGET_IP:/home/ec2-user/prod/.ai.env
 
       - name: Deploy Backend and AI with docker-compose
         run: |
-          ssh -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} ec2-user@${{ secrets.PROD_SERVER_IP }} << 'EOS'
+          ssh -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} ec2-user@${{ secrets.TARGET_IP }} << 'EOS'
             cd /home/ec2-user/prod
 
             echo "Deploying Backend..."
@@ -442,65 +456,129 @@ jobs:
             docker-compose --env-file .ai.env up -d --force-recreate --remove-orphans ai
           EOS
 
-      - name: Wait for Services to Boot
-        run: sleep 60
-
-      - name: 🎯 Manual Verification Step
+      - name: Generate Nginx Config File
         run: |
-          echo "✅ 배포가 완료되었습니다. 포트 확인 후 LB 전환 또는 테스트를 수동으로 진행하세요."
+          cat > nginx.conf <<EOF
+events {}
+
+http {
+  upstream backend {
+    server 127.0.0.1:${{ env.BACKEND_PORT }};
+  }
+
+  upstream ai {
+    server 127.0.0.1:${{ env.AI_PORT }};
+  }
+
+  server {
+    listen 80;
+    server_name backend.onthe-top.com;
+
+    location / {
+      proxy_pass http://backend;
+      proxy_set_header Host \$host;
+      proxy_set_header X-Real-IP \$remote_addr;
+      proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+    }
+  }
+
+  server {
+    listen 80;
+    server_name ai.onthe-top.com;
+
+    location / {
+      proxy_pass http://ai;
+      proxy_set_header Host \$host;
+      proxy_set_header X-Real-IP \$remote_addr;
+      proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+    }
+  }
+}
+EOF
+
+      - name: Transfer Nginx Config
+        run: |
+          scp -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
+              nginx.conf \
+              ec2-user@$TARGET_IP:/home/ec2-user/prod/nginx.conf
+
+      - name: Reload Nginx with New Config
+        run: |
+          ssh -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} ec2-user@$TARGET_IP << 'EOS'
+            sudo mv /home/ec2-user/prod/nginx.conf /etc/nginx/nginx.conf
+            sudo nginx -t && sudo systemctl reload nginx
+          EOS
 ```
 
-#### Prod 배포 확정 스크립트
+#### Prod 배포 확정/롤백 스크립트
 
 ```yaml
-name: Finalize Deployment (Delete v1 Containers)
+name: Rollback or Cleanup
 
 on:
   workflow_dispatch:
     inputs:
-      backend_port:
-        description: "삭제할 Backend 포트 (예: 8080 또는 8081)"
+      action:
+        description: 'rollback or cleanup'
         required: true
-      ai_port:
-        description: "삭제할 AI 포트 (예: 8000 또는 8001)"
+        default: 'cleanup'
+      target_port:
+        description: '기존 포트 (예: 8080)'
+        required: true
+      target_id:
+        description: '인스턴스 대상 (예: prod1, prod2)'
         required: true
 
 jobs:
-  delete-old:
+  control:
+    name: Control ${{ github.event.inputs.target_id }}
     runs-on: ubuntu-latest
 
+    env:
+      BASE_BACKEND_PORT: 8080
+      BASE_AI_PORT: 8000
+
     steps:
-      - name: Delete Old Containers on Target Host
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Map IP
         run: |
-          JUMP_HOST=${{ secrets.JUMP_HOST }}
-          TARGET_HOST=${{ secrets.PROD_SERVER_IP }}
-          BACKEND_PORT=${{ github.event.inputs.backend_port }}
-          AI_PORT=${{ github.event.inputs.ai_port }}
+          if [ "${{ github.event.inputs.target_id }}" = "prod1" ]; then
+            echo "TARGET_IP=${{ secrets.PROD_INSTANCE_1 }}" >> $GITHUB_ENV
+          elif [ "${{ github.event.inputs.target_id }}" = "prod2" ]; then
+            echo "TARGET_IP=${{ secrets.PROD_INSTANCE_2 }}" >> $GITHUB_ENV
+          else
+            echo "Unknown target_id" && exit 1
+          fi
 
-          ssh -o ProxyJump=ec2-user@$JUMP_HOST ec2-user@$TARGET_HOST << EOS
-            echo "🧹 Stopping and removing old containers..."
-            
-            if [ "$BACKEND_PORT" == "8080" ]; then
-              docker rm -f backend-blue || true
-            elif [ "$BACKEND_PORT" == "8081" ]; then
-              docker rm -f backend-green || true
+      - name: Perform Action
+        run: |
+          ACTION="${{ github.event.inputs.action }}"
+          PORT=${{ github.event.inputs.target_port }}
+
+          ssh -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} ec2-user@$TARGET_IP << EOS
+
+            if [ "$ACTION" = "rollback" ]; then
+              echo "🔄 롤백 수행 중: 포트 $PORT 로 Nginx 설정 전환"
+
+              sudo sed -i "s/127.0.0.1:[0-9]\{4\}/127.0.0.1:$PORT/g" /etc/nginx/nginx.conf
+              sudo nginx -t && sudo systemctl reload nginx
+
+              echo "✅ 롤백 완료"
+            elif [ "$ACTION" = "cleanup" ]; then
+              echo "🧹 이전 컨테이너 종료 및 제거 (포트: $PORT)"
+
+              docker ps | grep ":$PORT->" | awk '{print \$1}' | xargs -r docker stop
+              docker ps -a | grep ":$PORT->" | awk '{print \$1}' | xargs -r docker rm
+
+              echo "✅ 정리 완료"
+            else
+              echo "⚠️ 잘못된 action 입력: $ACTION"
+              exit 1
             fi
 
-            if [ "$AI_PORT" == "8000" ]; then
-              docker rm -f ai-blue || true
-            elif [ "$AI_PORT" == "8001" ]; then
-              docker rm -f ai-green || true
-            fi
-
-            echo "✅ Old containers cleaned up."
           EOS
 ```
-
-#### Prod 배포 롤백 스크립트
-
-```yaml
-
-```
-
 
 ## 기술 구성 명세
