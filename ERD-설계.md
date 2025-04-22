@@ -127,7 +127,8 @@ ordered_at | 주문한 시간입니다. TIMESTAMP 타입입니다.
 상품명 | name | VARCHAR(30) |   | Y |   |   |   |  
 상품 설명 | description | TEXT |   | Y |   |   |   |  
 상품 가격 | point | INT |   | Y |   |   |   | UNSIGNED
-수량 | count | INT |   | Y |   |   |   | UNSIGNED
+수량 | stock_quantity | INT |   | Y |   |   |   | UNSIGNED
+판매수 | sold_count | INT |   | Y | 0 |   |   | UNSIGNED
 스크랩 수 | scrap_count | INT |   | Y | 0 |   |   | UNSIGNED
 특가상태 | is_discounted | BOOLEAN |   | Y | FALSE |   |   |  
 판매활성상태 | is_active | BOOLEAN |   | Y | TRUE |   |   |  
@@ -142,8 +143,9 @@ type | 상품 분류입니다. (MOUSE, NOTEBOOK : 마우스, 키보드)
 name | 상품명입니다. 최대 30자까지 입력 가능합니다.
 description | 상품에 대한 상세 설명입니다. 최대 1000자까지 입력가능합니다.
 point | 상품 가격입니다. 포인트 단위이며 음수는 허용되지 않습니다.
-count | 현재 판매 가능한 수량입니다.
-scrap_count | 추천 데스크 셋업 상품의 스크랩 수입니다.
+stock_quantity | 현재 판매 가능한 수량입니다.
+sold_count | 현재까지 팔린 상품의 수입니다.
+scrap_count | 현재 상품의 스크랩 수입니다.
 is_discounted | 상품이 현재 특가 상태인지 여부를 나타냅니다. 기본값은 ‘false'입니다.
 is_active | 상품의 판매 활성 상태입니다. 기본값은 'true'입니다.
 image_path | 상품 이미지 경로입니다.
@@ -234,7 +236,6 @@ image_path | 상품 이미지 경로입니다.
 
 ---
 ## 게시글 이미지 테이블 (PostImage)
-
 
 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
 -- | -- | -- | -- | -- | -- | -- | -- | --
@@ -342,7 +343,7 @@ created_at | 이미지 생성 시간입니다.
     - 한 개의 댓글은 여러 개의 대댓글을 가질 수 있어 Recomment 테이블과 연결됨 (`1 : N`)
     - 한 개의 댓글은 여러 알림을 보낼 수 있어 Notification 테이블과 연결됨 (`1 : N`)
 ---
-## 게시글 대댓글 테이블 (Recomment)
+## 게시글 대댓글 테이블 (Reply)
 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
 -- | -- | -- | -- | -- | -- | -- | -- | --
 대댓글 식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
@@ -435,31 +436,33 @@ created_at | 스크랩이 생성된 시각입니다.
 ---
 ## 추천 데스크 셋업 상품 (DeskProduct)
 
-| 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 제품 식별자 | id | BIGINT |  | Y |  | Y |  | AUTO_INCREMENT |
-| 서브 카테고리 식별자 | sub_category_id | BIGINT |  | Y |  |  | Y | SET NULL(Soft delete) |
-| 생성 이미지 식별자 | ai_image_id | BIGINT |  | Y |  |  | Y | SET NULL(Soft delete) |
-| 상품명 | name | VARCHAR(50) |  | Y |  |  |  |  |
-| 상품 가격 | price | INT |  | Y |  |  |  | UNSIGNED |
-| 스크랩 수 | scrap_count | INT |   | Y | 0 |   |   | UNSIGNED |
-| 판매처 | purchase_place | VARCHAR(30) |  | Y |  |  |  |  |
-| 구매링크 | purchase_url | VARCHAR(255) |  | Y |  |  |  |  |
-| 상품 이미지 | image_url | VARCHAR(255) |  | Y |  |  |  |  |
+컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
+-- | -- | -- | -- | -- | -- | -- | -- | --
+제품 식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
+서브 카테고리 식별자 | sub_category_id | BIGINT |   | Y |   |   | Y | SET NULL(Soft delete)
+생성 이미지 식별자 | ai_image_id | BIGINT |   | Y |   |   | Y | SET NULL(Soft delete)
+상품명 | name | VARCHAR(50) |   | Y |   |   |   |  
+상품 가격 | price | INT |   | Y |   |   |   | UNSIGNED
+스크랩 수 | scrap_count | INT |   | Y | 0 |   |   | UNSIGNED
+가중치 | weight | DOUBLE |   | Y | 0.0 |   |   | UNSIGNED
+판매처 | purchase_place | VARCHAR(30) |   | Y |   |   |   |  
+구매링크 | purchase_url | VARCHAR(255) |   | Y |   |   |   |  
+상품 이미지 | image_path | VARCHAR(255) |   | Y |   |   |   |  
 
 ### 내용
 
-| 항목 | 내용 |
-| --- | --- |
-| id | 추천 데스크 셋업 상품을 식별하는 고유 번호입니다. `BIGINT` 타입으로 자동 증가하며 기본 키(`PK`)입니다. |
-| sub_category_id | 서브 카테고리 ID입니다. `ProductSubCategory.id`를 참조하며 `SET NULL`입니다. |
-| ai_image_id | 관련된 AI 이미지 ID입니다. `Image.id`를 참조하며 `SET NULL`입니다. |
-| name | 추천 데스크 셋업 상품의 상품명입니다. |
-| price | 추천 데스크 셋업 상품의 가격입니다. |
-| scrap_count | 추천 데스크 셋업 상품의 스크랩 수입니다. |
-| purchase_place | 추천 데스크 셋업 상품의 판매처입니다.(Ex. 네이버, 쿠팡 등) |
-| purchase_url | 추천 데스크 셋업 상품의 판매 사이트입니다. |
-| image_url | 추천 데스크 셋업 상품의 이미지 경로입니다. |
+항목 | 내용
+-- | --
+id | 추천 데스크 셋업 상품을 식별하는 고유 번호입니다. BIGINT 타입으로 자동 증가하며 기본 키(PK)입니다.
+sub_category_id | 서브 카테고리 ID입니다. ProductSubCategory.id를 참조하며 SET NULL입니다.
+ai_image_id | 관련된 AI 이미지 ID입니다. Image.id를 참조하며 SET NULL입니다.
+name | 추천 데스크 셋업 상품의 상품명입니다.
+price | 추천 데스크 셋업 상품의 가격입니다.
+scrap_count | 추천 데스크 셋업 상품의 스크랩 수입니다.
+weight | 추천 데스크 셋업 상품의 종합적인 노출 우선순위를 판단하기 위한 가중치 값입니다. 좋아요 수, 조회수, 스크랩 수 등 사용자 반응 요소를 기준으로 계산됩니다. 가중 합산 방식으로 주기적으로 업데이트되며, DOUBLE 타입을 사용합니다.
+purchase_place | 추천 데스크 셋업 상품의 판매처입니다.(Ex. 네이버, 쿠팡 등)
+purchase_url | 추천 데스크 셋업 상품의 판매 사이트입니다.
+image_path | 추천 데스크 셋업 상품의 이미지 경로입니다.
 
 - 설명: AI가 추천한 데스크 셋업 상품을 관리하는 테이블입니다.
 - 기능적 역할
@@ -529,31 +532,35 @@ created_at | 포인트 내역 생성 시각입니다.
 ## 조회 시 인덱스 전략
 > 복합 인덱스는 1~3개 컬럼까지만 조합하는 게 가장 이상적입니다.<br>카디널리티 > WHERE > ORDER BY 순으로 우선 배치 고려
 
-- 게시글 조회
+- **Post 테이블**: 게시글 조회
     - (created_at) - 전체 게시글 조회 (default: 최신순)
     - (type, created_at DESC) - 최신순 정렬
     - (type, view_count DESC) - 조회순 정렬
     - (type, like_count DESC) - 좋아요순 정렬
     - (user_id, created_at DESC) - 내 글 보기
-- 스크랩 종류별 조회
+- **Scrap 테이블**: 스크랩 종류별 조회
     - (user_id, created_at DESC) - 전체 스크랩북 조회
-    - (user_id, type, created_at DESC) - 게시글 또는 상품 스크랩북 조회)
-- 특가 종류별 조회 - 미해결
-    - (score) - 전체 특가 상품 조회
-    - (service_product.type, score) - 특정 특가 상품 전체 조회 (ex. 무드등)
-        - type : 상품 종류
-        - score : 가중치
-    - (service_discount_product.type, score) - 일일 또는 일반 특가 상품 전체 조회 (오늘 특가)
-        - type : 특가 종류
-        - score : 가중치
-    - (service_product.type, service_discount_product.type, score) - 오늘 특가 또는 이벤트 특가의 특정 상품 조회 (오늘 특가 → 무드등)
-- 인기 데스크 셋업 게시글 조회 - 미해결
-    - (score) - 메인페이지 인기 데스크 셋업 게시글 조회 (LIMIT 7 해서 7개까지 보여지도록 하기)
-- 오늘의 추천 아이템 리스트 조회 - 미해결
-    - (score) - 메인페이지 오늘의 추천 아이템 조회 (LIMIT 7 해서 7개까지 보여지도록 하기)
-- 개인 데스크 셋업 보기 조회
-    - (user_id + created_at DESC)
-- 구매내역 조회
-    - (user_id, created_at DESC)
-- 포인트 내역 조회
+    - (user_id, type, created_at DESC) - 게시글 또는 상품 스크랩북 조회
+- **Comment 테이블**
+    - (post_id, created_at DESC) - 게시글별 최신순 댓글 조회
+    - (user_id, post_id) - 특정 게시글 중복 댓글 방지
+- **Reply 테이블**
+    - (comment_id, created_at DESC) - 댓글별 최신순 대댓글 조회
+- **PostLike 테이블**
+    - (post_id, user_id) - 특정 글에 좋아요를 눌렀는지 빠르게 조회
+    - (user_id, is_active) - 유저가 눌렀던 좋아요 중 활성상태만 찾을 때 (soft-delete)
+- **PostImage 테이블**
+    - (post_id, sequence) - 게시글에 첨부된 여러 이미지를 순서대로 정렬해서 보여줄 때
+- **DeskProduct 테이블**
+    - (sub_category_id, score DESC) - 특정 서브카테고리 내 상품을 추천순으로 정렬
+    - (sub_category_id, scrap_count DESC) - 특정 서브카테고리 내 상품을 스크랩순으로 정렬
+- **ProductOrder 테이블**: 구매내역 조회
+    - (user_id, ordered_at DESC) - 유저별 구매내역 최신순 조회
+- **AIimage 테이블**: 개인 데스크 셋업 보기 조회
+    - (user_id, created_at DESC) - 유저별 데스크 셋업 최신순 조회
+- **Notification 테이블**
+    - (receiver_user_id, created_at DESC) - 알림 목록 최신순 정렬 조회
+- **ServiceProduct 테이블**
+    - (is_active, is_discounted) - 현재 판매 중이면서 특가 적용된 상품을 찾을 때
+- **PointHistory 테이블**: 포인트 내역 조회
     - (user_id, created_at DESC)
