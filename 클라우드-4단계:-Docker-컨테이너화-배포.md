@@ -45,6 +45,8 @@
 
 ![image](https://github.com/user-attachments/assets/a2f4a3df-b6ea-49e0-af75-9d85c3324567)
 
+[왜 prod에서 HTTPS LB와 Nginx를 동시에 사용하나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-prod%EC%97%90%EC%84%9C-https-lb%EC%99%80-nginx%EB%A5%BC-%EB%8F%99%EC%8B%9C%EC%97%90-%EC%82%AC%EC%9A%A9%ED%95%98%EB%82%98%EC%9A%94)
+
 ## Docker 도입 전략 설명서
 
 ### 1. 컨테이너 태그 전략
@@ -284,5 +286,221 @@ jobs:
                 docker-compose up -d
           EOS
 ```
+
+### Prod 환경용 GitHub Actions CD 워크플로우
+
+#### docker-compose.yaml
+
+Prod 환경의 경우 BE와 AI가 한 번에 배포되기 때문에 하나의 파일에 작성되어 있습니다.  
+blue-green 전략에 맞추어 포트를 동적으로 받아서 사용할 수 있도록 구현했습니다.
+
+```yaml
+version: '3.8'
+
+services:
+  backend:
+    image: onthe-top/backend:latest
+    container_name: ${BACKEND_CONTAINER_NAME}
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "${BACKEND_HOST_PORT}:8080"  # ex) 8080:8080 또는 8081:8080
+    networks:
+      internal:
+        aliases:
+          - ${BACKEND_ALIAS}         # ex) backend-blue 또는 backend-green
+
+  ai:
+    image: onthe-top/ai:latest
+    container_name: ${AI_CONTAINER_NAME}
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "${AI_HOST_PORT}:8000"       # ex) 8000:8000 또는 8001:8000
+    networks:
+      internal:
+        aliases:
+          - ${AI_ALIAS}              # ex) ai-blue 또는 ai-green
+
+networks:
+  internal:
+```
+
+#### Prod 배포 스크립트
+
+정확한 배포 플로우는 CD 문서의 [CD 파이프라인 흐름도](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-3%EB%8B%A8%EA%B3%84:-CD(%EC%A7%80%EC%86%8D%EC%A0%81-%EB%B0%B0%ED%8F%AC)-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95#cd-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%ED%9D%90%EB%A6%84%EB%8F%84) 섹션을 참고해 주세요.  
+
+
+
+```yaml
+name: Blue-Green Deploy to Production
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy-prod:
+    runs-on: ubuntu-latest
+
+    env:
+      BACKEND_BASE_PORT: 8080
+      AI_BASE_PORT: 8000
+
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v3
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v1
+        with:
+          credentials_json: '${{ secrets.GCP_SA_KEY }}'
+
+      - name: Determine Free Ports on Target Host
+        id: determine-port
+        run: |
+          JUMP_HOST=${{ secrets.JUMP_HOST }}
+          TARGET_HOST=${{ secrets.PROD_SERVER_IP }}
+
+          BACKEND_PORT=$(ssh -o ProxyJump=ec2-user@$JUMP_HOST ec2-user@$TARGET_HOST '
+            if ! ss -tulpn | grep -q ":8080"; then echo 8080;
+            elif ! ss -tulpn | grep -q ":8081"; then echo 8081;
+            else echo "error"; fi
+          ')
+
+          AI_PORT=$(ssh -o ProxyJump=ec2-user@$JUMP_HOST ec2-user@$TARGET_HOST '
+            if ! ss -tulpn | grep -q ":8000"; then echo 8000;
+            elif ! ss -tulpn | grep -q ":8001"; then echo 8001;
+            else echo "error"; fi
+          ')
+
+          if [[ "$BACKEND_PORT" == "error" || "$AI_PORT" == "error" ]]; then
+            echo "No free port available." && exit 1
+          fi
+
+          echo "BACKEND_PORT=$BACKEND_PORT" >> $GITHUB_ENV
+          echo "AI_PORT=$AI_PORT" >> $GITHUB_ENV
+
+          # 파생 이름
+          if [[ "$BACKEND_PORT" == "8080" ]]; then
+            echo "BACKEND_NAME=backend-blue" >> $GITHUB_ENV
+            echo "BACKEND_ALIAS=backend-blue" >> $GITHUB_ENV
+          else
+            echo "BACKEND_NAME=backend-green" >> $GITHUB_ENV
+            echo "BACKEND_ALIAS=backend-green" >> $GITHUB_ENV
+          fi
+
+          if [[ "$AI_PORT" == "8000" ]]; then
+            echo "AI_NAME=ai-blue" >> $GITHUB_ENV
+            echo "AI_ALIAS=ai-blue" >> $GITHUB_ENV
+          else
+            echo "AI_NAME=ai-green" >> $GITHUB_ENV
+            echo "AI_ALIAS=ai-green" >> $GITHUB_ENV
+          fi
+
+      - name: Pull Secrets from GCP Secret Manager
+        run: |
+          gcloud secrets versions access latest --secret=prod-backend-env > backend.env
+          gcloud secrets versions access latest --secret=prod-ai-env > ai.env
+
+      - name: Append Port Metadata to backend.env
+        run: |
+          echo "BACKEND_HOST_PORT=${{ env.BACKEND_PORT }}" >> backend.env
+          echo "BACKEND_CONTAINER_NAME=${{ env.BACKEND_NAME }}" >> backend.env
+          echo "BACKEND_ALIAS=${{ env.BACKEND_ALIAS }}" >> backend.env
+
+      - name: Append Port Metadata to ai.env
+        run: |
+          echo "AI_HOST_PORT=${{ env.AI_PORT }}" >> ai.env
+          echo "AI_CONTAINER_NAME=${{ env.AI_NAME }}" >> ai.env
+          echo "AI_ALIAS=${{ env.AI_ALIAS }}" >> ai.env
+
+      - name: Transfer docker-compose.yml and env files
+        run: |
+          scp -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
+              backend/docker-compose.yml \
+              ec2-user@${{ secrets.PROD_SERVER_IP }}:/home/ec2-user/prod/docker-compose.yml
+
+          scp -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
+              backend.env \
+              ec2-user@${{ secrets.PROD_SERVER_IP }}:/home/ec2-user/prod/.backend.env
+
+          scp -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
+              ai.env \
+              ec2-user@${{ secrets.PROD_SERVER_IP }}:/home/ec2-user/prod/.ai.env
+
+      - name: Deploy Backend and AI with docker-compose
+        run: |
+          ssh -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} ec2-user@${{ secrets.PROD_SERVER_IP }} << 'EOS'
+            cd /home/ec2-user/prod
+
+            echo "Deploying Backend..."
+            docker-compose --env-file .backend.env up -d --force-recreate --remove-orphans backend
+
+            echo "Deploying AI..."
+            docker-compose --env-file .ai.env up -d --force-recreate --remove-orphans ai
+          EOS
+
+      - name: Wait for Services to Boot
+        run: sleep 60
+
+      - name: 🎯 Manual Verification Step
+        run: |
+          echo "✅ 배포가 완료되었습니다. 포트 확인 후 LB 전환 또는 테스트를 수동으로 진행하세요."
+```
+
+#### Prod 배포 확정 스크립트
+
+```yaml
+name: Finalize Deployment (Delete v1 Containers)
+
+on:
+  workflow_dispatch:
+    inputs:
+      backend_port:
+        description: "삭제할 Backend 포트 (예: 8080 또는 8081)"
+        required: true
+      ai_port:
+        description: "삭제할 AI 포트 (예: 8000 또는 8001)"
+        required: true
+
+jobs:
+  delete-old:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Delete Old Containers on Target Host
+        run: |
+          JUMP_HOST=${{ secrets.JUMP_HOST }}
+          TARGET_HOST=${{ secrets.PROD_SERVER_IP }}
+          BACKEND_PORT=${{ github.event.inputs.backend_port }}
+          AI_PORT=${{ github.event.inputs.ai_port }}
+
+          ssh -o ProxyJump=ec2-user@$JUMP_HOST ec2-user@$TARGET_HOST << EOS
+            echo "🧹 Stopping and removing old containers..."
+            
+            if [ "$BACKEND_PORT" == "8080" ]; then
+              docker rm -f backend-blue || true
+            elif [ "$BACKEND_PORT" == "8081" ]; then
+              docker rm -f backend-green || true
+            fi
+
+            if [ "$AI_PORT" == "8000" ]; then
+              docker rm -f ai-blue || true
+            elif [ "$AI_PORT" == "8001" ]; then
+              docker rm -f ai-green || true
+            fi
+
+            echo "✅ Old containers cleaned up."
+          EOS
+```
+
+#### Prod 배포 롤백 스크립트
+
+```yaml
+
+```
+
 
 ## 기술 구성 명세
