@@ -47,4 +47,73 @@
 
 ## Docker 도입 전략 설명서
 
+### 1. 컨테이너 태그 전략
+
+컨테이너 이미지 태그는 **버전 관리, 배포 트리거, 롤백 가능성** 등을 좌우하는 핵심 전략입니다.  
+저희는 다음과 같은 기준으로 태그를 설계했습니다.
+
+#### 기본 전략: 환경 + 서비스 단위 구분
+
+| 이미지 | dev 태그 | prod 태그 |
+|--------|----------|-----------|
+| 프론트엔드 (Next.js) | `dev-frontend` | `frontend` |
+| 백엔드 (Spring) | `dev-backend` | `backend` |
+| AI 서버 (FastAPI) | `dev-ai` | `ai` |
+
+- **`dev-*`**: dev 브랜치 push마다 자동으로 덮어쓰기 → 최신 개발 상태 반영  
+- **prod**: main 브랜치에서 머지되면 `버전 + latest`를 함께 태깅 (예: `backend:1.2.0`, `backend:latest`)
+
+#### prod 태그 규칙: 버전 + latest
+
+- `1.0.0`, `1.1.0`, `1.2.1` 등의 **세미버전 태그**
+- 동시에 `latest`로도 push하여 default pull 대응
+
+```bash
+# 예: prod 백엔드 배포 시 이미지 생성
+docker build -t onthe-top/backend:1.2.0 -t onthe-top/backend:latest .
+docker push onthe-top/backend:1.2.0
+docker push onthe-top/backend:latest
+```
+
+- 버전 태그는 롤백을 가능하게 함  
+- `latest`는 사람이 명시하지 않아도 디폴트로 잡히도록 함
+
+#### dev 태그 규칙: 단일 덮어쓰기
+
+- `dev-backend`, `dev-ai`, `dev-frontend`는 각 브랜치 push마다 **동일 태그로 덮어쓰기**
+- 주로 `dev` 환경에서는 최신 상태 테스트에 의미가 있으므로, 별도 버전은 관리하지 않음
+
+```bash
+# 예: dev 백엔드 배포 시
+docker build -t onthe-top/dev-backend .
+docker push onthe-top/dev-backend
+```
+
+#### 태그 전략 요약
+
+| 항목 | dev | prod |
+|------|-----|------|
+| 목적 | 최신 개발 상태 테스트 | 안정적 버전 배포 및 롤백 |
+| 버전 태그 | 없음 (단일 덮어쓰기) | 세미버전 + latest 병행 |
+| 사용 시점 | PR 병합 시 자동 배포 | 릴리즈 시 수동 확인 후 배포 |
+| 롤백 가능성 | 낮음 (재빌드 필요) | 높음 (버전 단위 롤백 가능) |
+
+#### 추가 고려: 이미지 사이즈 최적화
+
+- dev 이미지는 `build-essential`, `debug`, `venv` 등이 포함되어 다소 큼  
+- prod 이미지는 `multi-stage build`, `distroless`, `--no-cache` 등을 통해 최적화
+
+```Dockerfile
+# dev 예시
+FROM python:3.10
+RUN pip install -r dev-requirements.txt
+
+# prod 예시
+FROM python:3.10-slim
+COPY --from=builder /app /app
+```
+
+> 이 전략은 개발 속도와 운영 안정성을 모두 고려한 실용적인 구조입니다.  
+> **dev는 빠르게 덮어쓰기, prod는 확실한 버전 태깅**으로 관리합니다.
+
 ## 기술 구성 명세
