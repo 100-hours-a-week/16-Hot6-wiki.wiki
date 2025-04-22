@@ -33,6 +33,8 @@
 >   - [왜 그렇게 아키텍처를 구축했나요?](#왜-그렇게-아키텍처를-구축했나요)
 > - [Docker](#docker)
 >   - [왜 Docker를 도입했나요?](#왜-docker를-도입했나요)
+>   - [왜 docker-compose를 사용했나요?](#왜-docker-compose를-사용했나요)
+>   - [왜 secret-manager를 사용하나요?](#왜-secret-manager를-사용하나요)
 > - [Kubeadm](#kubeadm)
 >   - [## 왜 클러스터 인프라 관점 아키텍처를 저렇게 구성했나요?](#왜-클러스터-인프라-관점-아키텍처를-저렇게-구성했나요)
 > - [Kubernetes](#kubernetes)
@@ -819,6 +821,132 @@ Docker는 단순히 “편한 실행 도구”를 넘어서,
 - GitHub Actions와의 뛰어난 호환성
 
 이러한 이유로, Docker는 단순 선택이 아닌 **사전 필수 조건**이었습니다.
+
+[🔝 Top](#cloud-why-문서)
+
+---
+
+### 왜 docker-compose를 사용했나요?
+
+`Docker`를 사용하는 환경에서 컨테이너를 실행하는 방법은 다양합니다. 그중에서도 `docker run`과 `docker-compose`는 가장 대표적인 두 가지 방식입니다. 저희 팀은 이 중 **`docker-compose`를 채택**했고, 이는 단순한 실행 도구의 차이를 넘어 **배포 전략과 팀 협업, 시크릿 관리까지 포함한 기술 선택**이었습니다.
+
+#### 1. **초심자도 쉽게 이해 가능한 배포 구조 제공**
+- `docker run`은 한 줄로 실행할 수 있어 간편하지만, **옵션이 복잡하고 명시성이 떨어집니다.**
+- 반면 `docker-compose.yml`은 설정이 **명시적이고 문서화되어 있으며**, 처음 보는 팀원도 쉽게 어떤 환경에서 어떤 컨테이너가 어떻게 실행되는지 이해할 수 있습니다.
+
+> 결과적으로 `docker-compose`는 팀 협업, 온보딩, 유지보수 관점에서 큰 이점을 가집니다.
+
+#### 2. **환경별 구분 및 실행 컨텍스트 관리가 용이**
+- `docker-compose.override.yml`과 `.env` 파일 등을 활용하여 **운영/개발 환경을 유연하게 구분**할 수 있습니다.
+- `docker run`으로 같은 기능을 구현하려면 **명령어 수준에서 반복적인 오타/누락의 위험**이 존재합니다.
+
+> 예: 개발자 로컬에서는 live-reload 설정을 포함한 볼륨 마운트 버전을, 운영 환경에서는 정적 이미지 기반 컨테이너를 실행
+
+#### 3. **시크릿(Secrets) 관리와의 궁합이 뛰어남**
+- `docker run`은 시크릿을 직접 명령어에 넣거나 `.env`로 노출하는 경우가 많아 보안에 취약할 수 있습니다.
+- `docker-compose`는 `.env` 파일로 명시하고, 이를 **CI/CD 과정에서 Secret Manager 등 외부에서 생성**하여 복사하는 구조로 통합하기 좋습니다.
+
+<sub>💡 [사이 질문] 왜 Secret Manager를 사용하나요? → [왜 secret-manager를 사용하나요?](#왜-secret-manager를-사용하나요)</sub>
+
+> 저희 팀은 `GCP Secret Manager`를 사용하고 있으며, 추후 `AWS Secrets Manager`로도 **JSON 기반 구조만 통일하면 쉽게 이전 가능**하도록 설계했습니다.
+
+#### 4. **멀티 컨테이너 구성 및 확장성**
+- `docker run`은 하나의 컨테이너에 최적화되어 있지만,
+- `docker-compose`는 BE + AI + DB 등 **멀티 컨테이너 구조를 정의하고 한 번에 실행**할 수 있습니다.
+
+> 특히, 저희 프로젝트처럼 AI 모델을 따로 분리하거나,
+> 추후 Redis, Vector DB 등을 도입할 가능성이 있는 구조에서는 `docker-compose`가 더 유연하게 확장됩니다.
+
+### 결론
+
+> 단일 컨테이너만 실행하더라도, **운영 환경에서의 가독성, 확장성, 협업, 시크릿 관리 등**을 고려하면 `docker-compose`가 더욱 안정적인 선택이었습니다.
+
+- 멀티 컨테이너가 아니어도 **구성 정보가 한눈에 보이는 점**은 유지보수에 유리하며,
+- Secret Manager와의 통합도 `docker run`보다 더 쉽게 녹여낼 수 있었고,
+- 향후 AWS 이전도 고려할 수 있는 구조이기에 **실질적인 인프라 설계 기반으로서의 도구** 역할을 할 수 있습니다.
+
+[🔝 Top](#cloud-why-문서)
+
+---
+
+### 왜 secret-manager를 사용하나요?
+
+> 클라우드에서 시크릿(Secrets)은 단순한 문자열이 아니라, **보안, 유연성, 운영 효율성**의 문제입니다.  
+> 특히 우리처럼 **멀티클라우드(GCP + AWS)** 기반에서 향후 이전이 예상되는 구조에서는 더욱 그렇습니다.
+
+#### 1. GitHub Actions Secrets의 한계
+
+GitHub Actions 자체에도 `secrets` 기능이 존재하지만, 실제 프로젝트 규모가 커질수록 아래와 같은 한계에 봉착했습니다:
+
+| 항목 | GitHub Actions Secrets | Secret Manager |
+|------|------------------------|----------------|
+| **용도** | CI 도구 내 사용 전용 | 앱 + 인프라 전반 사용 가능 |
+| **수정/회수** | GitHub UI에서만 수동 조작 | API 또는 CLI로 동적 관리 가능 |
+| **접근 통제** | Repository 레벨 | IAM 기반 세분화된 권한 관리 |
+| **버전 관리** | 없음 | **버전 관리 가능 (rollback 포함)** |
+| **감사 및 로그 추적** | 제한적 | GCP/AWS AuditLog 연동 가능 |
+| **애플리케이션 연동** | 별도 처리 필요 | 런타임 시 자동 fetch 가능 |
+
+> 특히 CI/CD의 실행 흐름뿐만 아니라, **서버 실행 환경(systemd, docker-compose 등)에서도 시크릿을 동적으로 로딩**하고 싶다면 GitHub Actions는 기능적으로 부족합니다.
+
+#### 2. 멀티클라우드 대응: GCP → AWS로의 이전도 고려
+
+우리 팀은 현재 GCP를 주로 사용하고 있지만, 크레딧 만료 이후에는 **AWS로의 이전 가능성**도 고려 중입니다.
+
+이때 Secret Manager를 사용하면 **구성 이식성이 높아집니다.**
+
+- **GCP Secret Manager**와 **AWS Secrets Manager**는 모두  
+  JSON 기반의 구조, 버전 관리, IAM 기반 접근 정책 등을 제공합니다.
+- export/import도 CLI 또는 API 기반으로 손쉽게 가능합니다.
+
+```bash
+# 예시: GCP Secret 내보내기
+gcloud secrets versions access latest --secret="DB_PASSWORD" > db_pw.txt
+
+# AWS로 가져오기
+aws secretsmanager create-secret \
+  --name "DB_PASSWORD" \
+  --secret-string file://db_pw.txt
+```
+
+> 즉, Secret Manager는 단순 보안 도구를 넘어,  
+> **클라우드 이전 시에도 최소한의 수정만으로 시크릿 환경을 그대로 유지할 수 있는 도구**입니다.
+
+#### 3. Docker 기반 배포와의 강력한 궁합
+
+우리 서비스는 Dev/Prod 환경 모두에서 **Docker 기반 배포**를 사용하고 있습니다.  
+이때 Secret Manager는 다음과 같이 **docker-compose, systemd 등과 쉽게 연동**됩니다:
+
+- GCP 환경에서는 GitHub Actions에서 Secret을 가져와 `.env`로 렌더링 → docker run 또는 docker-compose에 주입
+- AWS 환경에서는 Parameter Store or Secrets Manager에서 ECS, EKS, Lambda 등에 직접 주입
+
+```bash
+# GCP에서 GitHub Actions 내에 주입 예시
+echo "MYSQL_PASSWORD=$(gcloud secrets versions access latest --secret=MYSQL_PASSWORD)" >> .env
+```
+
+> Secret Manager를 통해 환경 변수 파일을 안전하게 동적으로 생성할 수 있으며,  
+> 이는 `docker run --env-file`, `docker-compose --env-file` 등의 플래그와 자연스럽게 연결됩니다.
+
+#### 4. 애플리케이션 → 런타임 → GitOps까지 확장 가능
+
+Secret Manager를 사용하면 단순 `.env` 파일을 넘어서 **다양한 계층에 걸쳐 보안 관리를 확장**할 수 있습니다:
+
+| 계층 | 적용 방식 |
+|------|------------|
+| **애플리케이션** | 런타임 시 API로 시크릿 호출 (e.g., Spring Cloud GCP, boto3) |
+| **Docker 환경** | `.env` 파일을 CI/CD 파이프라인에서 Secret Manager로부터 생성 |
+| **Terraform** | TF 내 `google_secret_manager_secret` 사용으로 직접 관리 가능 |
+| **GitOps** | ArgoCD, Flux 등과 연동 시 외부 시크릿 관리 가능 |
+
+#### 결론
+
+GitHub Actions의 `secrets`는 **CI/CD 전용 시크릿 박스**입니다.  
+반면 GCP Secret Manager는 **운영 전반을 아우르는 유연하고 이식 가능한 보안 시스템**입니다.
+
+> 특히 우리의 멀티클라우드 전략(GCP → AWS 전환),  
+> Docker 기반 배포, `.env` 자동화, 런타임 시 보안 등  
+> **현실적인 운영 요구를 만족시키는 가장 실용적인 선택**이었습니다.
 
 [🔝 Top](#cloud-why-문서)
 
