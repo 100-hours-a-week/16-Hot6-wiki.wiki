@@ -170,7 +170,7 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 
 ---
 
-[왜 Dev 클러스터 인프라 관점 아키텍처를 저렇게 구성했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B4%80%EC%A0%90-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EB%A5%BC-%EC%A0%80%EB%A0%87%EA%B2%8C-%EA%B5%AC%EC%84%B1%ED%96%88%EB%82%98%EC%9A%94)
+[왜 Dev 클러스터 인프라 관점 아키텍처를 저렇게 구성했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-dev-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B4%80%EC%A0%90-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EB%A5%BC-%EC%A0%80%EB%A0%87%EA%B2%8C-%EA%B5%AC%EC%84%B1%ED%96%88%EB%82%98%EC%9A%94)
 
 ### 2. 클러스터 인프라 관점 아키텍처(Prod)
 ![alt text](image-23.png)
@@ -224,7 +224,7 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 
 ---
 
-### 4. 📦 External etcd Cluster (3개)
+### 4. External etcd Cluster (3개)
 - `etcd1`, `etcd2`, `etcd3` → 클러스터의 상태 정보를 저장하는 분산 DB
 - 각 etcd는 별도의 외부에서 독립 실행
 - 마스터 노드에서 etcd에 연결됨 (dashed line)
@@ -257,6 +257,53 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 
 [왜 클러스터 인프라 관점 아키텍처(Prod)를 저렇게 구성했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-prod-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B4%80%EC%A0%90-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EB%A5%BC-%EC%A0%80%EB%A0%87%EA%B2%8C-%EA%B5%AC%EC%84%B1%ED%96%88%EB%82%98%EC%9A%94)
 
+
 ## 오케스트레이션 설계 설명
+
+
+--- 
+### 비용
+GCP 환경 기준으로 **개발(Dev) 아키텍처**와 **운영(Prod) 아키텍처**의 **예상 비용**을 예상해보았습니다. 물론 무료 크레딧을 사용할 예정이지만 아키텍처에 이해와 aws에 이전할때 비교하기 위해 측정해보았습니다. GCP에서 Kubernetes 클러스터를 운영할 경우에는 **GKE(Google Kubernetes Engine)**를 주로 사용하고, 비용은 대부분 **노드(VM)의 사양, 개수, 지속 시간**에 따라 결정됩니다.
+
+
+#### 기준 가정
+
+| 항목 | Dev 환경 (간단 구조) | Prod 환경 (고가용성 구조) |
+|------|---------------------|---------------------------|
+| 마스터 노드 | 1개 (GKE에서 무료로 관리됨) | 3개 (GKE Autopilot 또는 자체 VM 구성) |
+| etcd 구성 | 마스터에 내장 | 외부 VM 3개 |
+| 워커 노드 | 1개 (e2-medium) | 3개 (e2-standard-4) |
+| 런타임 | containerd | containerd |
+| 모니터링 | Prometheus + Grafana (1개 pod) | 동일 |
+| 사용 시간 | 1개월 (720시간) | 동일 |
+
+
+#### 예상 비용 비교 (GCP 요금 기준)
+
+| 항목 | Dev (1 Master, 1 Worker) | Prod (3 Master, 3 Worker, 3 etcd) |
+|------|--------------------------|----------------------------------|
+| GKE Control Plane | **무료** | **무료** |
+| 워커 노드 | e2-medium (2vCPU, 4GB) 1대: 약 $25/월 | e2-standard-4 (4vCPU, 16GB) 3대: 약 $270/월 |
+| etcd 노드 | 내부 포함 (0) | e2-small 3대: 약 $45/월 |
+| Prometheus/Grafana | 1 pod 수준, 약 $1~2 | $3~5 |
+| 스토리지 | 미포함 또는 local | 30GB SSD x 6 = 약 $12 |
+| 네트워크/Ingress | Dev용은 NodePort | Prod는 L7 LB = 약 $18~30 |
+| 총합 | **약 $28~30/월** | **약 $350~370/월** |
+
+※ GCP e2-medium 기준 시간당 약 $0.034, e2-standard-4 기준 약 $0.151  
+※ SSD 비용: $0.17/GB/월  
+※ 실제 가격은 리전/할인/예약에 따라 달라질 수 있음
+
+
+
+#### 요약 비교
+
+| 구분 | 개발(Dev) | 운영(Prod) |
+|------|-----------|-------------|
+| 월 예상 비용 | 약 **₩40,000** (USD $30) | 약 **₩500,000**~₩600,000 (USD $350) |
+| 구성 복잡도 | 단일 노드 + 내장 etcd | 다중 노드 + 외부 etcd + LB |
+| 확장성 | 낮음 (테스트 전용) | 높음 (실서비스 대비 가능) |
+| 적합 용도 | 개발, 테스트 | 실서비스, 스테이징, 고가용성 요구 시 |
+---
 
 ## 기술 구성 명세
