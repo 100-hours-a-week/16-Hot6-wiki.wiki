@@ -77,10 +77,99 @@ Docker 배포**에서 Kubeadm 오케스트레이션으로 확장한 이유는, *
 
 ## Kubeadm 클러스터 구조 다이어그램
 
-### 1. 클러스터 인프라 관점 아키텍처
+### 1. 클러스터 인프라 관점 아키텍처(prod)
 ![alt text](image-23.png)
 
-[왜 외부 etcd를 사용하나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-%EC%99%B8%EB%B6%80-etcd%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EB%82%98%EC%9A%94)
+좋아! 이 그림은 **고가용성(HA) Kubernetes 클러스터 아키텍처**를 매우 잘 표현하고 있어.  
+각 구성 요소의 역할이 명확하고, 실무적으로도 적합한 구조야.  
+아래에 **전체 구성 분석 + 정리 요약**해줄게.
+
+---
+
+## 🔍 전체 구조 개요
+
+이 아키텍처는 다음과 같은 주요 계층으로 구성되어 있어:
+
+1. **사용자 및 Load Balancer**  
+2. **Worker Nodes (노드 그룹)**  
+3. **Master Nodes (Control Plane 3개 구성)**  
+4. **External etcd Cluster (3개 노드 구성)**  
+5. **모니터링 시스템 (Prometheus + Grafana)**
+
+---
+
+## 구성 요소별 분석
+
+### 1. 사용자 + Load Balancer
+- 사용자는 **Load Balancer**를 통해 Kubernetes API에 접근
+- Load Balancer는 요청을 마스터 노드 3개 중 하나의 **API Server**로 분산시킵니다.
+
+---
+
+### 2. Worker Nodes (3~ 개)
+각 워커 노드에는 다음 구성요소가 존재합니다.:
+
+| 구성 요소 | 역할 |
+|-----------|------|
+| **Kubelet** | 마스터의 명령을 받아 Pod 관리 |
+| **kube-proxy** | 클러스터 내 네트워크 라우팅 |
+| **CRI (Docker 아이콘)** | 컨테이너 실행 엔진 (예: containerd, Docker) |
+
+> 워커 노드에서는 실제 애플리케이션 Pod들이 실행됩니다.
+
+---
+
+### 3. Master Nodes (3~ 개)
+각 마스터 노드는 Control Plane 구성 요소를 포함합니다.:
+
+| 컴포넌트 | 역할 |
+|----------|------|
+| `apiserver` | 모든 클러스터 통신의 입구 |
+| `controller-manager` | 리소스 상태 조정 (예: 파드 복제 수 맞추기) |
+| `scheduler` | 파드를 어느 노드에 배치할지 결정 |
+| `exporter` | Prometheus로 메트릭 전달 |
+
+> **여러개로 구성된 이유**: 고가용성 + etcd quorum 확보
+
+---
+
+### 4. 📦 External etcd Cluster (3개)
+- `etcd1`, `etcd2`, `etcd3` → 클러스터의 상태 정보를 저장하는 분산 DB
+- 각 etcd는 별도의 외부에서 독립 실행
+- 마스터 노드에서 etcd에 연결됨 (dashed line)
+
+---
+
+### 5. Prometheus + Grafana
+- Prometheus가 `exporter`로부터 메트릭을 수집합니다.
+- Grafana가 Prometheus 데이터를 시각화하여 관리자에게 보여줍니다.
+
+---
+
+## 구조 요약
+
+| 계층 | 구성 요소 | 역할 요약 |
+|------|-----------|-----------|
+| 사용자 접근 | Load Balancer | API 요청 분산 |
+| 워커 노드 | kubelet, proxy, CRI | 앱 실행 환경 |
+| 마스터 노드 | apiserver, scheduler, controller | 클러스터 제어 |
+| etcd 클러스터 | etcd1~3 | 상태 저장, 고가용성 |
+| 모니터링 | Prometheus, Grafana | 메트릭 수집 및 시각화 |
+
+---
+
+##  중요 포인트
+- ✔️ **HA 구성 완벽** (마스터 3개 + etcd 3개)
+- ✔️ **모니터링 체계 내장**
+- ✔️ **워커-마스터-데이터 분리 아키텍처**
+- ✔️ **구성 요소 역할 명확**
+
+---
+| `metrics-server` 없음 | 리소스 기반 스케일링 시 metrics-server 필요 (수평 오토스케일링 등) |
+
+---
+
+[왜 클러스터 인프라 관점 아키텍처를 저렇게 구성했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-%EC%99%B8%EB%B6%80-etcd%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EB%82%98%EC%9A%94)
 
 ## 오케스트레이션 설계 설명
 
