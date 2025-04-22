@@ -33,5 +33,5 @@
 * [🛠️ 백엔드 위키](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Backend-Wiki)  
 * [🤖 인공지능 위키](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)  
 * [🌩️ 클라우드 위키](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Cloud-Wiki)  
-  *[🧐 클라우드 WHY? 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C)
+  * [🧐 클라우드 WHY? 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C)
 * [📜 깃허브 프로젝트 매뉴얼](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EA%B9%83%ED%97%88%EB%B8%8C-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%A7%A4%EB%89%B4%EC%96%BC)
