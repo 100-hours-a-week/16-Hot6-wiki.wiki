@@ -484,6 +484,7 @@ image_path | 추천 데스크 셋업 상품의 이미지 경로입니다.
 | 댓글 식별자 | comment_id | BIGINT |  |  | NULL |  | Y | ON DELETE CASCADE |
 | 알림 유형 | type | VARCHAR(30) |  | Y |  |  |  |  |
 | 확인 상태 | is_read | BOOLEAN |  | Y | FALSE |  |  |  |
+| 삭제 상태 | is_deleted | BOOLEAN |  | Y | FALSE |  |  |  |
 | 생성일시 | created_at | TIMESTAMP |  | Y |  |  |  |  |
 
 ### 내용
@@ -496,6 +497,7 @@ image_path | 추천 데스크 셋업 상품의 이미지 경로입니다.
 | comment_id | 알림이 발생한 댓글 ID입니다. `comment.id` 참조, `ON DELETE CASCADE`입니다. (nullable) |
 | type | 알림 유형입니다. (COMMENT, RECOMMENT, LIKE, SCRAP : 댓글, 대댓글, 좋아요, 스크랩) |
 | is_read | 알림 읽음 여부입니다. 기본값은 `false`입니다. |
+| is_deleted | 알림 삭제 상태입니다. 기본값은 `false`입니다. |
 | created_at | 알림 생성 시각입니다. |
 
 - 설명: 알림 정보를 관리하는 테이블입니다.
