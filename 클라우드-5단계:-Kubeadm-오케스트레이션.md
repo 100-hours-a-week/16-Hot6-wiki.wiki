@@ -78,7 +78,7 @@ Docker 배포**에서 Kubeadm 오케스트레이션으로 확장한 이유는, *
 ## Kubeadm 클러스터 구조 다이어그램
 ---
 
-### 1. 클러스터 인프라 관점 아키텍처(dev)
+### 1. 클러스터 인프라 관점 아키텍처(Dev)
 ![alt text](image-25.png)
 
 ---
@@ -170,7 +170,7 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 
 ---
 
-[왜 클러스터 인프라 관점 아키텍처(dev)를 저렇게 구성했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B4%80%EC%A0%90-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EB%A5%BC-%EC%A0%80%EB%A0%87%EA%B2%8C-%EA%B5%AC%EC%84%B1%ED%96%88%EB%82%98%EC%9A%94)
+[왜 클러스터 인프라 관점 아키텍처(Dev)를 저렇게 구성했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B4%80%EC%A0%90-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EB%A5%BC-%EC%A0%80%EB%A0%87%EA%B2%8C-%EA%B5%AC%EC%84%B1%ED%96%88%EB%82%98%EC%9A%94)
 
 ### 2. 클러스터 인프라 관점 아키텍처(dev)
 ![alt text](image-23.png)
@@ -255,7 +255,7 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 - **워커-마스터-데이터 분리 아키텍처**
 - **구성 요소 역할 명확**
 
-[왜 클러스터 인프라 관점 아키텍처(prod)를 저렇게 구성했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B4%80%EC%A0%90-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EB%A5%BC-%EC%A0%80%EB%A0%87%EA%B2%8C-%EA%B5%AC%EC%84%B1%ED%96%88%EB%82%98%EC%9A%94)
+[왜 클러스터 인프라 관점 아키텍처(Prod)를 저렇게 구성했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-prod-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B4%80%EC%A0%90-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EB%A5%BC-%EC%A0%80%EB%A0%87%EA%B2%8C-%EA%B5%AC%EC%84%B1%ED%96%88%EB%82%98%EC%9A%94)
 
 ## 오케스트레이션 설계 설명
 

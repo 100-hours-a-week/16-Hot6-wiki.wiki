@@ -954,6 +954,7 @@ GitHub Actions의 `secrets`는 **CI/CD 전용 시크릿 박스**입니다.
 ## Kubeadm
 
 ## 왜 Dev 클러스터 인프라 관점 아키텍처를 저렇게 구성했나요?
+![alt text](image-25.png)
 
 ## 왜 Prod 클러스터 인프라 관점 아키텍처를 저렇게 구성했나요?
 ![alt text](image-24.png)
