@@ -116,4 +116,133 @@ COPY --from=builder /app /app
 > 이 전략은 개발 속도와 운영 안정성을 모두 고려한 실용적인 구조입니다.  
 > **dev는 빠르게 덮어쓰기, prod는 확실한 버전 태깅**으로 관리합니다.
 
+### Dev 환경용 GitHub Actions CD 워크플로우
+
+> Dev 환경은 다음과 같은 흐름으로 배포됩니다:
+> 1. 프론트엔드: S3 + CloudFront
+> 2. 백엔드/AI: Jump Server → Target Server로 SSH, 이후 `docker-compose` 실행
+
+#### 1. Frontend
+
+```yaml
+name: Deploy FE to Dev
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  deploy-fe:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v3
+
+      - name: Build Frontend
+        run: |
+          cd frontend
+          npm install
+          npm run build
+
+      - name: Upload to S3
+        run: |
+          aws s3 sync ./frontend/dist s3://${{ secrets.S3_BUCKET_DEV }} --delete
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ap-northeast-2
+
+      - name: Invalidate CloudFront
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id ${{ secrets.CLOUDFRONT_ID_DEV }} \
+            --paths "/*"
+```
+
+#### 2. Backend
+
+```yaml
+name: Deploy BE to Dev
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  deploy-be:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v3
+
+      - name: Copy docker-compose and .env
+        run: |
+          scp -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
+              backend/docker-compose.yml \
+              ec2-user@${{ secrets.BE_DEV_HOST }}:/home/ec2-user/dev/backend/docker-compose.yml
+
+          gcloud secrets versions access latest --secret=dev-backend-env \
+              > .env
+
+          scp -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
+              .env \
+              ec2-user@${{ secrets.BE_DEV_HOST }}:/home/ec2-user/dev/backend/.env
+
+      - name: Deploy Backend with Compose
+        run: |
+          ssh -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
+              ec2-user@${{ secrets.BE_DEV_HOST }} << 'EOS'
+                cd /home/ec2-user/dev/backend
+                docker-compose pull
+                docker-compose down
+                docker-compose up -d
+          EOS
+```
+
+#### 3. AI
+
+```yaml
+name: Deploy AI to Dev
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  deploy-ai:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v3
+
+      - name: Copy docker-compose and .env
+        run: |
+          scp -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
+              ai/docker-compose.yml \
+              ec2-user@${{ secrets.AI_DEV_HOST }}:/home/ec2-user/dev/ai/docker-compose.yml
+
+          gcloud secrets versions access latest --secret=dev-ai-env \
+              > .env
+
+          scp -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
+              .env \
+              ec2-user@${{ secrets.AI_DEV_HOST }}:/home/ec2-user/dev/ai/.env
+
+      - name: Deploy AI with Compose
+        run: |
+          ssh -o ProxyJump=ec2-user@${{ secrets.JUMP_HOST }} \
+              ec2-user@${{ secrets.AI_DEV_HOST }} << 'EOS'
+                cd /home/ec2-user/dev/ai
+                docker-compose pull
+                docker-compose down
+                docker-compose up -d
+          EOS
+```
+
 ## 기술 구성 명세
