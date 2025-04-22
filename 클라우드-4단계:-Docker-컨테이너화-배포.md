@@ -43,7 +43,7 @@
 
 ## 컨테이너 구조 다이어그램
 
-![image](https://github.com/user-attachments/assets/a2f4a3df-b6ea-49e0-af75-9d85c3324567)
+![image](https://github.com/user-attachments/assets/f3e595bc-bad3-4aff-b88b-96dbaeb115db)
 
 [왜 prod에서 HTTPS LB와 Nginx를 동시에 사용하나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-prod%EC%97%90%EC%84%9C-https-lb%EC%99%80-nginx%EB%A5%BC-%EB%8F%99%EC%8B%9C%EC%97%90-%EC%82%AC%EC%9A%A9%ED%95%98%EB%82%98%EC%9A%94)
 
