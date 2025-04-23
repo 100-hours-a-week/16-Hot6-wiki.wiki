@@ -19,7 +19,7 @@
 | 04/16 | [HiDeream 모델 성능 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_hideream%E2%80%90I1%E2%80%90Full-모델-성능-평가) |
 | 04/17 | [Naver Shopping API 설계 예시](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_NaverShopping_API) |
 | 04/21 | [CNN 모델 성능 점검](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_CNN-모델-성능-점검) |
-| 04/22 | [DALL-E3관련 SDXL LoRA 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/DALL%E2%80%90E3-모델링-테스트) |
+| 04/22 | [DALL-E3관련 SDXL LoRA 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/DALL%E2%80%90E3관련-SDXL-LoRA-테스트) |
 
 
 <br />
