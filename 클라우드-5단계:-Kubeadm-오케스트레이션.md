@@ -235,10 +235,39 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 ### 3. 애플리케이션 배포 관점 아키텍처 설계
 ![alt text](image-26.png)
 
+#### **Frontend**
+- **S3 버킷**에 정적 웹 페이지(React, Vue, HTML 등)가 배포되어 있습니다.
+- API 요청은 `Load Balancer Service`로 전달됨
 
+#### **Load Balancer → Ingress → Service**
+- **LoadBalancer Service**: ALB 또는 NLB를 사용해 외부 요청을 클러스터 내부로 라우팅
+- **Ingress Controller (ing)**: URI, 호스트 등 기반 라우팅 설정 담당
+- **Kubernetes Service (svc)**: 적절한 Pod로 라우팅하는 내부 LoadBalancer 역할
 
+#### **Backend**
+- 여러 개의 **Pod**가 배포되어 있고, 각각이 백엔드 애플리케이션을 실행 합니다.
+- 수평 확장 가능 (HPA 적용 가능)
+
+#### **Database**
+- 외부에 있는 **EC2 인스턴스에 MySQL** 설치되어 운영 중
+- Pod에서 EC2 인스턴스의 MySQL로 직접 접근함 (Private IP 사용 추정)
+
+#### 보안 그룹 구조 예정:
+| 리소스 | 보안 그룹 역할 | 인바운드 허용 |
+|--------|----------------|----------------|
+| ALB | 외부 요청 수신 | 443 (Internet) |
+| EKS Node | ALB → Ingress | 80/443 (ALB SG) |
+| DB EC2 | MySQL 서버 | 3306 (EKS Node SG) |
+
+**보안 흐름 요약**:
+- S3는 Public + HTTPS
+- ALB는 Public + HTTPS → Ingress
+- Ingress는 내부 서비스와 연결
+- DB는 ALB가 아닌 EKS Node에서 오는 트래픽만 허용
 
 ---
+
+
 ## 오케스트레이션 설계 설명
 
 
