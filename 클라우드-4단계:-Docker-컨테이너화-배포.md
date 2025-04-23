@@ -3,6 +3,23 @@
 
 # Docker 컨테이너화 배포
 
+## 개요
+
+이 문서는 기존 인스턴스 로컬 실행 기반 서비스 배포 구조를 개선하기 위해 Docker를 도입한 과정을 정리한 기술 문서입니다.  
+환경별 개발 편차, 수동 배포의 반복, 운영 환경과 로컬 환경 간의 불일치 등 다양한 문제를 해결하고자  
+컨테이너 기반의 일관된 실행 환경과 자동화된 배포 구조를 구축하였습니다.
+
+Docker 도입 이후, Dev/Prod 환경을 분리하고 GitHub Actions 기반 CI/CD를 구성했으며,  
+Blue-Green 방식의 포트 기반 배포 전략을 통해 롤백 가능성과 서비스 무중단 배포를 확보하였습니다.  
+
+본 문서에서는 Docker 도입 배경과 그 선택 기준부터 시작하여,  
+컨테이너 구조 설계, 이미지 태그 전략, 환경 변수 관리 방식,  
+Dev/Prod 배포 자동화 워크플로우, Blue-Green 배포 및 롤백 구조까지 전체 흐름을 단계별로 설명합니다.
+
+앞으로의 EKS 전환 계획과 함께, 이 컨테이너화 전략은 팀의 운영 효율성과 서비스 확장성을 동시에 고려한 핵심 인프라로 작동하게 될 것입니다.
+
+<br/>
+
 ## 목차
 
 > - [Docker 도입 결정 및 범위](#docker-도입-결정-및-범위)
@@ -10,7 +27,7 @@
 > - [Docker 도입 전략 설명서](#docker-도입-전략-설명서)
 > - [기술 구성 명세](#기술-구성-명세)
 
-## 개요
+<br/>
 
 ## Docker 도입 결정 및 범위
 ### Docker 도입 결정 및 범위 요약
@@ -581,3 +598,69 @@ jobs:
 ```
 
 ## 기술 구성 명세
+
+본 프로젝트는 Docker 기반의 Blue-Green 배포 전략을 중심으로, 클라우드 네이티브한 아키텍처를 Dev 환경부터 먼저 적용한 후, 점진적으로 EKS로 전환할 계획입니다. 이 섹션은 현재 Dev 환경 기준의 구성을 설명합니다.
+
+### 컨테이너 및 이미지 관리
+
+- Docker: Spring Boot, FastAPI, Frontend 등 모든 서비스는 Dockerfile을 기반으로 컨테이너화되어 있으며, GitHub Actions를 통해 자동 빌드됩니다.
+- Docker Compose: Dev 환경에서는 docker-compose를 사용하여 애플리케이션을 실행합니다.
+- DockerHub: 이미지들은 `prod`, `dev`, `latest` 등의 태그로 관리되며, prod 배포를 위해 버전 태그를 병행합니다.
+
+### CI/CD 파이프라인
+
+- GitHub Actions:
+  - main 브랜치는 prod 배포, dev 브랜치는 dev 배포로 연결됩니다.
+  - Dev의 경우 Backend, AI, Frontend 각각 독립된 파이프라인을 구성하여 서비스별 개별 배포가 가능합니다.
+  - Prod의 경우 Matrix 전략을 이용해 여러 서버에 병렬 배포를 수행하며, 포트 단위로 라우팅 전환됩니다.
+- Secrets/Environment 관리:
+  - CI 빌드 단계에서는 GitHub Secrets를 사용하고, 런타임에서는 Secret Manager로부터 값을 주입합니다.
+
+### 네트워크 및 배포 전략
+
+- Nginx:
+  - 단일 VM에서 여러 컨테이너를 운영하며, 포트 기반 라우팅으로 Blue-Green 전환을 수행합니다.
+- GCP HTTPS Load Balancer:
+  - 공인 엔드포인트에서 SSL 종료 및 트래픽 분산을 담당하며, 내부적으로는 Nginx를 거쳐 서비스별 포트로 라우팅됩니다.
+
+### 보안 및 비밀 관리
+
+- GCP Secret Manager:
+  - MySQL 계정, 외부 API 키 등을 저장하고, `.env` 파일 형태로 컨테이너에 주입됩니다.
+- GitHub Secrets:
+  - DockerHub 인증 정보, 배포 도메인 정보 등 CI 관련 민감 데이터를 관리합니다.
+- 향후 계획:
+  - EKS 도입 및 AWS 마이그레이션 시 AWS Secrets Manager 기반 구성으로의 이전을 고려하고 있습니다.
+
+### 모니터링 및 운영
+
+- Prometheus, Grafana, Alertmanager:
+  - node-exporter, blackbox-exporter 등을 활용하여 인프라 및 서비스 상태를 모니터링합니다.
+  - 알람은 Discord로 연동 예정입니다.
+- 로그 수집:
+  - stdout 로그는 Docker 로그로 수집되며 이후 로그 시스템 도입을 검토 중입니다.
+
+### 데이터베이스
+
+- MySQL:
+  - 현재 GCE 인스턴스 기반으로 운영되고 있으며, 컨테이너 외부에서 상태 유지형으로 구성되어 있습니다.
+
+### 향후 계획
+
+- Kubeadm을 통한 테스트 클러스터 구성 후, 점진적으로 EKS 환경으로 이전할 계획입니다.
+- Helm 또는 Kustomize를 도입하여 EKS 환경의 배포 자동화를 구성할 예정입니다.
+- Secret 관리 및 환경변수 주입은 AWS 환경으로 이전하면서 AWS Secrets Manager 연동을 고려하고 있습니다.
+
+### 사용 기술 스택 요약
+
+| 구성 요소         | 기술 도구                              |
+|------------------|----------------------------------------|
+| 컨테이너화       | Docker, Docker Compose                 |
+| 이미지 저장소     | DockerHub                              |
+| CI/CD            | GitHub Actions                         |
+| 배포 전략        | Blue-Green, Nginx 포트 전환             |
+| 비밀 관리        | GCP Secret Manager, GitHub Secrets     |
+| 로깅/모니터링    | Prometheus, Grafana, Alertmanager      |
+| 데이터베이스     | MySQL (GCE 기반)                       |
+| 인프라 플랫폼    | GCP VM, GCP Load Balancer              |
+| 향후 전환 계획   | Kubeadm → EKS, Helm/Kustomize 예정     |
