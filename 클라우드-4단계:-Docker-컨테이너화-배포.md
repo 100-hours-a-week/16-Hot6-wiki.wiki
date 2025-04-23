@@ -29,9 +29,8 @@
 - `docker run`에 비해 구조와 실행 방식을 쉽게 공유 가능 → 처음 보는 개발자도 이해 쉬움
 - `.env`와 `Secret Manager` 기반 설정 주입이 용이
 - `dev`, `prod` 환경별 설정 분리도 자연스럽게 지원 (e.g. `docker-compose.override.yml`)
-- 비록 서버에서는 `systemd`로 직접 실행되더라도, **docker-compose는 배포 정의서로서 유용**
 
-> "운영에서 실행되지 않더라도, docker-compose는 개발자/협업 관점에서 **가독성과 유연성**을 제공합니다."
+> "docker-compose는 개발자/협업 관점에서 **가독성과 유연성**을 제공합니다."
 
 #### [왜 Secret Manager를 사용했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-secret-manager%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EB%82%98%EC%9A%94)
 - GitHub Actions `secrets`는 제한적이며 CI 전용, 반면 Secret Manager는 **앱, 인프라, 배포 전반에서 사용 가능**
