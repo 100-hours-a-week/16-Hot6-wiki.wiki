@@ -281,3 +281,147 @@ GCP 환경 기준으로 **개발(Dev) 아키텍처**와 **운영(Prod) 아키텍
 ---
 
 ## 기술 구성 명세
+---
+
+## Kubeadm 클러스터 및 서비스 설정 명세
+
+kubeadm으로 만든 K8s 클러스터에 실제 서비스를 배포할 수 있게 해주는 **구체적인 기술 설정을**작성하였습니다.  
+구성 요소마다 필요한 설정 정보들로 **인프라 구축 → 배포 → 운영**까지의 흐름을 명확히 파악할 수 있게 정리해보았습니다.
+
+## 1. 클러스터 초기화 (`kubeadm init`)
+
+```bash
+kubeadm init \
+  --apiserver-advertise-address=10.0.0.10 \
+  --pod-network-cidr=10.244.0.0/16 \
+  --service-cidr=10.96.0.0/12 \
+  --control-plane-endpoint="k8s-master.onthe-top.com:6443" \
+  --upload-certs
+```
+
+| 옵션 | 설명 |
+|------|------|
+| `--apiserver-advertise-address` | 마스터 노드의 내부 IP |
+| `--pod-network-cidr` | CNI 플러그인에 사용할 Pod IP 범위 (Flannel 기준) |
+| `--control-plane-endpoint` | HA용 외부 로드밸런서 주소 또는 VIP |
+| `--upload-certs` | 추가 마스터 노드에 인증서 공유할 수 있게 함 |
+
+
+## 2. 워커 노드 조인 명령 (`kubeadm join`)
+
+```bash
+kubeadm join k8s-master.onthe-top.com:6443 \
+  --token abcd12.34efgh5678ijklmn \
+  --discovery-token-ca-cert-hash sha256:123abc456def789... \
+  --control-plane \
+  --certificate-key 1122aabbccddeeff...
+```
+
+- 일반 워커는 `--control-plane`, `--certificate-key` 없이 실행
+
+
+## 3. 네트워크 플러그인 적용 (Flannel 예시)
+
+```bash
+kubectl apply -f https://raw.githubusercontent.com/flannel-io/flannel/master/Documentation/kube-flannel.yml
+```
+
+
+## 4. 주요 서비스 구성 명세 (요약표)
+
+| 서비스 이름 | 도커 이미지 | 포트 | 환경 변수 | Service 타입 |
+|-------------|--------------|------|-----------|--------------|
+| **frontend** (React/Nginx) | `nginx:1.25` | 80 | 없음 | ClusterIP |
+| **backend** (Nest.js) | `ghcr.io/myorg/backend:latest` | 3000 | `DB_HOST`, `JWT_SECRET`, `S3_KEY` | LoadBalancer |
+| **ai-server** (Python LLM) | `ghcr.io/myorg/ai-server:latest` | 5000 | `MODEL_PATH`, `HF_TOKEN` | LoadBalancer |
+| **mysql** | `mysql:8.0` | 3306 | `MYSQL_ROOT_PASSWORD`, `MYSQL_DATABASE` | ClusterIP |
+| **prometheus** | `prom/prometheus:latest` | 9090 | `--config.file=/etc/prometheus/prometheus.yml` | ClusterIP |
+| **grafana** | `grafana/grafana:latest` | 3000 | `GF_SECURITY_ADMIN_PASSWORD` | NodePort |
+
+
+## 5. 예시: backend 서비스 `deployment.yaml`
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: ghcr.io/myorg/backend:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: DB_HOST
+              value: "mysql.default.svc.cluster.local"
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: jwt-secret
+                  key: jwt
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  type: LoadBalancer
+  selector:
+    app: backend
+  ports:
+    - port: 80
+      targetPort: 3000
+```
+
+## 6. Secrets 설정 예시
+
+```yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: jwt-secret
+type: Opaque
+data:
+  jwt: c2VjcmV0X2tleQ==   # base64 encoded
+```
+
+
+## 7. Prometheus ConfigMap 일부
+
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+    scrape_configs:
+      - job_name: 'kubernetes'
+        static_configs:
+          - targets: ['backend:3000', 'ai-server:5000']
+```
+
+
+## 8. 부가 정보
+
+| 항목 | 설명 |
+|------|------|
+| 인증 방식 | TLS 인증서 자동 생성 (`/etc/kubernetes/pki`) |
+| 접속 방식 | kubeconfig 경로: `$HOME/.kube/config` |
+| 로깅 | 기본 stdout (EKS와 달리 CloudWatch 없음) → EFK 구성 필요 시 추가 가능 |
+| 모니터링 | Prometheus + Grafana (Helm 가능) |
+| 도메인 연결 | LoadBalancer IP → Cloud DNS A 레코드 등록 (예: `api.mysite.com`) |
+
+---
