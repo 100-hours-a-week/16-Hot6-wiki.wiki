@@ -1,4 +1,4 @@
-# DALL-E3 모델링 테스트 진행
+# DALL-E3관련 SDXL LoRA 테스트
 [DALL-E3 HuggingFace](https://huggingface.co/ehristoforu/dalle-3-xl-v2)에 있는 모델로 테스트를 진행하였습니다.
 - ```python
   from diffusers import DiffusionPipeline
