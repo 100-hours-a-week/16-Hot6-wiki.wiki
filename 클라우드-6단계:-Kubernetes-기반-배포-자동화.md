@@ -8,6 +8,7 @@
 > - [Kubernetes 리소스 명세서](#kubernetes-리소스-명세서)
 
 ## 개요
+![alt text](image-27.png)
 
 ## Kubeadm 도입 결정 및 범위
 
