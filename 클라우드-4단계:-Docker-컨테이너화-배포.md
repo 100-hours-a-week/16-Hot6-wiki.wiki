@@ -63,6 +63,8 @@ Dev/Prod 배포 자동화 워크플로우, Blue-Green 배포 및 롤백 구조�
 
 [왜 prod에서 HTTPS LB와 Nginx를 동시에 사용하나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-prod%EC%97%90%EC%84%9C-https-lb%EC%99%80-nginx%EB%A5%BC-%EB%8F%99%EC%8B%9C%EC%97%90-%EC%82%AC%EC%9A%A9%ED%95%98%EB%82%98%EC%9A%94)
 
+[왜 테라폼을 도입했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-%ED%85%8C%EB%9D%BC%ED%8F%BC%EC%9D%84-%EB%8F%84%EC%9E%85%ED%96%88%EB%82%98%EC%9A%94)
+
 ## Docker 도입 전략 설명서
 
 ### 1. 컨테이너 태그 전략
