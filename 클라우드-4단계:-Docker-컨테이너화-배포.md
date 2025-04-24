@@ -33,6 +33,8 @@ Dev/Prod 배포 자동화 워크플로우, Blue-Green 배포 및 롤백 구조�
 ### Docker 도입 결정 및 범위 요약
 
 #### [왜 Docker를 도입했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-docker%EB%A5%BC-%EB%8F%84%EC%9E%85%ED%96%88%EB%82%98%EC%9A%94)
+#### [왜 Docker가 있어야 포트 단위 Blue-Green을 할 수 있나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-docker%EA%B0%80-%EC%9E%88%EC%96%B4%EC%95%BC-%ED%8F%AC%ED%8A%B8-%EB%8B%A8%EC%9C%84-blue-green%EC%9D%84-%ED%95%A0-%EC%88%98-%EC%9E%88%EB%82%98%EC%9A%94)
+
 - 🔁 Blue-Green 배포에서 인스턴스 전체를 교체하지 않고 포트 단위로 컨테이너를 전환할 수 있게 되었음. 이 구조는 기존 인프라 기반의 배포보다 훨씬 빠르고 안전하며, 롤백 또한 컨테이너 단위로 손쉽게 수행할 수 있음
 - 이 구조적 이점은 Terraform 기반의 인프라 관리와도 충돌 없이 조화롭게 작동하며, CD 자동화의 핵심 기반이 됨.
 - 개발자마다 환경이 달라 생기던 문제(Python 버전, 경로 불일치 등)를 Docker가 해결해 줌
