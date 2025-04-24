@@ -449,6 +449,8 @@ created_at | 스크랩이 생성된 시각입니다.
 가중치 | weight | DOUBLE |   | Y | 0.0 |   |   | UNSIGNED
 판매처 | purchase_place | VARCHAR(30) |   | Y |   |   |   |  
 구매링크 | purchase_url | VARCHAR(255) |   | Y |   |   |   |  
+객체의 중심 좌표 x축 | center_x | INT |   | Y |   |   |   | UNSIGNED
+객체의 중심 좌표 y축 | center_y | INT |   | Y |   |   |   | UNSIGNED
 상품 이미지 | image_path | VARCHAR(255) |   | Y |   |   |   |  
 
 ### 내용
@@ -464,6 +466,8 @@ scrap_count | 추천 데스크 셋업 상품의 스크랩 수입니다.
 weight | 추천 데스크 셋업 상품의 종합적인 노출 우선순위를 판단하기 위한 가중치 값입니다. 좋아요 수, 조회수, 스크랩 수 등 사용자 반응 요소를 기준으로 계산됩니다. 가중 합산 방식으로 주기적으로 업데이트되며, DOUBLE 타입을 사용합니다.
 purchase_place | 추천 데스크 셋업 상품의 판매처입니다.(Ex. 네이버, 쿠팡 등)
 purchase_url | 추천 데스크 셋업 상품의 판매 사이트입니다.
+center_x | 추천 데스크 셋업 상품의 이미지 내의 객체 x좌표입니다.
+center_y | 추천 데스크 셋업 상품의 이미지 내의 객체 y좌표입니다.
 image_path | 추천 데스크 셋업 상품의 이미지 경로입니다.
 
 - 설명: AI가 추천한 데스크 셋업 상품을 관리하는 테이블입니다.
