@@ -38,7 +38,7 @@ CD 아키텍처는 위와 같습니다. 아래 스크립트들은 구체적인 �
 
 <table>
   <tr>
-    <th>✅ Dev 환경 CI/CD 흐름도</th>
+    <th>✅ Dev 환경 Deployment 흐름도</th>
     <th>✅ Prod 환경 Delivery 시나리오</th>
   </tr>
   <tr>
