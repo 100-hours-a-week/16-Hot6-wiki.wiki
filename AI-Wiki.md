@@ -35,8 +35,16 @@
 단계 2 : [모델 추론 성능 최적화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_모델-성능-지표)
 <br/>
 단계 3 : [서비스 아키텍처 모듈화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_서비스-아키텍처-모듈화)
-
-<br />
+<br/>
+단계 4: [LangChain 기반 멀티스텝 AI 구현 검토](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_LangChain-기반-멀티스텝-AI-구현-검토)
+<br/>
+단계 5: [RAG 적용 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_RAG-적용-설계)
+<br/>
+단계 6: [MCP 활용 설계]()
+<br/>
+단계 7: [서비스 인프라 확장성과 모니터링 설계]()
+<br/>
+단계 8: [최종 통합 설계 및 회고]()
 
 ## PL 미팅 회의록
 [PL 미팅 회의록](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-PL-미팅-회의록)
