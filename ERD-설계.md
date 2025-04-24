@@ -533,6 +533,22 @@ created_at | 포인트 내역 생성 시각입니다.
 - 기능적 역할
     - 한 명의 사용자는 여러 포인트 적립 내역을 가질 수 있어 User 테이블과 연결됨 (`1 : N`)
 ---
+
+<h2>이미지 생성 내역 테이블 (ImageGenerationHistory)</h2>
+
+컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
+-- | -- | -- | -- | -- | -- | -- | -- | --
+이미지 생성 내역 식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
+사용자 식별자 | user_id | BIGINT |   | Y |   |   | Y | ON DELETE CASCADE
+이미지 생성 날짜 | date_key | DATE |   | Y |   |   |   |  
+생성 프롬프트 | prompt_summary | TEXT |   | Y |   |   |   |  
+생성시간 | generated_at | DATETIME |   | Y |   |   |   |  
+
+- 설명: 이미지 생성 내역을 관리하는 테이블입니다.
+- 기능적 역할
+    - 한 명의 사용자는 여러 이미지 생성 내역을 가질 수 있어 User 테이블과 연결됨 (`1 : N`)
+---
+
 ## 조회 시 인덱스 전략
 > 복합 인덱스는 1~3개 컬럼까지만 조합하는 게 가장 이상적입니다.<br>카디널리티 > WHERE > ORDER BY 순으로 우선 배치 고려
 
@@ -568,3 +584,5 @@ created_at | 포인트 내역 생성 시각입니다.
     - (is_active, is_discounted) - 현재 판매 중이면서 특가 적용된 상품을 찾을 때
 - **PointHistory 테이블**: 포인트 내역 조회
     - (user_id, created_at DESC)
+- **ImageGenerationHistory** : 이미지 생성 내역 저장
+    - (user_id, date_key) - 유저별 하루 생성 이미지 사용 내역 확인
