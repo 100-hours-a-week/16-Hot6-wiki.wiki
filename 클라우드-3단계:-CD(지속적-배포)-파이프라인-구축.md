@@ -30,6 +30,8 @@ dev에는 자동 CI/CD (deployment), prod에는 수동으로 deploy를 진행합
 
 ![image](https://github.com/user-attachments/assets/a5426cb2-3606-404a-9664-5d26a52e2101)
 
+[왜 VPN을 사용했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-vpn%EC%9D%84-%EC%82%AC%EC%9A%A9%ED%95%98%EB%82%98%EC%9A%94)
+
 CD 아키텍처는 위와 같습니다. 아래 스크립트들은 구체적인 아키텍처인 [MVP 버전 아키텍처](#mvp-버전-아키텍처)에 맞추어 작성되었습니다.
 
 ## CD 파이프라인 흐름도
