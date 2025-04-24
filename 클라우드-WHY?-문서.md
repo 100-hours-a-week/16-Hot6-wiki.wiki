@@ -334,6 +334,68 @@ https://ai.onthe-top.com       → LB → ai-group
 
 ### 왜 VPN을 사용하나요?
 
+VPN은 단순히 “보안을 강화하기 위한 도구” 그 이상이었습니다.  
+저희는 실제로 **운영 중인 서비스에 대해 자동화된 의심스러운 요청**을 수차례 경험했고,  
+그 경험은 저희로 하여금 **Dev 환경조차 퍼블릭하게 열어두는 것은 실질적인 위협**이라는 결론에 도달하게 했습니다.
+
+#### 실 로그 예시 (FastAPI)
+
+운영 중인 서비스에서 실제로 수집된 FastAPI 서버의 로그입니다.  
+기억하건대 `.env`, `actuator/env`, `config.js` 등을 탐색하는 자동화된 요청이 반복되었습니다.
+
+```text
+INFO:     172.17.0.1:60726 - "GET /env HTTP/1.0" 404 Not Found
+INFO:     172.17.0.1:60736 - "GET /actuator/env HTTP/1.0" 404 Not Found
+INFO:     172.17.0.1:39632 - "GET /actuator%3B/env%3B HTTP/1.0" 404 Not Found
+INFO:     172.17.0.1:39638 - "GET /message-api/actuator/env HTTP/1.0" 404 Not Found
+INFO:     172.17.0.1:39642 - "GET /api%3B/actuator%3B/env%3B HTTP/1.0" 404 Not Found
+INFO:     172.17.0.1:39646 - "GET /api%3B/env%3B HTTP/1.0" 404 Not Found
+INFO:     172.17.0.1:39656 - "GET /api%3B/internal%3B/actuator%3B/env%3B HTTP/1.0" 404 Not Found
+INFO:     172.17.0.1:46630 - "GET /manage%3B/actuator%3B/env%3B HTTP/1.0" 404 Not Found
+INFO:     172.17.0.1:36626 - "GET /babpat%3B/actuator%3B/env%3B HTTP/1.0" 404 Not Found
+INFO:     172.17.0.1:36640 - "GET /babpat%3B/env%3B HTTP/1.0" 404 Not Found
+INFO:     172.17.0.1:37678 - "GET /api/actuator/env HTTP/1.0" 404 Not Found
+```
+
+👆 위 로그 중 `babpat`은 저희가 이전에 운영했던 서비스 이름입니다.  
+서비스명을 유추해서 접근을 시도한 정황이 있다는 건,  
+**단순 크롤러 수준을 넘어선 의도적 추적 시도**로도 해석될 수 있습니다.
+
+#### Dev 환경을 숨긴 이유
+
+이러한 경험 이후, 저희는 **Dev 환경을 완전히 프라이빗화하고, VPN 기반으로만 접근 가능하게 설계**했습니다.
+
+- Dev 서버는 공인 IP 없이 10.10.10.2 등 내부 IP로만 존재
+- HTTPS LoadBalancer, 도메인 연결 모두 생략
+- VPN에 연결된 운영자만 접근 가능
+- Dev 백엔드/AI 서버의 접근 로그는 완전 차단된 상태에서만 기록됨
+
+운영자는 불편을 감수했지만,  
+그 대가로 Dev 환경은 더 이상 공격 표면이 되지 않습니다.
+
+#### 그렇다면 Prod는 어떻게 방어할 수 있을까?
+
+Prod 환경은 사용자와 외부 서비스가 접근해야 하므로,  
+VPN으로만 숨기는 건 현실적으로 어렵습니다.
+
+그러나 다음과 같은 대안을 통해 방어할 수 있습니다:
+
+- **Strict URI Filtering**: `/.env`, `/actuator/*`, `/config.js` 등에 대한 접근을 Nginx/Backend에서 명시적으로 차단
+- **Cloud Armor, WAF 적용**: 의심스러운 User-Agent, URI 패턴 탐지 → 자동 차단
+- **로그 감시 및 알림 연동**: `/env`, `/actuator` 요청을 감지하면 Slack/Discord로 즉시 알림 전송
+- **Robots.txt 방어**: 존재하지 않거나 일부 경로에 대해 `Disallow: /`로 대응
+
+### 결론
+
+보안은 결국 “뭘 막느냐”가 아니라 “어디까지 숨기느냐”의 문제입니다.  
+Dev 환경은 **완전히 숨길 수 있으므로 그렇게 했고**,  
+Prod 환경은 **공개가 불가피하므로 가능한 모든 방어선을 구축**하고자 합니다.
+
+VPN은 단순히 “내부 서비스 접근용”이 아니라,  
+**서비스의 민감도가 낮은 영역을 구조적으로 격리**하기 위한 설계의 일부였습니다.
+
+[🔝 Top](#cloud-why-문서)
+
 ---
 
 ### 왜 그 VPN을 사용했나요?
