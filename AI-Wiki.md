@@ -42,7 +42,7 @@
 <br/>
 단계 6: [MCP 활용 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/MCP-(모델-컨텍스트-프로토콜)-활용-설계)
 <br/>
-단계 7: [서비스 인프라 확장성과 모니터링 설계]()
+단계 7: [서비스 인프라 확장성과 모니터링 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/서비스-인프라-확장-&-모니터링-설계)
 <br/>
 단계 8: [최종 통합 설계 및 회고]()
 
