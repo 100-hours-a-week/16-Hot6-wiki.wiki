@@ -77,3 +77,5 @@
 | 10.20.20.16/28 | prod Database Secondary 환경 |
 
 ## AWS 스펙 정리
+
+### [AWS 권한 분배](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-5%EB%8B%A8%EA%B3%84:-Kubeadm-%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98)
