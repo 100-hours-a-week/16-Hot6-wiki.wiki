@@ -1,6 +1,6 @@
 > [ERD Cloud 보기](https://www.erdcloud.com/d/MhcWZL5ne9EtEcEbe)
 
-## 사용자 테이블 (User)
+## 사용자 테이블 (Users)
 
 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
 -- | -- | -- | -- | -- | -- | -- | -- | --
@@ -53,7 +53,7 @@ deleted_at | 회원 탈퇴 시각입니다. 기본값은 NULL입니다.
 
 ---
 
-## OAuth 토큰 테이블 (OAuthToken)
+## OAuth 토큰 테이블 (OAuthTokens)
 
 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
 -- | -- | -- | -- | -- | -- | -- | -- | --
@@ -84,7 +84,7 @@ updated_at | 토큰 수정 시각입니다. 생성 시 created_at과 같으며 �
     - 한 명의 사용자는 하나의 OAuth 토큰을 가질 수 있어 User 테이블과 연결됨 (`1 : 1`)
 ---
 
-## 주문 테이블 (Order)
+## 주문 테이블 (ProductOrders)
 
 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
 -- | -- | -- | -- | -- | -- | -- | -- | --
@@ -120,7 +120,7 @@ ordered_at | 주문한 시간입니다. TIMESTAMP 타입입니다.
 
 ---
 
-## 서비스 상품 테이블 (ServiceProduct)
+## 서비스 상품 테이블 (ServiceProducts)
 
 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
 -- | -- | -- | -- | -- | -- | -- | -- | --
@@ -160,7 +160,7 @@ image_path | 상품 이미지 경로입니다.
 
 ---
 
-## 서비스 특가 상품 테이블 (ServiceDiscountProduct)
+## 서비스 특가 상품 테이블 (ServiceDiscountProducts)
 
 | 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -190,7 +190,7 @@ image_path | 상품 이미지 경로입니다.
 - 기능적 역할
     - 하나의 상품은 하나의 특가 이벤트만 가져 ServiceProduct 테이블과 연결됨 (`1 : 1`)
 ---
-## 게시판 테이블 (Post)
+## 게시판 테이블 (Posts)
 
 | 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -237,7 +237,7 @@ image_path | 상품 이미지 경로입니다.
     - 한 개의 게시글에서 여러 알림을 보낼 수 있어 Notification 테이블과 연결됨 (`1 : N`)
 
 ---
-## 게시글 이미지 테이블 (PostImage)
+## 게시글 이미지 테이블 (PostImages)
 
 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
 -- | -- | -- | -- | -- | -- | -- | -- | --
@@ -260,7 +260,7 @@ image_uuid | 이미지 저장 경로입니다.
 - 기능적 역할
     - 한 개의 게시글은 여러 이미지를 포함할 수 있어 Post 테이블과 연결됨 (`1 : N`)
 ---
-## 데스크 셋업 AI 이미지 테이블(AiImage)
+## 데스크 셋업 AI 이미지 테이블(AiImages)
 
 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
 -- | -- | -- | -- | -- | -- | -- | -- | --
@@ -292,25 +292,27 @@ created_at | 이미지 생성 시간입니다.
     - 한 개의 게시글은 여러 이미지를 포함할 수 있어 Post 테이블과 연결됨 (`1 : 1`)
     - 한 개의 이미지는 여러 추천 아이템을 포함할 수 있어 DeskProduct 테이블과 연결됨 (`1 : N`)
 ---
-## 게시글 좋아요 테이블 (Like)
+## 좋아요 테이블 (Likes)
 
-| 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 좋아요 식별자 | id | BIGINT |  | Y |  | Y |  | AUTO_INCREMENT |
-| 사용자 식별자 | user_id | BIGINT |  | Y |  |  | Y | ON DELETE CASCADE |
-| 게시글 식별자 | post_id | BIGINT |  | Y |  |  | Y | ON DELETE CASCADE |
-| 활성상태 | is_active | BOOLEAN |  | Y | TRUE |  |  |  |
-| 작성시간 | created_at | TIMESTAMP |  | Y |  |  |  |  |
-
-| 항목 | 내용 |
-| --- | --- |
-| id | 게시글을 식별하는 고유 번호입니다. `BIGINT` 타입으로 자동 증가하며 기본 키(`PK`)입니다. |
-| user_id | 좋아요를 누른 사용자 ID입니다. `user.id` 참조, `ON DELETE CASCADE`입니다. |
-| post_id | 좋아요가 달린 게시글 ID입니다. `post.id` 참조, `ON DELETE CASCADE`입니다. |
-| is_active | 좋아요 상태입니다. `True` 또는 `False`로 토글되며 재사용됩니다. |
-| created_at | 좋아요가 생성된 시각입니다. |
+컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
+-- | -- | -- | -- | -- | -- | -- | -- | --
+좋아요 식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
+사용자 식별자 | user_id | BIGINT |   | Y |   |   | Y | ON DELETE CASCADE
+좋아요 종류 | type | VARCHAR(30) |   | Y |   |   |   |  
+좋아요 대상 | target_id | BIGINT |   | Y |   |   |   |  
+활성상태 | is_active | BOOLEAN |   | Y | TRUE |   |   |  
+작성시간 | created_at | TIMESTAMP |   | Y |   |   |   |  
 
 ### 내용
+항목 | 내용
+-- | --
+id | 게시글을 식별하는 고유 번호입니다. BIGINT 타입으로 자동 증가하며 기본 키(PK)입니다.
+user_id | 좋아요를 누른 사용자 ID입니다. user.id 참조, ON DELETE CASCADE입니다.
+type | 좋아요의 유형입니다.(POST, COMMENT , REPLY: 게시글, 댓글, 답글)
+target_id | 좋아요 적용 대상의 pk 값입니다. (post_id, comment_id, reply_id)
+is_active | 좋아요 상태입니다. True 또는 False로 토글되며 재사용됩니다.
+created_at | 좋아요가 생성된 시각입니다.
+
 - 설명: 게시글에 달린 좋아요를 관리하는 테이블입니다.
 - 기능적 역할
     - 한 명의 사용자는 여러 좋아요를 누를 수 있어 User 테이블과 연결됨 (`1 : N`)
