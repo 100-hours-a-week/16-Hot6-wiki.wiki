@@ -19,15 +19,18 @@
 ---
 
 ## 권한 분배 기준
+![alt text](image-36.png)
 - **역할(Role)** 에 따라 필요한 AWS 서비스만 접근할 수 있도록 분리하였습니다.
 - **필요한 권한만 최소화해서 부여했습니다.** (최소 권한 원칙 Principle of Least Privilege 적용)
 - **IAM Identity Center(SSO)**를 사용하여 통합 로그인 및 권한을 관리합니다.
 
 ---
 
+![alt text](image-37.png)
+
 ## 1. 개발자 (2명)
 
-- 사용자 이름: `dev1`, `dev2`
+- 사용자 이름: `developer1`, `developer2`
 - 부여된 권한 세트: **Developer**
 ![alt text](image-28.png)
 - 포함된 권한(정책):
