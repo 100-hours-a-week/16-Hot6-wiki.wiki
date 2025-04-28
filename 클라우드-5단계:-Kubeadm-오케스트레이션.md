@@ -1,5 +1,13 @@
 # Kubeadm 오케스트레이션
 
+## 개요
+
+서비스의 규모가 커지고 운영 복잡도가 증가함에 따라, 기존의 Docker 단일 배포 방식으로는 안정적인 서비스 운영과 유연한 확장이 어려워졌습니다. 이에 따라, Kubernetes 기반의 오케스트레이션 시스템 도입을 검토하게 되었고, 그 첫 단계로 **Kubeadm을 이용한 자체 클러스터 구성**을 선택했습니다.
+
+Kubeadm은 쿠버네티스 클러스터를 직접 구성하고 운영할 수 있는 도구로, 클라우드 서비스에 의존하지 않고도 **세밀한 클러스터 제어**가 가능하다는 장점이 있습니다. 이 문서에서는 Kubeadm 도입 배경, 클러스터 구조, 오케스트레이션 설계 및 기술 구성 명세를 정리하여, 왜 Kubernetes 기반 아키텍처로 확장하게 되었는지, 어떻게 확장할 것인지에대해 설명합니다.
+
+<br>
+
 ## 목차
 
 > - [Kubeadm 도입 결정 및 범위](#kubeadm-도입-결정-및-범위)
@@ -7,13 +15,7 @@
 > - [오케스트레이션 설계 설명](#오케스트레이션-설계-설명)
 > - [기술 구성 명세](#기술-구성-명세)
 
-## 개요
-
-서비스의 규모가 커지고 운영 복잡도가 증가함에 따라, 기존의 Docker 단일 배포 방식으로는 안정적인 서비스 운영과 유연한 확장이 어려워졌습니다. 이에 따라, Kubernetes 기반의 오케스트레이션 시스템 도입을 검토하게 되었고, 그 첫 단계로 **Kubeadm을 이용한 자체 클러스터 구성**을 선택했습니다.
-
-Kubeadm은 쿠버네티스 클러스터를 직접 구성하고 운영할 수 있는 도구로, 클라우드 서비스에 의존하지 않고도 **세밀한 클러스터 제어**가 가능하다는 장점이 있습니다. 이 문서에서는 Kubeadm 도입 배경, 클러스터 구조, 오케스트레이션 설계 및 기술 구성 명세를 정리하여, 왜 Kubernetes 기반 아키텍처로 확장하게 되었는지, 어떻게 확장할 것인지에대해 설명합니다.
-
----
+<br>
 
 ## Kubeadm 도입 결정 및 범위
 
@@ -23,59 +25,36 @@ Kubeadm은 쿠버네티스 클러스터를 직접 구성하고 운영할 수 있
 Docker 배포**에서 Kubeadm 오케스트레이션으로 확장한 이유는, **시스템의 복잡도, 운영 요구사항, 안정성 수준을 높이기 위해서입니다.**
 
 
-## 4단계 → 5단계로 확장하기로 한 이유 (Docker → Kubeadm)
+### 4단계 → 5단계로 확장하기로 한 이유 (Docker → Kubeadm)
 
 ![alt text](image-22.png)
 
 | 구분 | 4단계: Docker 단일 배포 | 5단계: Kubernetes 오케스트레이션 |
 |------|--------------------------|-----------------------------------|
-| **운영 단위** | 컨테이너 (1~수 개) | **클러스터 + 다수의 컨테이너** |
-| **관리 방식** | 수동/스크립트로 직접 배포 | **자동화된 스케줄링, 배치, 복구** |
-| **확장성** | 수동 스케일링 필요 | **HPA 등 자동 스케일링 가능** |
-| **무중단 배포** | 수동 롤백/재시작 | **롤링 업데이트/자동 롤백 지원** |
-| **장애 복구** | 컨테이너 재시작 필요 | **Self-healing으로 자동 복구** |
-| **CI/CD 연동** | 단순 이미지 배포 | **Helm/ArgoCD 등으로 고도화 가능** |
-| **네트워크/보안** | 호스트 기반 설정 | **CNI, RBAC 등 세밀한 제어** |
+| 운영 단위 | 컨테이너 (1~수 개) | 클러스터 + 다수 컨테이너 |
+| 관리 방식 | 수동/스크립트 | 자동화된 스케줄링, 복구 |
+| 확장성 | 수동 스케일링 필요 | HPA 등 자동 확장 가능 |
+| 무중단 배포 | 없음 | 롤링 업데이트/자동 롤백 지원 |
+| 장애 복구 | 컨테이너 재시작 필요 | Self-healing 지원 |
+| CI/CD 연동 | 단순 배포 | Helm/ArgoCD 기반 고도화 |
+| 네트워크/보안 | 호스트 기반 설정 | CNI, RBAC 제어 |
 
 
-## 발전이 필요한 이유
+### 발전이 필요한 이유
 
-### 1. **서비스가 복잡해짐.**
-- 단일 FE/BE가 아닌 다중 구조 → 서비스 수가 많아졌습니다.
-- 컨테이너끼리 연결, 배포, 버전 관리가 점점 복잡해졌습니다.
+- 서비스 복잡도 증가 → docker-compose로 관리 한계
+- 운영 안정성과 자동 복구 필요
+- 무중단 배포 및 자동 롤백 요구
+- 자동화와 수평 스케일링 필요
 
-> → **더 이상 `docker-compose`만으로는 배포 유지가 어렵습니다.**
-
-
-### 2. **운영 안정성과 가용성 확보 필요**
-- 운영 환경에서는 단순히 "잘 뜨는 것"보다  
-  **"항상 떠 있어야 하고, 문제 생겨도 복구돼야 하는것"** 이 중요하다고 판단했습니다.
-- Kubernetes는 pod 장애 시 자동으로 재시작하고, 헬스체크 실패 시에도 대응합니다.
-
-
-### 3. **무중단 배포 / 롤링 업데이트 필요**
-- 서비스 중단 없이 업데이트하고, 문제가 생기면 자동으로 롤백되는 구조가 필요한데, Kubernetes Deployment 객체는 이걸 기본 제공합니다.
-
-
-### 4. **자동화와 스케일링이 필수**
-- 트래픽이 증가 함에 따라 pod 수 자동 증가(HPA)합니다.
-- GitOps 기반 배포 (ArgoCD)를 사용하여 배포 일관성을 확보합니다.
-
-### 요약
-
-> 4단계의 Docker 기반 배포는 **단일 서버 + 수동 제어에 적합**했다면,  
-> 5단계의 Kubeadm 오케스트레이션은 **다수의 컨테이너를 분산·확장·안정적으로 운영**하기 위해 확장한 것입니다.
-
----
+> Docker 배포는 소규모에 적합했다면, Kubernetes는 확장성과 안정성을 고려한 선택입니다.
 
 ## Kubeadm 클러스터 구조 다이어그램
----
 
 ### 1. 클러스터 인프라 관점 아키텍처(Dev)
 ![alt text](image-25.png)
 
-
-## 전체 구조 개요
+#### 전체 구조 개요
 
 이 아키텍처는 다음과 같은 주요 계층으로 구성되어 있습니다:
 
@@ -85,17 +64,14 @@ Docker 배포**에서 Kubeadm 오케스트레이션으로 확장한 이유는, *
 4. **내장 etcd 구성**  
 5. **모니터링 시스템 (Prometheus + Grafana)**
 
-
-## 구성 요소별 분석
-
-### 1. 개발자 (Developer)
+#### 1. 개발자 (Developer)
 - 개발자는 `kubectl` 또는 CI 파이프라인을 통해 **마스터 노드의 API Server**에 직접 연결
 - `kubeconfig` 파일을 통해 인증하고 API 명령을 실행
 
 > 운영 환경에서는 Load Balancer를 통해 접근하지만, Dev 환경에서는 직접 Master Node에 연결해도 충분합니다.
 
 
-### 2. Master Node (1개)
+#### 2. Master Node (1개)
 Master 노드는 클러스터의 제어 역할을 수행하며, 다음 컴포넌트를 포함합니다:
 
 | 구성 요소 | 역할 |
@@ -109,7 +85,7 @@ Master 노드는 클러스터의 제어 역할을 수행하며, 다음 컴포넌
 > 단일 마스터 구조로 비용을 절감하고 구성도 단순화되었습니다.
 
 
-### 3. Worker Node (1개)
+#### 3. Worker Node (1개)
 Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음과 같은 요소를 포함합니다:
 
 | 구성 요소 | 역할 |
@@ -121,18 +97,11 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 > 실험 및 단일 애플리케이션 테스트에 적합한 경량 구성입니다.
 
 
-### 4. etcd (내장)
+#### 4. etcd (내장)
 - `etcd`는 마스터 노드 내부에 내장되어 구성되며, 클러스터 상태를 저장합니다.
 - 운영환경과 달리 HA 구성을 하지 않아도 되며, 단일 노드만으로 충분합니다.
 
-
-### 5. Prometheus + Grafana
-- `exporter`에서 노출한 메트릭을 Prometheus가 수집하고,
-- Grafana를 통해 클러스터 상태를 시각화합니다.
-- 개발 환경에서도 모니터링을 통해 리소스 사용량, 동작 상태를 확인 할 수 있습니다.
-
-
-## 구조 요약
+### 구조 요약
 
 | 계층 | 구성 요소 | 역할 요약 |
 |------|-----------|-----------|
@@ -142,8 +111,7 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 | 워커 노드 | kubelet, proxy, CRI | 앱 실행 환경 |
 | 모니터링 | Prometheus, Grafana | 메트릭 수집 및 시각화 |
 
-
-## 중요 포인트
+### 중요 포인트
 
 - **간소화한 싱글 노드 마스터 구성 (비용 최소화)**
 - **내장 etcd로 구성 간편화**
@@ -151,15 +119,13 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 - **모니터링 구성 유지로 리소스/상태 확인 가능**
 - **고가용성(HA)은 없는 테스트/개발용 전용 구성**
 
----
-
 [왜 Dev 클러스터 인프라 관점 아키텍처를 저렇게 구성했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-dev-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B4%80%EC%A0%90-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EB%A5%BC-%EC%A0%80%EB%A0%87%EA%B2%8C-%EA%B5%AC%EC%84%B1%ED%96%88%EB%82%98%EC%9A%94)
 
 ### 2. 클러스터 인프라 관점 아키텍처(Prod)
 
 ![image](https://github.com/user-attachments/assets/d9b95dd6-a662-42c2-90bf-4f78673b94c8)
 
-## 전체 구조 개요
+#### 전체 구조 개요
 
 이 아키텍처는 다음과 같은 주요 계층으로 구성되어 있습니다.:
 
@@ -168,9 +134,7 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 - **Worker Node: 3개**
 - **Load Balancer → 단일 API Server 연결**
 
-## 구성 요소별 분석
-
-### Load Balancer
+#### Load Balancer
 
 | 구성 | 설명 |
 |------|------|
@@ -181,7 +145,7 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 
 > 현재는 Control Plane이 1개이므로 API 접근은 해당 노드로만 라우팅됩니다.
 
-### Worker Node (3개)
+#### Worker Node (3개)
 
 각 워커 노드는 다음 컴포넌트를 가짐:
 
@@ -196,7 +160,7 @@ Pod는 라벨과 selector를 통해 Service로 연결됩니다.
 
 > 워커 노드에서는 실제 애플리케이션 Pod들이 실행됩니다.
 
-### Master Node (Control Plane)
+#### Master Node (Control Plane)
 
 | 구성 요소 | 역할 |
 |-----------|------|
@@ -208,7 +172,7 @@ Pod는 라벨과 selector를 통해 Service로 연결됩니다.
 현재는 **단일 Master Node**로 운영 중이며, 필요 시 3개의 HA 마스터 구조로 확장 예정입니다.
 
 ### 4. External etcd
-
+#
 - 클러스터 상태 및 리소스 정의를 저장하는 **Key-Value DB**
 - 현재는 단일 etcd 노드에서 운영 중이며,  
   고가용성 구성 (`etcd1`, `etcd2`, `etcd3`)은 추후 확장 고려 대상입니다.
@@ -228,13 +192,12 @@ Pod는 라벨과 selector를 통해 Service로 연결됩니다.
 | Load Balancer | ALB + Ingress Controller 사용 중 |
 
 
-##  중요 포인트
+### 중요 포인트
 - **워커-마스터-데이터 분리 아키텍처**
 - **구성 요소 역할 명확**
 
 [왜 클러스터 인프라 관점 아키텍처(Prod)를 저렇게 구성했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-prod-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B4%80%EC%A0%90-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EB%A5%BC-%EC%A0%80%EB%A0%87%EA%B2%8C-%EA%B5%AC%EC%84%B1%ED%96%88%EB%82%98%EC%9A%94)
 
----
 
 ### 3. 애플리케이션 배포 관점 아키텍처 설계
 ![alt text](image-26.png)
@@ -268,9 +231,6 @@ Pod는 라벨과 selector를 통해 Service로 연결됩니다.
 - ALB는 Public + HTTPS → Ingress
 - Ingress는 내부 서비스와 연결
 - DB는 ALB가 아닌 EKS Node에서 오는 트래픽만 허용
-
----
-
 
 ## 오케스트레이션 설계 설명
 
@@ -307,8 +267,6 @@ GCP 환경 기준으로 **개발(Dev) 아키텍처**와 **운영(Prod) 아키텍
 ※ SSD 비용: $0.17/GB/월  
 ※ 실제 가격은 리전/할인/예약에 따라 달라질 수 있음
 
-
-
 #### 요약 비교
 
 | 구분 | 개발(Dev) | 운영(Prod) |
@@ -317,16 +275,14 @@ GCP 환경 기준으로 **개발(Dev) 아키텍처**와 **운영(Prod) 아키텍
 | 구성 복잡도 | 단일 노드 + 내장 etcd | 다중 노드 + 외부 etcd + LB |
 | 확장성 | 낮음 (테스트 전용) | 높음 (실서비스 대비 가능) |
 | 적합 용도 | 개발, 테스트 | 실서비스, 스테이징, 고가용성 요구 시 |
----
+
 
 ## 기술 구성 명세
 
-## Kubeadm 클러스터 및 서비스 설정 명세
+kubeadm으로 만든 K8s 클러스터에 실제 서비스를 배포할 수 있게 해주는 **구체적인 기술 설정**을 정리하였습니다. 
+**인프라 구축 → 배포 → 운영** 흐름을 명확히 파악할 수 있도록 구성했습니다.
 
-kubeadm으로 만든 K8s 클러스터에 실제 서비스를 배포할 수 있게 해주는 **구체적인 기술 설정을**작성하였습니다.  
-구성 요소마다 필요한 설정 정보들로 **인프라 구축 → 배포 → 운영**까지의 흐름을 명확히 파악할 수 있게 정리해보았습니다.
-
-## 1. 클러스터 초기화 (`kubeadm init`)
+### 클러스터 초기화 (`kubeadm init`)
 
 ```bash
 kubeadm init \
@@ -337,15 +293,18 @@ kubeadm init \
   --upload-certs
 ```
 
+#### 옵션 설명
+
 | 옵션 | 설명 |
 |------|------|
 | `--apiserver-advertise-address` | 마스터 노드의 내부 IP |
 | `--pod-network-cidr` | CNI 플러그인에 사용할 Pod IP 범위 (Flannel 기준) |
+| `--service-cidr` | Kubernetes 서비스 클러스터 IP 범위 |
 | `--control-plane-endpoint` | HA용 외부 로드밸런서 주소 또는 VIP |
-| `--upload-certs` | 추가 마스터 노드에 인증서 공유할 수 있게 함 |
+| `--upload-certs` | 추가 마스터 노드에 인증서 공유 |
 
 
-## 2. 워커 노드 조인 명령 (`kubeadm join`)
+### 워커 노드 조인 명령 (`kubeadm join`)
 
 ```bash
 kubeadm join k8s-master.onthe-top.com:6443 \
@@ -355,29 +314,29 @@ kubeadm join k8s-master.onthe-top.com:6443 \
   --certificate-key 1122aabbccddeeff...
 ```
 
-- 일반 워커는 `--control-plane`, `--certificate-key` 없이 실행
+- 일반 워커 노드는 `--control-plane`, `--certificate-key` 없이 조인합니다.
 
 
-## 3. 네트워크 플러그인 적용 (Flannel 예시)
+### 네트워크 플러그인 적용 (Flannel 예시)
 
 ```bash
 kubectl apply -f https://raw.githubusercontent.com/flannel-io/flannel/master/Documentation/kube-flannel.yml
 ```
 
 
-## 4. 주요 서비스 구성 명세 (요약표)
+### 주요 서비스 구성 명세 (요약표)
 
 | 서비스 이름 | 도커 이미지 | 포트 | 환경 변수 | Service 타입 |
-|-------------|--------------|------|-----------|--------------|
-| **frontend** (React/Nginx) | `nginx:1.25` | 80 | 없음 | ClusterIP |
-| **backend** (Nest.js) | `ghcr.io/myorg/backend:latest` | 3000 | `DB_HOST`, `JWT_SECRET`, `S3_KEY` | LoadBalancer |
-| **ai-server** (Python LLM) | `ghcr.io/myorg/ai-server:latest` | 5000 | `MODEL_PATH`, `HF_TOKEN` | LoadBalancer |
-| **mysql** | `mysql:8.0` | 3306 | `MYSQL_ROOT_PASSWORD`, `MYSQL_DATABASE` | ClusterIP |
-| **prometheus** | `prom/prometheus:latest` | 9090 | `--config.file=/etc/prometheus/prometheus.yml` | ClusterIP |
-| **grafana** | `grafana/grafana:latest` | 3000 | `GF_SECURITY_ADMIN_PASSWORD` | NodePort |
+|--------------|--------------|------|-----------|--------------|
+| frontend (React/Nginx) | `nginx:1.25` | 80 | 없음 | ClusterIP |
+| backend (Nest.js) | `ghcr.io/myorg/backend:latest` | 3000 | `DB_HOST`, `JWT_SECRET`, `S3_KEY` | LoadBalancer |
+| ai-server (Python LLM) | `ghcr.io/myorg/ai-server:latest` | 5000 | `MODEL_PATH`, `HF_TOKEN` | LoadBalancer |
+| mysql | `mysql:8.0` | 3306 | `MYSQL_ROOT_PASSWORD`, `MYSQL_DATABASE` | ClusterIP |
+| prometheus | `prom/prometheus:latest` | 9090 | `--config.file=/etc/prometheus/prometheus.yml` | ClusterIP |
+| grafana | `grafana/grafana:latest` | 3000 | `GF_SECURITY_ADMIN_PASSWORD` | NodePort |
 
 
-## 5. 예시: backend 서비스 `deployment.yaml`
+### 예시: backend 서비스 `Deployment.yaml`
 
 ```yaml
 apiVersion: apps/v1
@@ -407,6 +366,9 @@ spec:
                 secretKeyRef:
                   name: jwt-secret
                   key: jwt
+```
+
+```yaml
 ---
 apiVersion: v1
 kind: Service
@@ -421,7 +383,8 @@ spec:
       targetPort: 3000
 ```
 
-## 6. Secrets 설정 예시
+
+### 예시: Secret 설정 (`jwt-secret`)
 
 ```yaml
 apiVersion: v1
@@ -430,11 +393,11 @@ metadata:
   name: jwt-secret
 type: Opaque
 data:
-  jwt: c2VjcmV0X2tleQ==   # base64 encoded
+  jwt: c2VjcmV0X2tleQ==   # base64 encoded "secret_key"
 ```
 
 
-## 7. Prometheus ConfigMap 일부
+### Prometheus ConfigMap 일부
 
 ```yaml
 apiVersion: v1
@@ -451,15 +414,12 @@ data:
           - targets: ['backend:3000', 'ai-server:5000']
 ```
 
-
-## 8. 부가 정보
+### 부가 정보
 
 | 항목 | 설명 |
 |------|------|
 | 인증 방식 | TLS 인증서 자동 생성 (`/etc/kubernetes/pki`) |
-| 접속 방식 | kubeconfig 경로: `$HOME/.kube/config` |
-| 로깅 | 기본 stdout (EKS와 달리 CloudWatch 없음) → EFK 구성 필요 시 추가 가능 |
-| 모니터링 | Prometheus + Grafana (Helm 가능) |
+| kubeconfig 위치 | `$HOME/.kube/config` |
+| 로깅 | 기본 stdout (추후 EFK 스택 고려 가능) |
+| 모니터링 | Prometheus + Grafana (Helm으로 배포 가능) |
 | 도메인 연결 | LoadBalancer IP → Cloud DNS A 레코드 등록 (예: `api.mysite.com`) |
-
----
