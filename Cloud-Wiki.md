@@ -49,16 +49,17 @@
 ```
 
 #### 환경
-
-0: shared
-10: dev
-20: prod
-
+```
+0: shared  
+10: dev  
+20: prod  
+```
 #### 공개 정도
+```
 0: public
 10: private
 20: database
-
+```
 
 #### 적용
 
