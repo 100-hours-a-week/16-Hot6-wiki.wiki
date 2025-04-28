@@ -10,6 +10,9 @@
 
 ## 💚 서비스 기획
 
+<details>
+  <summary>서비스 기획 자세히 보기</summary>
+
 * [👀 비전](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Vision)
 * [⚠️ 서비스 문제 정의](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%AC%B8%EC%A0%9C-%EC%A0%95%EC%9D%98%EC%84%9C)
 * [💡 아이디어 구체화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4-%EA%B5%AC%EC%B2%B4%ED%99%94)
@@ -23,7 +26,9 @@
     - [BJ 유이](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/BJ-%EC%9C%A0%EC%9D%B4)
     - [Chaos.jeon](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Chaos.jeon)
 * [🧭 로드맵](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EB%A1%9C%EB%93%9C%EB%A7%B5)
-* [📖 프로덕트 백로그](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%94%84%EB%A1%9C%EB%8D%95%ED%8A%B8-%EB%B0%B1%EB%A1%9C%EA%B7%B8)  
+* [📖 프로덕트 백로그](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%94%84%EB%A1%9C%EB%8D%95%ED%8A%B8-%EB%B0%B1%EB%A1%9C%EA%B7%B8)
+</details>
+
 * [🏃‍♂️ 스프린트 플래닝](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%ED%94%8C%EB%9E%98%EB%8B%9D)  
   * [♦️ 스프린트 플래닝 포커카드](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%ED%94%8C%EB%9E%98%EB%8B%9D-%ED%8F%AC%EC%BB%A4%EC%B9%B4%EB%93%9C)
 
