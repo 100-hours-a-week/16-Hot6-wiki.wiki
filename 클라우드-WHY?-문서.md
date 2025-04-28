@@ -1302,7 +1302,7 @@ Exporter를 마스터 노드에만 배치해도 개발 목적에는 충분합니
 ---
 
 ### 왜 Prod 클러스터 인프라 관점 아키텍처를 저렇게 구성했나요?
-![alt text](image-24.png)
+![image](https://github.com/user-attachments/assets/24ccc302-9f9e-41e8-827b-ee8883022ab4)
 
 #### 1. 왜 마스터 노드를 여러개로 구성했나요?
 
