@@ -172,24 +172,10 @@ Pod는 라벨과 selector를 통해 Service로 연결됩니다.
 현재는 **단일 Master Node**로 운영 중이며, 필요 시 3개의 HA 마스터 구조로 확장 예정입니다.
 
 ### 4. External etcd
-#
+
 - 클러스터 상태 및 리소스 정의를 저장하는 **Key-Value DB**
 - 현재는 단일 etcd 노드에서 운영 중이며,  
   고가용성 구성 (`etcd1`, `etcd2`, `etcd3`)은 추후 확장 고려 대상입니다.
-
-## 기술 구성 명세 요약
-
-| 항목 | 현재 상태 |
-|------|-----------|
-| Control Plane | 단일 Master 노드 (HA 아님) |
-| etcd | 단일 노드 구성 |
-| Worker Node 수 | 3개 |
-| CNI | Calico |
-| 로그 수집 | Loki + Promtail |
-| 모니터링 | Prometheus + Grafana |
-| 배포 자동화 | ArgoCD |
-| 인증 및 접근 | VPN + `kubeconfig` 기반 |
-| Load Balancer | ALB + Ingress Controller 사용 중 |
 
 
 ### 중요 포인트
@@ -200,7 +186,7 @@ Pod는 라벨과 selector를 통해 Service로 연결됩니다.
 
 
 ### 3. 애플리케이션 배포 관점 아키텍처 설계
-![alt text](image-26.png)
+![image](https://github.com/user-attachments/assets/3a4aced2-802b-43fd-a744-6849263cc722)
 
 #### **Frontend**
 - **S3 버킷**에 정적 웹 페이지(React, Vue, HTML 등)가 배포되어 있습니다.
@@ -232,50 +218,93 @@ Pod는 라벨과 selector를 통해 Service로 연결됩니다.
 - Ingress는 내부 서비스와 연결
 - DB는 ALB가 아닌 EKS Node에서 오는 트래픽만 허용
 
+#### 기술 구성 명세 요약
+
+| 항목 | 현재 상태 |
+|------|-----------|
+| Control Plane | 단일 Master 노드 |
+| etcd | 단일 노드 구성 |
+| Worker Node 수 | 3개 |
+| CNI | Calico |
+| 로그 수집 | Loki + Promtail |
+| 모니터링 | Prometheus + Grafana |
+| 배포 자동화 | ArgoCD |
+| 인증 및 접근 | VPN + `kubeconfig` 기반 |
+| Load Balancer | ALB + Ingress Controller 사용 중 |
+
+### Flannel vs Calico 심층 비교
+
+Kubernetes 네트워크를 구성할 때 필수인 CNI 플러그인 선택은 클러스터 성능과 관리 난이도에 큰 영향을 줍니다. 이를 위해 Flannel과 Calico를 심층적으로 비교 분석했습니다.
+
+#### 주요 비교 항목
+
+| 항목 | Flannel | Calico |
+|:-----|:--------|:-------|
+| 핵심 기능 | Pod 간 통신 제공 (Overlay Network) | Pod 간 통신 + NetworkPolicy 지원 |
+| 네트워크 정책 (NetworkPolicy) | 지원하지 않음 | Kubernetes NetworkPolicy 완전 지원 |
+| 설치 난이도 | 매우 간단 | 약간 복잡 (IP-in-IP 모드 설정 필요) |
+| 성능 | 단순 구조로 빠른 설치 및 가벼운 통신 | 고급 제어 가능하지만 약간의 오버헤드 존재 |
+| 운영 규모 | 소규모 또는 테스트 환경 적합 | 중대규모 이상 실서비스에 적합 |
+| 커뮤니티 지원 | 활발 | 매우 활발, Kubernetes 공식 문서에 적극 추천 |
+
+
+#### 선택 기준
+
+- **보안과 세밀한 통제가 필요 없는 소규모/Dev 환경:** Flannel이 적합
+- **NetworkPolicy 기반 세밀한 제어와 운영환경 보안을 고려:** Calico가 필수
+- **향후 서비스 확장성**을 고려할 경우: 처음부터 Calico 선택이 유지보수에 유리
+
+
+#### 최종 결정
+
+- **Dev/Prod 모두 Calico를 사용**하기로 결정했습니다.
+- 이는 NetworkPolicy 지원, 향후 서비스 확장, 보안 정책 적용을 고려한 전략적 선택입니다.
+- Dev 환경에서도 운영과 동일한 구조를 유지함으로써, 테스트/운영 간 이질성을 최소화할 수 있습니다.
+
 ## 오케스트레이션 설계 설명
 
 
 ### 비용
-GCP 환경 기준으로 **개발(Dev) 아키텍처**와 **운영(Prod) 아키텍처**의 **예상 비용**을 예상해보았습니다. 물론 무료 크레딧을 사용할 예정이지만 아키텍처에 이해와 aws에 이전할때 비교하기 위해 측정해보았습니다. GCP에서 Kubernetes 클러스터를 운영할 경우에는 **GKE(Google Kubernetes Engine)**를 주로 사용하고, 비용은 대부분 **노드(VM)의 사양, 개수, 지속 시간**에 따라 결정됩니다.
-
+GCP 환경 기준으로 **개발(Dev) 아키텍처**와 **운영(Prod) 아키텍처**의 **예상 비용**을 다시 계산하였습니다. GCP 무료 크레딧을 고려하더라도, 아키텍처 이해와 AWS로 이전할 때 비교를 위해 정확히 측정해보았습니다. Kubernetes 클러스터 운영 시 **노드(VM)의 사양, 개수, 지속 시간**이 핵심 비용 요소입니다.
 
 #### 기준 가정
 
-| 항목 | Dev 환경 (간단 구조) | Prod 환경 (고가용성 구조) |
+| 항목 | Dev 환경 (간단 구조) | Prod 환경 (실제 운영 구조) |
 |------|---------------------|---------------------------|
-| 마스터 노드 | 1개 (GKE에서 무료로 관리됨) | 3개 (GKE Autopilot 또는 자체 VM 구성) |
-| etcd 구성 | 마스터에 내장 | 외부 VM 3개 |
+| 마스터 노드 | 1개 (e2-standard-4) | 1개 (e2-standard-4) |
+| etcd 구성 | 마스터에 내장 | 외부 VM 1개 (e2-small) |
 | 워커 노드 | 1개 (e2-medium) | 3개 (e2-standard-4) |
 | 런타임 | containerd | containerd |
 | 모니터링 | Prometheus + Grafana (1개 pod) | 동일 |
 | 사용 시간 | 1개월 (720시간) | 동일 |
 
-
 #### 예상 비용 비교 (GCP 요금 기준)
 
-| 항목 | Dev (1 Master, 1 Worker) | Prod (3 Master, 3 Worker, 3 etcd) |
+| 항목 | Dev (1 Master, 1 Worker) | Prod (1 Master, 1 etcd, 3 Worker) |
 |------|--------------------------|----------------------------------|
-| GKE Control Plane | **무료** | **무료** |
-| 워커 노드 | e2-medium (2vCPU, 4GB) 1대: 약 $25/월 | e2-standard-4 (4vCPU, 16GB) 3대: 약 $270/월 |
-| etcd 노드 | 내부 포함 (0) | e2-small 3대: 약 $45/월 |
-| Prometheus/Grafana | 1 pod 수준, 약 $1~2 | $3~5 |
-| 스토리지 | 미포함 또는 local | 30GB SSD x 6 = 약 $12 |
-| 네트워크/Ingress | Dev용은 NodePort | Prod는 L7 LB = 약 $18~30 |
-| 총합 | **약 $28~30/월** | **약 $350~370/월** |
+| Control Plane | e2-standard-4 1대: 약 $108/월 | e2-standard-4 1대: 약 $108/월 |
+| 워커 노드 | e2-medium 1대: 약 $25/월 | e2-standard-4 3대: 약 $324/월 |
+| etcd 노드 | 포함 (0) | e2-small 1대: 약 $24/월 |
+| Prometheus/Grafana | 1 pod 수준, 약 $1~2 | 약 $3~5 |
+| 스토리지 | 미포함 또는 local | 30GB SSD x 5 = 약 $10~15 |
+| 네트워크/Ingress | NodePort 사용 | L7 LoadBalancer 사용 약 $18~30 |
+| 총합 | **약 $28~30/월** | **약 $480~500/월** |
 
-※ GCP e2-medium 기준 시간당 약 $0.034, e2-standard-4 기준 약 $0.151  
-※ SSD 비용: $0.17/GB/월  
-※ 실제 가격은 리전/할인/예약에 따라 달라질 수 있음
+※ GCP e2-medium 기준 시간당 약 $0.034, e2-standard-4 기준 약 $0.151, e2-small 기준 약 $0.034
+※ SSD 비용: $0.17/GB/월
+※ 실제 가격은 리전/할인/예약 여부에 따라 변동 가능
 
 #### 요약 비교
 
 | 구분 | 개발(Dev) | 운영(Prod) |
 |------|-----------|-------------|
-| 월 예상 비용 | 약 **₩40,000** (USD $30) | 약 **₩500,000**~₩600,000 (USD $350) |
-| 구성 복잡도 | 단일 노드 + 내장 etcd | 다중 노드 + 외부 etcd + LB |
+| 월 예상 비용 | 약 **₩40,000** (USD $30) | 약 **₩650,000** (USD $480~500) |
+| 구성 복잡도 | 단일 노드 + 내장 etcd | 다중 노드 + 외부 etcd + LB 구성 |
 | 확장성 | 낮음 (테스트 전용) | 높음 (실서비스 대비 가능) |
 | 적합 용도 | 개발, 테스트 | 실서비스, 스테이징, 고가용성 요구 시 |
 
+> Dev/Prod 모두 네트워크 플러그인은 **Calico**를 사용합니다.
+> Prod 환경은 HA 구성이 아니며, 단일 Master와 단일 etcd로 구성됩니다.
 
 ## 기술 구성 명세
 
@@ -317,12 +346,14 @@ kubeadm join k8s-master.onthe-top.com:6443 \
 - 일반 워커 노드는 `--control-plane`, `--certificate-key` 없이 조인합니다.
 
 
-### 네트워크 플러그인 적용 (Flannel 예시)
+### 네트워크 플러그인 적용 (Calico 사용)
 
 ```bash
-kubectl apply -f https://raw.githubusercontent.com/flannel-io/flannel/master/Documentation/kube-flannel.yml
+kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/calico.yaml
 ```
 
+> Dev/Prod 모두 Calico를 사용합니다.
+> - Pod 간 통신 + NetworkPolicy 제어를 지원하기 위해 선택했습니다.
 
 ### 주요 서비스 구성 명세 (요약표)
 
