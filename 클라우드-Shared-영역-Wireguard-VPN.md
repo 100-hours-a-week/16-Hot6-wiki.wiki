@@ -77,6 +77,8 @@ cat client_publickey
 
 ## 적용 명령어
 
+wireguard 서버 세팅 시 필요한 명령어 정리입니다. client이실 땐 참고만 하세요~~
+
 ### 설치 및 기본 세팅
 
 ```bash
