@@ -9,4 +9,4 @@
 
 ### 3. [게시글](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%5B%EA%B2%8C%EC%8B%9C%EA%B8%80%5D-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
 
-### 4. [AI 이미지]()
+### 4. [AI 이미지](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%5BAI-%EC%9D%B4%EB%AF%B8%EC%A7%80%5D-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
