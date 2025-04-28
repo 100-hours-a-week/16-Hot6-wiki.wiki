@@ -318,7 +318,7 @@ created_at | 좋아요가 생성된 시각입니다.
     - 한 명의 사용자는 여러 좋아요를 누를 수 있어 User 테이블과 연결됨 (`1 : N`)
     - 한 개의 게시글은 여러 좋아요를 가질 수 있어 Post 테이블과 연결됨 (`1 : N`)
 ---
-## 게시글 댓글 테이블 (Comment)
+## 게시글 댓글 테이블 (Comments)
 
 | 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -347,7 +347,7 @@ created_at | 좋아요가 생성된 시각입니다.
     - 한 개의 댓글은 여러 개의 대댓글을 가질 수 있어 Recomment 테이블과 연결됨 (`1 : N`)
     - 한 개의 댓글은 여러 알림을 보낼 수 있어 Notification 테이블과 연결됨 (`1 : N`)
 ---
-## 게시글 대댓글 테이블 (Reply)
+## 게시글 대댓글 테이블 (Replies)
 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
 -- | -- | -- | -- | -- | -- | -- | -- | --
 대댓글 식별자 | id | BIGINT |   | Y |   | Y |   | AUTO_INCREMENT
@@ -371,7 +371,7 @@ updated_at | 대댓글 수정 시각입니다. 생성 시 created_at과 동일�
 - 기능적 역할
     - 한 개의 댓글은 여러 개의 대댓글을 가질 수 있어 Recomment 테이블과 연결됨 (`1 : N`)
 ---
-## 스크랩 테이블 (Scrap)
+## 스크랩 테이블 (Scraps)
 
 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
 -- | -- | -- | -- | -- | -- | -- | -- | --
@@ -399,7 +399,7 @@ created_at | 스크랩이 생성된 시각입니다.
     - 한 개의 게시글은 여러 스크랩을 가질 수 있어 Post 테이블과 연결됨 (`1 : N`)
     - 한 개의 상품은 여러 스크랩을 가질 수 있어  ServiceProduct 테이블과 연결됨 (`1 : N`)
 ---
-## 추천 상품 메인 카테고리 테이블 (ProductMainCategory)
+## 추천 상품 메인 카테고리 테이블 (ProductMainCategories)
 
 | 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -417,7 +417,7 @@ created_at | 스크랩이 생성된 시각입니다.
 - 기능적 역할
     - 한 개의 메인 카테고리는 여러 서브 카테고리를 가질 수 있어 ProductSubCategory 테이블과 연결됨 (`1 : N`)
 ---
-## 추천 상품 서브 카테고리 테이블 (ProductSubCategory)
+## 추천 상품 서브 카테고리 테이블 (ProductSubCategories)
 
 | 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -438,7 +438,7 @@ created_at | 스크랩이 생성된 시각입니다.
     - 한 개의 메인 카테고리는 여러 서브 카테고리를 가질 수 있어 ProductMainCategory 테이블과 연결됨 (`1 : N`)
     - 한 개의 서브 카테고리는 여러 추천 데스크 상품을 가질 수 있어 DeskProduct 테이블과 연결됨 (`1 : N`)
 ---
-## 추천 데스크 셋업 상품 (DeskProduct)
+## 추천 데스크 셋업 상품 (DeskProducts)
 
 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
 -- | -- | -- | -- | -- | -- | -- | -- | --
@@ -479,7 +479,7 @@ image_path | 추천 데스크 셋업 상품의 이미지 경로입니다.
 - 이용
     - 추후에 생성된 빈도가 높은 데스크 셋업 상품을 구매해서 상품 판매에 이용가능합니다.
 ---
-## 알림 테이블 (Notification)
+## 알림 테이블 (Notifications)
 
 | 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -512,7 +512,7 @@ image_path | 추천 데스크 셋업 상품의 이미지 경로입니다.
     - 한 개의 게시글에서 여러 알림을 보낼 수 있어 Notification 테이블과 연결됨 (`1 : N`)
     - 한 개의 댓글은 여러 알림을 보낼 수 있어 Notification 테이블과 연결됨 (`1 : N`)
 ---
-## 포인트 내역 테이블 (PointHistory)
+## 포인트 내역 테이블 (PointHistories)
 
 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
 -- | -- | -- | -- | -- | -- | -- | -- | --
@@ -540,7 +540,7 @@ created_at | 포인트 내역 생성 시각입니다.
     - 한 명의 사용자는 여러 포인트 적립 내역을 가질 수 있어 User 테이블과 연결됨 (`1 : N`)
 ---
 
-<h2>이미지 생성 내역 테이블 (ImageGenerationHistory)</h2>
+<h2>이미지 생성 내역 테이블 (ImageGenerationHistories)</h2>
 
 컬럼명 | 컬럼ID | 타입 및 길이 | Domain | Not Null | Default | PK | FK | 제약 조건
 -- | -- | -- | -- | -- | -- | -- | -- | --
@@ -558,37 +558,37 @@ created_at | 포인트 내역 생성 시각입니다.
 ## 조회 시 인덱스 전략
 > 복합 인덱스는 1~3개 컬럼까지만 조합하는 게 가장 이상적입니다.<br>카디널리티 > WHERE > ORDER BY 순으로 우선 배치 고려
 
-- **Post 테이블**: 게시글 조회
+- **Posts 테이블**: 게시글 조회
     - (created_at) - 전체 게시글 조회 (default: 최신순)
     - (type, created_at DESC) - 최신순 정렬
     - (type, view_count DESC) - 조회순 정렬
     - (type, like_count DESC) - 좋아요순 정렬
     - (user_id, created_at DESC) - 내 글 보기
-- **Scrap 테이블**: 스크랩 종류별 조회
+- **Scraps 테이블**: 스크랩 종류별 조회
     - (user_id, created_at DESC) - 전체 스크랩북 조회
     - (user_id, type, created_at DESC) - 게시글 또는 상품 스크랩북 조회
-- **Comment 테이블**
+- **Comments 테이블**
     - (post_id, created_at DESC) - 게시글별 최신순 댓글 조회
     - (user_id, post_id) - 특정 게시글 중복 댓글 방지
-- **Reply 테이블**
+- **Replies 테이블**
     - (comment_id, created_at DESC) - 댓글별 최신순 대댓글 조회
-- **PostLike 테이블**
-    - (post_id, user_id) - 특정 글에 좋아요를 눌렀는지 빠르게 조회
+- **Likes 테이블**
+    - (target_id, user_id) - 특정 타겟(게시글, 댓글, 답글)에 좋아요를 눌렀는지 빠르게 조회
     - (user_id, is_active) - 유저가 눌렀던 좋아요 중 활성상태만 찾을 때 (soft-delete)
-- **PostImage 테이블**
+- **PostImages 테이블** 
     - (post_id, sequence) - 게시글에 첨부된 여러 이미지를 순서대로 정렬해서 보여줄 때
-- **DeskProduct 테이블**
+- **DeskProducts 테이블**
     - (sub_category_id, score DESC) - 특정 서브카테고리 내 상품을 추천순으로 정렬
     - (sub_category_id, scrap_count DESC) - 특정 서브카테고리 내 상품을 스크랩순으로 정렬
-- **ProductOrder 테이블**: 구매내역 조회
+- **ProductOrders 테이블**: 구매내역 조회
     - (user_id, ordered_at DESC) - 유저별 구매내역 최신순 조회
-- **AIimage 테이블**: 개인 데스크 셋업 보기 조회
+- **AIimages 테이블**: 개인 데스크 셋업 보기 조회
     - (user_id, created_at DESC) - 유저별 데스크 셋업 최신순 조회
-- **Notification 테이블**
+- **Notifications 테이블**
     - (receiver_user_id, created_at DESC) - 알림 목록 최신순 정렬 조회
-- **ServiceProduct 테이블**
+- **ServiceProducts 테이블**
     - (is_active, is_discounted) - 현재 판매 중이면서 특가 적용된 상품을 찾을 때
-- **PointHistory 테이블**: 포인트 내역 조회
+- **PointHistories 테이블**: 포인트 내역 조회
     - (user_id, created_at DESC)
-- **ImageGenerationHistory** : 이미지 생성 내역 저장
+- **ImageGenerationHistories** : 이미지 생성 내역 저장
     - (user_id, date_key) - 유저별 하루 생성 이미지 사용 내역 확인
