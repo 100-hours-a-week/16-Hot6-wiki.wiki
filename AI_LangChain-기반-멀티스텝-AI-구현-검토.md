@@ -1,6 +1,6 @@
 # Service Architecture
 
-![435605859-06033377-1434-4407-8c0b-67cee24b1f4e](https://github.com/user-attachments/assets/4dbc120c-fb5d-406b-be17-0aeafe66338e)
+![image](https://github.com/user-attachments/assets/548c3db9-7dec-439a-91ab-ae0e9281cc06)
 
 ## Classification Model
 - VGG16(weight = imageNet)을 전이학습하여 True, False 이진분류 모델로 제작
