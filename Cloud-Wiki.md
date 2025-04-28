@@ -76,6 +76,8 @@
 | 10.20.20.0/28 | prod Database Primary 환경 |
 | 10.20.20.16/28 | prod Database Secondary 환경 |
 
+### [Wireguard VPN](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-Shared-%EC%98%81%EC%97%AD-Wireguard-VPN)
+
 ## AWS 스펙 정리
 
 ### [AWS 권한 분배](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-aws-permission)
