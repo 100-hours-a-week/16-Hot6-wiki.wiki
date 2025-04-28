@@ -80,6 +80,8 @@
 
 ## Kubernetes 아키텍처 다이어그램
 
+![image](https://github.com/user-attachments/assets/e120b64f-24b0-4744-82f2-08345ac551fc)
+
 ## 설계 설명 및 타당성 보고서
 
 ## Kubernetes 리소스 명세서
