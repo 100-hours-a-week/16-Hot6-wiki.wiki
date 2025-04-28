@@ -2,7 +2,7 @@
 
 ## 서비스 아키텍처 다이어그램
 
-![AI_API_다이어그램-v1 서비스 아키텍처 drawio](https://github.com/user-attachments/assets/06033377-1434-4407-8c0b-67cee24b1f4e)
+![image](https://github.com/user-attachments/assets/bb0c0494-9fa9-4e68-87eb-1d4bb525b64f)
 
 
 ---
