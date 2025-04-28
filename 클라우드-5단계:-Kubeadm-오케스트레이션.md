@@ -156,75 +156,79 @@ Worker 노드는 실제 컨테이너(Pod)가 실행되는 환경이며, 다음�
 [왜 Dev 클러스터 인프라 관점 아키텍처를 저렇게 구성했나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-dev-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B4%80%EC%A0%90-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EB%A5%BC-%EC%A0%80%EB%A0%87%EA%B2%8C-%EA%B5%AC%EC%84%B1%ED%96%88%EB%82%98%EC%9A%94)
 
 ### 2. 클러스터 인프라 관점 아키텍처(Prod)
-![alt text](image-23.png)
 
+![image](https://github.com/user-attachments/assets/d9b95dd6-a662-42c2-90bf-4f78673b94c8)
 
 ## 전체 구조 개요
 
 이 아키텍처는 다음과 같은 주요 계층으로 구성되어 있습니다.:
 
-1. **사용자 및 Load Balancer**  
-2. **Worker Nodes (노드 그룹)**  
-3. **Master Nodes (Control Plane 3개 구성)**  
-4. **External etcd Cluster (3개 노드 구성)**  
-5. **모니터링 시스템 (Prometheus + Grafana)**
-
+- **Control Plane 노드: 1개**
+- **etcd 노드: 1개**
+- **Worker Node: 3개**
+- **Load Balancer → 단일 API Server 연결**
 
 ## 구성 요소별 분석
 
-### 1. 사용자 + Load Balancer
-- 사용자는 **Load Balancer**를 통해 Kubernetes API에 접근
-- Load Balancer는 요청을 마스터 노드 3개 중 하나의 **API Server**로 분산시킵니다.
+### Load Balancer
 
+| 구성 | 설명 |
+|------|------|
+| ALB (HTTPS) | 클라이언트 요청을 받아 Ingress로 전달 |
+| Ingress Controller | URI/호스트 기반 라우팅 |
+| Service (ClusterIP/NodePort) | 파드로 요청 전달 |
+| DNS (Route 53) | ALB 도메인에 연결 |
 
-### 2. Worker Nodes (3~ 개)
-각 워커 노드에는 다음 구성요소가 존재합니다.:
+> 현재는 Control Plane이 1개이므로 API 접근은 해당 노드로만 라우팅됩니다.
 
-| 구성 요소 | 역할 |
-|-----------|------|
-| **Kubelet** | 마스터의 명령을 받아 Pod 관리 |
-| **kube-proxy** | 클러스터 내 네트워크 라우팅 |
-| **CRI (Docker 아이콘)** | 컨테이너 실행 엔진 (예: containerd, Docker) |
+### Worker Node (3개)
+
+각 워커 노드는 다음 컴포넌트를 가짐:
+
+| 컴포넌트 | 설명 |
+|----------|------|
+| `kubelet` | 파드 실행 및 상태 보고 |
+| `kube-proxy` | 서비스 요청 라우팅 |
+| `container runtime` | Docker 또는 containerd |
+
+실제 서비스(`backend`, `ai`, `redis`, `kafka`, `promtail` 등)는 워커 노드에서 실행되며,  
+Pod는 라벨과 selector를 통해 Service로 연결됩니다.
 
 > 워커 노드에서는 실제 애플리케이션 Pod들이 실행됩니다.
 
+### Master Node (Control Plane)
 
-### 3. Master Nodes (3~ 개)
-각 마스터 노드는 Control Plane 구성 요소를 포함합니다.:
+| 구성 요소 | 역할 |
+|-----------|------|
+| `kube-apiserver` | 모든 요청을 수신하고 인증, 라우팅 처리 |
+| `controller-manager` | 리소스 상태 유지, 스케일링, 복제 컨트롤 |
+| `scheduler` | 파드를 어떤 워커에 띄울지 결정 |
+| `kubelet` | (해당 노드에는 없음, 워커 전용) |
 
-| 컴포넌트 | 역할 |
-|----------|------|
-| `apiserver` | 모든 클러스터 통신의 입구 |
-| `controller-manager` | 리소스 상태 조정 (예: 파드 복제 수 맞추기) |
-| `scheduler` | 파드를 어느 노드에 배치할지 결정 |
-| `exporter` | Prometheus로 메트릭 전달 |
+현재는 **단일 Master Node**로 운영 중이며, 필요 시 3개의 HA 마스터 구조로 확장 예정입니다.
 
-> **여러개로 구성된 이유**: 고가용성 + etcd quorum 확보
+### 4. External etcd
 
-### 4. External etcd Cluster (3개)
-- `etcd1`, `etcd2`, `etcd3` → 클러스터의 상태 정보를 저장하는 분산 DB
-- 각 etcd는 별도의 외부에서 독립 실행
-- 마스터 노드에서 etcd에 연결됨 (dashed line)
+- 클러스터 상태 및 리소스 정의를 저장하는 **Key-Value DB**
+- 현재는 단일 etcd 노드에서 운영 중이며,  
+  고가용성 구성 (`etcd1`, `etcd2`, `etcd3`)은 추후 확장 고려 대상입니다.
 
+## 기술 구성 명세 요약
 
-### 5. Prometheus + Grafana
-- Prometheus가 `exporter`로부터 메트릭을 수집합니다.
-- Grafana가 Prometheus 데이터를 시각화하여 관리자에게 보여줍니다.
-
-## 구조 요약
-
-| 계층 | 구성 요소 | 역할 요약 |
-|------|-----------|-----------|
-| 사용자 접근 | Load Balancer | API 요청 분산 |
-| 워커 노드 | kubelet, proxy, CRI | 앱 실행 환경 |
-| 마스터 노드 | apiserver, scheduler, controller | 클러스터 제어 |
-| etcd 클러스터 | etcd1~3 | 상태 저장, 고가용성 |
-| 모니터링 | Prometheus, Grafana | 메트릭 수집 및 시각화 |
+| 항목 | 현재 상태 |
+|------|-----------|
+| Control Plane | 단일 Master 노드 (HA 아님) |
+| etcd | 단일 노드 구성 |
+| Worker Node 수 | 3개 |
+| CNI | Calico |
+| 로그 수집 | Loki + Promtail |
+| 모니터링 | Prometheus + Grafana |
+| 배포 자동화 | ArgoCD |
+| 인증 및 접근 | VPN + `kubeconfig` 기반 |
+| Load Balancer | ALB + Ingress Controller 사용 중 |
 
 
 ##  중요 포인트
-- **HA 구성** (마스터 3개 + etcd 3개)
-- **모니터링 체계 내장**
 - **워커-마스터-데이터 분리 아키텍처**
 - **구성 요소 역할 명확**
 
