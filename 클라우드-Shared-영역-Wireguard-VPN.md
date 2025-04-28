@@ -75,6 +75,10 @@ cat client_publickey
     
 6. 모르는 부분이 있으면 언제든지 guinness에게 문의하세요.
 
+7. 적용 완료된 모습
+
+![image](https://github.com/user-attachments/assets/52cb2908-69e3-4aea-a22e-36687945d4b1)
+
 ## 적용 명령어
 
 wireguard 서버 세팅 시 필요한 명령어 정리입니다. client이실 땐 참고만 하세요~~
