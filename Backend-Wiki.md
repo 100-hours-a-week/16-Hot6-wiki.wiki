@@ -129,6 +129,11 @@ deploy |
 
 <br />
 
+## 프로젝트 도메인 테크스펙
+[도메인 테크스펙 바로가기](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
+
+<br />
+
 ## 배포 환경 및 CI/CD 파이프라인
 > 관련 구성 및 파이프라인 설명 작성
 
