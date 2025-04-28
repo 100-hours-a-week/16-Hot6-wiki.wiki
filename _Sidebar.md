@@ -11,7 +11,7 @@
 ## 💚 서비스 기획
 
 <details>
-  <summary>서비스 기획 자세히 보기</summary>
+  <summary>💚 서비스 기획 자세히 보기</summary>
 
 * [👀 비전](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Vision)
 * [⚠️ 서비스 문제 정의](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%AC%B8%EC%A0%9C-%EC%A0%95%EC%9D%98%EC%84%9C)
