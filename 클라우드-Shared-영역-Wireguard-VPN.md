@@ -53,8 +53,8 @@ Address = 10.0.100.<guinness에게 숫자를 할당받으세요>/24
 DNS = 8.8.8.8
     
 [Peer]
-PublicKey = <디스코드 자원 탭에서 확인하세요>
-Endpoint = <디스코드 자원 탭에서 확인하세요>:51820
+PublicKey = <디스코드에서 확인하세요>
+Endpoint = <디스코드에서 확인하세요>:51820
 AllowedIPs = 10.0.0.0/16, 10.10.0.0/16, 10.20.0.0/16
 PersistentKeepalive = 25
 ```
