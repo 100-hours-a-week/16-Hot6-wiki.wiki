@@ -76,6 +76,13 @@
 | 10.20.20.0/28 | prod Database Primary 환경 |
 | 10.20.20.16/28 | prod Database Secondary 환경 |
 
+### 인스턴스
+
+| 이름 | 목적 | 공개 여부 | 포트 |
+|------|------|------|------|
+| onthetop-compute-shared-public | Shared 영역(VPN, 점프서버 등) | Public | 22(SSH), 51820(VPN) |
+| onthetop-compute-dev-private-db | Dev 영역 MySQL | Private | 22(SSH), 3306(MySQL) |
+
 ### [Wireguard VPN](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-Shared-%EC%98%81%EC%97%AD-Wireguard-VPN)
 
 ## AWS 스펙 정리
