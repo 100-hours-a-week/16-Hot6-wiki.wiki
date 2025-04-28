@@ -75,3 +75,5 @@
 | 10.20.11.0/24 | prod Private 환경 2 |
 | 10.20.20.0/28 | prod Database Primary 환경 |
 | 10.20.20.16/28 | prod Database Secondary 환경 |
+
+## AWS 스펙 정리
