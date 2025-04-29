@@ -79,7 +79,7 @@
 ### 인스턴스
 
 | 환경 | 이름 | 목적 | 공개 여부 | 포트 |
-|------|------|------|------|------|
+|------|------|------|--------|------|
 | shared | onthetop-compute-shared-public | Shared 영역(VPN, 점프서버 등) | Public | 22(SSH), 51820(VPN) |
 | dev | onthetop-compute-dev-private-db | Dev 영역 MySQL | Private | 22(SSH), 3306(MySQL) |
 | dev | onthetop-compute-dev-public | Dev 영역 Public 서버 | Public | 22(SSH), 80(HTTP), 443(HTTPS) |
