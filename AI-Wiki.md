@@ -26,7 +26,7 @@
 <br />
 
 ## RestAPI
-[RestAPI](https://docs.google.com/spreadsheets/d/1MIolfJLIqsTWXZxjhpRE-FvihMt-uVgTORCnmG0CvYc/edit?gid=1878554884#gid=1878554884)
+[RestAPI](https://docs.google.com/spreadsheets/d/1MIolfJLIqsTWXZxjhpRE-FvihMt-uVgTORCnmG0CvYc/edit?usp=sharing)
 
 <br />
 
