@@ -14,11 +14,11 @@ Kubeadm은 쿠버네티스 클러스터를 직접 구성하고 운영할 수 있
 > - [Kubeadm 클러스터 구조 다이어그램](#kubeadm-클러스터-구조-다이어그램)
 > - [오케스트레이션 설계 설명](#오케스트레이션-설계-설명)
 > - [기술 구성 명세](#기술-구성-명세)
+> - [비용 산정](#비용-산정)
 
 <br>
 
 ## Kubeadm 도입 결정 및 범위
-
 
 ![alt text](image-21.png)
 
@@ -454,3 +454,62 @@ data:
 | 로깅 | 기본 stdout (추후 EFK 스택 고려 가능) |
 | 모니터링 | Prometheus + Grafana (Helm으로 배포 가능) |
 | 도메인 연결 | LoadBalancer IP → Cloud DNS A 레코드 등록 (예: `api.mysite.com`) |
+
+## 비용 산정
+
+### 기준 가정
+
+- 리전: **ap-northeast-2 (서울)**
+- EC2 인스턴스 요금:
+  - `t3.medium`: 약 $0.0416/시간
+  - `t3.large`: 약 $0.0832/시간
+  - `t3.small`: 약 $0.0208/시간
+- 월 사용 시간: **720시간**
+- EBS SSD 스토리지: 약 $0.114/GB/월 (gp3 기준)
+- ALB: 약 $18~30/월
+- Master 노드 포함 전체 수동 구성 (kubeadm)
+- Prometheus, Loki, Alertmanager, ArgoCD는 EC2 내부에 공존
+- GCP AI 서버는 동일하게 외부에 존재
+
+### 개발 환경 (Dev)
+
+| 구성 요소             | 인스턴스 타입 | 개수 | 예상 비용 (USD) | 설명                           |
+|----------------------|----------------|------|------------------|--------------------------------|
+| Master Node           | t3.medium      | 1    | ~$30             | kubeadm 기반 Control Plane     |
+| Worker Node           | t3.medium      | 1    | ~$30             | dev 전용 백엔드/Redis 실행용   |
+| 모니터링/ArgoCD 노드   | t3.small       | 1    | ~$15             | ArgoCD + Prometheus 공존       |
+| EBS 스토리지          | 30GB           | 2    | ~$7              | 로그/메트릭 저장               |
+| VPN 서버              | t3.small       | 1    | ~$15             | WireGuard                      |
+| **합계**             | -              | -    | **$90~100/월**  |                                |
+
+### 운영 환경 (Prod)
+
+| 구성 요소             | 인스턴스 타입 | 개수 | 예상 비용 (USD) | 설명                             |
+|----------------------|----------------|------|------------------|----------------------------------|
+| Master Node           | t3.medium      | 1    | ~$30             | 수동 관리, etcd 포함              |
+| Worker Node           | t3.large       | 3    | ~$180            | Redis/Kafka/Backend 실행         |
+| ArgoCD & 모니터링 노드 | t3.medium      | 1    | ~$30             | Prometheus, Grafana, Loki 포함   |
+| EBS 스토리지          | 100GB          | 3    | ~$34             | 메트릭, 캐시, 로그용 디스크       |
+| ALB (Ingress)         | -              | 1    | ~$25             | ACM 연동 포함                    |
+| GCP AI 서버            | e2-medium      | 3    | ~$93             | 외부 ComputeEngine               |
+| VPN 서버              | t3.small       | 1    | ~$15             | WireGuard                        |
+| **합계**             | -              | -    | **$400~430/월** |                                |
+
+### 요약 비교
+
+| 항목             | Dev 환경         | Prod 환경          |
+|------------------|------------------|---------------------|
+| Control Plane     | EC2 (kubeadm)     | EC2 (kubeadm)        |
+| 운영 방식         | 완전 수동         | 완전 수동            |
+| 월 예상 비용      | $90~100          | $400~430            |
+| 배포 도구         | ArgoCD (수동 감시) | Argo Rollouts + Alertmanager |
+| 구성 복잡도       | 단일 노드          | Master + 3 Workers + Infra |
+| 장애 복구 비용     | 운영자 수동 대응    | 운영자 수동 대응       |
+
+### 참고사항
+
+- kubeadm 기반 구성은 Control Plane 자체가 EC2에서 직접 운영되므로 장애 발생 시 수동 복구 필요
+- etcd 장애 시에는 운영자 수작업으로 snapshot 복원이 필요함
+- 비용은 EKS와 유사하지만, 관리 부담 및 복구 복잡도가 크기 때문에 **운영 리스크**가 존재함
+- Prometheus, Loki, ArgoCD 등도 클러스터 내부가 아닌 독립 노드에 위치하여 유지보수 필요
+
