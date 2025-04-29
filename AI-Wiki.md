@@ -46,7 +46,7 @@
 <br/>
 단계 7: [서비스 인프라 확장성과 모니터링 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/서비스-인프라-확장-&-모니터링-설계)
 <br/>
-단계 8: [최종 통합 설계 및 회고]()
+단계 8: [최종 통합 설계 및 회고](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_최종-통합-설계-및-회고)
 
 ## PL 미팅 회의록
 [PL 미팅 회의록](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-PL-미팅-회의록)
