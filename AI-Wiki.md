@@ -21,6 +21,7 @@
 | 04/21 | [CNN 모델 성능 점검](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_CNN-모델-성능-점검) |
 | 04/22 | [DALL-E3관련 SDXL LoRA 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/DALL%E2%80%90E3관련-SDXL-LoRA-테스트) |
 | 04/27 | [AI_LoRA 예비 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_Image_generated_test) |
+| 04/29 | [LoRA 3종 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_LoRA_3종-test) |
 
 
 <br />
