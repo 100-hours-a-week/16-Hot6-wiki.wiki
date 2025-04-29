@@ -17,6 +17,8 @@
 > - [3. 설계 설명 및 타당성 보고서](#3-설계-설명-및-타당성-보고서)
 > - [4. Kubernetes 리소스 명세서](#4-kubernetes-리소스-명세서)
 > - [5. 아키텍처 구성 요약](#5-아키텍처-구성-요약)
+> - [6. 애플리케이션 구조](#6-애플리케이션-구조)
+> - [7. CI/CD 및 배포 흐름도](#7-cicd-및-배포-흐름도)
 
 <br>
 
@@ -220,4 +222,136 @@ spec:
 - **이미지 업로드**:
   - `/assets/temp/uuid...` → CNN 검증 후 `/assets/images/uuid...` 이동
 - **보안**: WireGuard VPN 기반 내부 통신
+
+## 6. 애플리케이션 구조 (Namespace 별 구성)
+
+서비스 복잡도가 증가함에 따라 네임스페이스 단위로 애플리케이션을 구성하였습니다. 이를 통해 **운영환경 분리(dev/prod)**, **자원 관리**, **RBAC 제어**, **모니터링 라벨링** 등을 명확히 할 수 있습니다.
+
+### 네임스페이스 구성
+
+| 네임스페이스 | 역할 |
+|--------------|------|
+| `dev`        | 개발 및 테스트용 환경. CI/CD 자동화 배포의 기본 대상 |
+| `prod`       | 운영 환경. 안정성, 알림, 롤백 전략이 강화된 환경 |
+| `monitoring` | Prometheus, Grafana, Loki, Alertmanager 배포 |
+| `argo`       | ArgoCD 및 Rollouts 운영 |
+| `shared`     | 공용 인프라(VPN, 외부 서비스 연동 등) 구성 시 사용 가능 |
+
+### 앱 배포 구조 예시
+
+```yaml
+dev/
+├── ai-server/
+│   ├── deployment.yaml
+│   ├── service.yaml
+│   └── hpa.yaml
+├── fe-proxy/
+│   ├── deployment.yaml
+│   └── service.yaml
+
+prod/
+├── ai-server/
+│   ├── deployment.yaml
+│   ├── rollout.yaml
+│   └── hpa.yaml
+├── fe-proxy/
+│   ├── deployment.yaml
+│   └── service.yaml
+```
+
+> 운영 환경에는 `Deployment` 대신 `Rollout`을 사용하고, Argo Rollouts CRD를 기반으로 Canary/Blue-Green을 수행합니다.
+
+## 7. CI/CD 및 배포 흐름도
+
+서비스는 **GitHub Actions 기반 CI**와 **ArgoCD 기반 CD** 구조를 따릅니다.  
+또한 운영환경(prod)은 Blue-Green 방식의 무중단 배포를 지원합니다.
+
+### 전체 배포 흐름
+
+#### Dev 환경 배포 흐름
+```mermaid
+graph TD
+    A[개발자가 Pull Request 생성] --> B[CI 실행: GitHub Actions]
+    B --> C[테스트, Lint, Build Docker Image]
+    C --> D[DockerHub에 이미지 Push]
+    D --> E[GitOps 배포 파일 갱신]
+    E --> F[ArgoCD 감지 → 배포 시작]
+    F --> G[dev 네임스페이스에 자동 배포]
+```
+
+#### 운영 환경 배포 흐름
+```mermaid
+graph TD
+    H[main 브랜치 병합] --> I[Argo Rollouts Blue-Green 시작]
+    I --> J[신규 버전 배포 완료]
+    J --> K[Prometheus 기반 분석 + 테스트 요청]
+    K --> L{성공 여부}
+    L -- 성공 --> M[트래픽 100% → Green, 기존 Blue 제거]
+    L -- 실패 --> N[트래픽 유지 → 기존 Blue 지속 운영]
+```
+
+### CI 예시 스크립트 (FastAPI)
+
+```yaml
+name: AI CI
+
+on:
+  push:
+    branches: [main, dev]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - run: pip install -r requirements.txt
+      - run: |
+          docker build -t ghcr.io/myorg/ai-server:${{ github.sha }} .
+          docker push ghcr.io/myorg/ai-server:${{ github.sha }}
+```
+
+### CD 예시 디렉터리 (GitOps 구조)
+
+```text
+k8s/
+├── dev/
+│   └── ai-server/
+│       └── deployment.yaml
+├── prod/
+│   └── ai-server/
+│       └── rollout.yaml
+```
+
+### Argo Rollouts 예시
+
+```yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: ai-server
+spec:
+  replicas: 2
+  strategy:
+    canary:
+      steps:
+        - setWeight: 30
+        - pause: { duration: 60s }
+        - setWeight: 100
+  selector:
+    matchLabels:
+      app: ai-server
+  template:
+    metadata:
+      labels:
+        app: ai-server
+    spec:
+      containers:
+        - name: ai-server
+          image: ghcr.io/myorg/ai-server:1.2.0
+```
+
+> 실패 시 자동으로 이전 버전으로 복원되고, Discord Webhook으로 결과 알림이 전송됩니다.
 
