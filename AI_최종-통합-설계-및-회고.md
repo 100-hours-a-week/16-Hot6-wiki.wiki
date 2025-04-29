@@ -17,7 +17,9 @@
 <br/>
 
 ## Image to Text 단계
-
+- Base Model : Blip-image-captioning-base [Link](https://huggingface.co/Salesforce/blip-image-captioning-base)
+- 이미지에서 캡션을 꺼내서 프롬프트를 만들어주는 방식
+- VRAM -> 1.2GB 사용
 <br/>
 
 ## Text to Image 단계
@@ -52,6 +54,21 @@
 |VRAM|약 8.72GB|약 8.72GB|약 8.72GB|약 8.72GB|약 8.72GB|약 8.72GB|약 8.72GB|
 <br/>
 
+## Test 3
+- text = "On the Desk" -> on the desk is a laptop and a monitor
+- output = a desk with a laptop and a monitor
+- prompts = [
+    "This is a photo of",<br/> 
+    "Q: What objects are on the desk? A:",<br/> 
+    "desk_setup:"
+]
+- [This is a photo of] → this is a photo of a desk full of computers
+<br/> [Q: What objects are on the desk? A:] → q : what objects are on the desk? a : laptop, a keyboard, and a monitor
+<br/> [desk_setup:] → desk _ setup : _ with a laptop, monitor, keyboard, mouse, and mouse
+- 중요도가 높은 키워드일수록 여러번 나옴
+<br/>
+
+
 ### LoRA Settings
 - dalle_only: Dalle(1.0)
 - ott_only: ott(1.0)
@@ -81,3 +98,4 @@
 
 # 결론
 - 서비스 특화 LoRA인 OTT LoRA와 3D Office LoRA를 사용하는 것이 해당 서비스에 알맞은 것으로 판단된다. 해당 LoRA를 기반으로 좀 더 Fine tuning하거나 가중치를 바꿔가며 적절히 섞어 사용하는 것이 합리적으로 보인다.
+- Img2txt 관련 기법이 여러가지가 있는데, 추후에 벡터 DB 사용 여부에 대해서 생각해볼 필요가 있을 것으로 예상된다.
