@@ -24,6 +24,8 @@
 
 ## 1. Kubernetes 도입 필요성 결정
 
+[왜 Kubernetes를 사용하나요?](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C#%EC%99%9C-kubernetes%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EB%82%98%EC%9A%94)
+
 ### 현재 서비스 구조 요약
 
 저희의 서비스는 다음과 같은 구조를 기반으로 운영되고 있습니다:
