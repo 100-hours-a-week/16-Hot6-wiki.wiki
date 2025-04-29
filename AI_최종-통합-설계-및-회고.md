@@ -1,4 +1,8 @@
 # 최종 서비스 아키텍처 다이어그램
+## 전체 아키텍처
+![image](https://github.com/user-attachments/assets/e06040a8-878b-4156-a48a-7c7fd8c34346)
+## AI 아키텍처
+![image](https://github.com/user-attachments/assets/3b501e22-f05c-4ad9-806f-5598d79da9e9)
 
 # 단계별 설계 적용 결과 요약표
 ## Classify 단계
