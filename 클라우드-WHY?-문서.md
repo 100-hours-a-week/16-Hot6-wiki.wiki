@@ -42,6 +42,7 @@
 >   - [왜 dev 클러스터 인프라 관점 아키텍처를 저렇게 구성했나요?](#왜-prod-클러스터-인프라-관점-아키텍처를-저렇게-구성했나요)
 >   - [왜 prod 클러스터 인프라 관점 아키텍처를 저렇게 구성했나요?](#왜-dev-클러스터-인프라-관점-아키텍처를-저렇게-구성했나요)
 > - [Kubernetes](#kubernetes)
+>   - [왜 Kubernetes를 사용하나요?](#왜-kubernetes를-사용하나요)
 
 <br>
 
@@ -1396,4 +1397,41 @@ HA 클러스터에서 필수 요소입니다.
 
 ## Kubernetes
 
+### 왜 Kubernetes를 사용하나요?
 
+기존에는 kubeadm 기반의 단일 클러스터 환경에서 서비스를 운영했지만, 다음과 같은 **유연성 및 안정성의 한계**가 명확히 드러났습니다:
+
+#### 1. 장애 복구에 지나치게 많은 수작업이 필요했습니다.
+- 예를 들어, 마스터 노드에서 `etcd`가 crash되었을 때:
+  - 클러스터 전체가 정지되며, 즉시 서비스 중단이 발생합니다.
+  - 운영자는 직접 snapshot 복원, CA 인증서 재배포, `kubeadm init` 재설정 등을 수행해야 했습니다.
+  - 복구 절차는 다음과 같이 복잡합니다:
+    ```bash
+    etcdctl snapshot restore /var/lib/etcd/snapshot.db \
+      --data-dir /var/lib/etcd-from-backup
+    ```
+- 이 과정은 **운영자의 숙련도에 의존적이며, 복원 시간도 예측 불가능**합니다.
+- 반면, **EKS는 Control Plane을 AWS가 관리하므로, 장애 감지 및 복구가 자동으로 이루어집니다.**
+  - 운영자는 워커 노드와 워크로드에만 집중하면 됩니다.
+
+#### 2. 트래픽 변화에 대응하기 어렵습니다.
+- 특정 시간대에 AI inference 트래픽이 급격히 몰리며, 서버 과부하 현상이 발생하였습니다.
+- kubeadm 기반 환경에서는 수동으로 Pod를 늘리거나 노드를 추가해야 하며,
+  **Cluster Autoscaler 및 HPA 구성도 직접 유지 관리**해야 합니다.
+- Kubernetes (특히 EKS)는 다음과 같은 기능을 통해 이를 자동화합니다:
+  - HPA (Horizontal Pod Autoscaler)
+  - Managed Node Group
+  - Cluster Autoscaler
+- 덕분에 **실시간으로 Pod와 Node가 자동 확장**되어, 트래픽 증가에도 서비스가 안정적으로 유지됩니다.
+
+#### 3. 운영환경이 복잡해졌습니다.
+- 저희 서비스는 더 이상 단일 서버 기반이 아닙니다:
+  - FastAPI 기반 AI 서버 (GCP)
+  - 프론트엔드 정적 자산 (AWS S3 + CloudFront)
+  - 이미지 업로드 스토리지
+- Kubernetes의 **네임스페이스, 서비스 디스커버리, ConfigMap/Secret 관리, RBAC** 등의 기능을 통해
+  **환경을 명확하게 분리하고, 배포/운영을 체계적으로 구성할 수 있게 되었습니다.**
+
+이러한 이유로, kubeadm 환경의 한계를 넘어서기 위해 Kubernetes(EKS)를 도입하게 되었습니다.
+
+[🔝 Top](#cloud-why-문서)
