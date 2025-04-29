@@ -327,7 +327,7 @@ kubeadm init \
 | 옵션 | 설명 |
 |------|------|
 | `--apiserver-advertise-address` | 마스터 노드의 내부 IP |
-| `--pod-network-cidr` | CNI 플러그인에 사용할 Pod IP 범위 (Flannel 기준) |
+| `--pod-network-cidr` | CNI 플러그인에 사용할 Pod IP 범위 |
 | `--service-cidr` | Kubernetes 서비스 클러스터 IP 범위 |
 | `--control-plane-endpoint` | HA용 외부 로드밸런서 주소 또는 VIP |
 | `--upload-certs` | 추가 마스터 노드에 인증서 공유 |
