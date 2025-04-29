@@ -90,3 +90,4 @@
 ## AWS 스펙 정리
 
 ### [AWS 권한 분배](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-aws-permission)
+### [AWS 호스팅 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%ED%98%B8%EC%8A%A4%ED%8C%85%20%EC%84%A4%EC%A0%95)
