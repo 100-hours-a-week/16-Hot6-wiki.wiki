@@ -78,10 +78,21 @@
 
 ### 인스턴스
 
-| 이름 | 목적 | 공개 여부 | 포트 |
-|------|------|------|------|
-| onthetop-compute-shared-public | Shared 영역(VPN, 점프서버 등) | Public | 22(SSH), 51820(VPN) |
-| onthetop-compute-dev-private-db | Dev 영역 MySQL | Private | 22(SSH), 3306(MySQL) |
+| 환경 | 이름 | 목적 | 공개 여부 | 포트 |
+|------|------|------|------|------|
+| shared | onthetop-compute-shared-public | Shared 영역(VPN, 점프서버 등) | Public | 22(SSH), 51820(VPN) |
+| dev | onthetop-compute-dev-private-db | Dev 영역 MySQL | Private | 22(SSH), 3306(MySQL) |
+| dev | onthetop-compute-dev-public | Dev 영역 Public 서버 | Public | 22(SSH), 80(HTTP), 443(HTTPS) |
+
+### NAT
+
+* Cloud NAT
+  * Private 서버가 바깥과 통신할 수 있도록 선언
+  * TLS 연결 시간을 기본값(20분, 1200초)에서 35분(2100초)로 상향. HikariCP의 Connection Lifecycle에 맞추어서 선제적 변경
+
+* Cloud Router
+  * Cloud NAT가 기본적으로 사용할 라우터
+  * 선언만 된 기본 상태로 생성됨
 
 ### [Wireguard VPN](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-Shared-%EC%98%81%EC%97%AD-Wireguard-VPN)
 
