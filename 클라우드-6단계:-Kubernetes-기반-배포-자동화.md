@@ -397,7 +397,7 @@ spec:
 | GCP AI 서버            | e2-medium      | 3    | ~$93             | Compute Engine, 외부 서비스로 구성 |
 | EBS 스토리지          | 100GB          | 3    | ~$34             | 고가용성 위한 분산 디스크 구성    |
 | ALB (Ingress)         | -              | 1    | ~$25             | ALB + ACM 인증서 포함             |
-| S3 + CloudFront       | -              | -    | ~$5~15           | 정적 파일 호스팅 + 캐시          |
+| S3 + CloudFront       | -              | -    | $5~15           | 정적 파일 호스팅 + 캐시          |
 | Discord Webhook       | -              | -    | **무료**         | 알림 전송                         |
 | **합계**             | -              | -    | **$470\~500/월** |                                 |
 
