@@ -57,11 +57,7 @@ fastapi_project/                   # 프로젝트 루트
 │       └── test_api_v1.py         # /api/v1 end-to-end 테스트
 ├── .env                           # 환경 변수 파일
 ├── requirements.txt               # Python 패키지 의존성 목록
-├── README.md                      # 프로젝트 개요 및 실행 가이드
-└── alembic/                       # DB 마이그레이션 스크립트
-    ├── env.py
-    ├── script.py.mako
-    └── versions/                  # 버전별 migration 파일
+└── README.md                      # 프로젝트 개요 및 실행 가이드
 ```
 
 
