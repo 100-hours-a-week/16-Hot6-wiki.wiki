@@ -1,4 +1,5 @@
 # Source Code
+- Classify Model Download([desk_classify.h5](https://drive.google.com/file/d/1l65DbR2-lndBYk0A1NDKzqsGo1L7SFol/view?usp=sharing))
 
 ## desk_classify.py
 
@@ -24,6 +25,7 @@ class Desk_classifier:
         prob = self.model.predict(x)[0][0]
         return bool(prob >= self.threshold)
 ```
+<br/>
 
 ## main.py
 
@@ -65,6 +67,9 @@ async def classify_image_url(request: ImageRequest):
         if os.path.exists(temp_path):
             os.remove(temp_path)
 ```
+<br/>
+<br/>
+<br/>
 
 # Test
 - Test Image<br/>
@@ -75,11 +80,13 @@ async def classify_image_url(request: ImageRequest):
 
 ## Post
 curl -X POST http://127.0.0.1:8000/classify -H "Content-Type: application/json" -d '{"image_url":"https://onthe-top-s3-example.s3.amazonaws.com/ac938676-0388-436a-9561-21d8ab4c0dcf.jpeg"}'
+<br/>
 
 ## Result
 
 ### return
 {"is_desk":false}
+<br/>
 
 ### Console
 
@@ -88,7 +95,9 @@ INFO:     Waiting for application startup.<br/>
 INFO:     Application startup complete.<br/>
 1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 148ms/step<br/>
 INFO:     127.0.0.1:50454 - "POST /classify HTTP/1.1" 200 OK<br/>
-
+<br/>
+<br/>
+<br/>
 
 # Trouble Shooting
 
