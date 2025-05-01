@@ -100,4 +100,4 @@ INFO:     127.0.0.1:50454 - "POST /classify HTTP/1.1" 200 OK<br/>
 ## Type Error
 - 기존 return 방식이 `numpy.bool_`으로 Type Error 발생
 
-- Fix: main.py `return prob >= self.threshold` → `return bool(prob >= self.threshold)` 수정
+- Fix: desk_classify.py `return prob >= self.threshold` → `return bool(prob >= self.threshold)` 수정
