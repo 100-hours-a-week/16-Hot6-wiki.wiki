@@ -23,6 +23,7 @@
 | 04/27 | [AI_LoRA 예비 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_Image_generated_test) |
 | 04/29 | [LoRA 3종 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_LoRA_3종-test) |
 | 05/01 | [CNN Local 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_CNN-Local-test) |
+| 05/02 | [SAM 2.1 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SAM_test) |
 
 
 <br />
