@@ -8,10 +8,10 @@
 ![alt text](image-30.png)
 ### 3. 로그인
 - url = 메일에 적힌 url(https://d-9b676090a7.awsapps.com/start/)
-- 사용자 이름 = 메일의 직무
+- 사용자 이름 = 위 메일의 직무 이름
 ![alt text](image-31.png)
 ### 4. MFA 디바이스 등록
-- 편한걸로....
+- 편한걸로 하시면 됩니다. (언제든지 나중에 바꾸거나 추가 할 수 있습니다.)
 ![alt text](image-32.png)
 ### 5. 접속...!
 ![alt text](image-33.png)
