@@ -5,7 +5,6 @@
 ![alt text](image-29.png)
 - 초대 버튼 클릭
 ### 2. 암호 설정.
-![alt text](image-30.png)
 ### 3. 로그인
 - url = 메일에 적힌 url(https://d-9b676090a7.awsapps.com/start/)
 - 사용자 이름 = 위 메일의 직무 이름
