@@ -1,7 +1,7 @@
 상위 문서로 이동 : [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
 
 # img2txt + GPT 4o + SDXL 파인튜닝 버전
-
+- colab에서 진행 L4 고용량 RAM 사용하였는데 T4도 가능해보임
 ## img2txt + GPT 4o
 ```python
 # 2. 라이브러리 임포트
