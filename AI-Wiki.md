@@ -25,7 +25,7 @@
 | 05/01 | [CNN Local 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_CNN-Local-test) |
 | 05/02 | [SAM 2.1 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SAM_test) |
 | 05/03 | [img2txt-GPT-4o-SDXL 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/img2txt---GPT-4o---SDXL-파인튜닝-버전) |
-
+| 05/06 | [프롬프트 엔지니어링 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/프롬프트-엔지니어링-테스트)
 
 <br />
 
