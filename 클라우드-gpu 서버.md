@@ -1,4 +1,4 @@
-## **dev, prod 각 환경에 GPU Subnet 추가**
+![alt text](image-45.png)
 
 ### VPC Peering이란?
 
@@ -23,10 +23,10 @@
 
 ### 주의할점
 
-* **VPC 간 CIDR 대역이 겹치면 피어링 불가**
-* **양방향 설정 필요**: A → B, B → A 각각 설정해야 완전한 연결
-* **VPC Peering은 리전과 상관없이 가능하지만**, cross-region 통신은 트래픽 요금 더 큼
-* **Cloud NAT, 로드밸런서 등 일부 기능은 공유 불가**
+* **VPC 간 CIDR 대역이 겹치면 피어링 불가...!**  -> 10.50.0.0/16로 설정 한 이유입니다.
+* **양방향 설정 필요**: A → B, B → A 각각 설정해야 완전히 연결잉 됩니다.
+* **VPC Peering은 리전과 상관없이 가능하지만**, cross-region 통신은 트래픽 요금 더 부과 되기 때문에 둘다 서울 리전으로 했습니다.
+* **Cloud NAT** 으로 향후 통신
 
 ---
 
@@ -38,7 +38,7 @@ CIDR: 10.10.0.0/16                   CIDR: 10.50.0.0/16
 
     ↔ VPC Peering (Private IP 통신 가능)
 
-예: 10.10.10.5 → 10.50.0.10 (SSH, API, DB 등 내부 통신)
+예: 10.10.10.5 → 10.50.0.10 (SSH, API, DB 등 내부 통신)이 가능합니다.
 ```
 
 
@@ -57,6 +57,6 @@ CIDR: 10.10.0.0/16                   CIDR: 10.50.0.0/16
 | Prod       | Private 2         | `10.20.11.0/24`  | BE           |
 | Prod       | DB Primary        | `10.20.20.0/28`  | Main DB      |
 | Prod       | DB Secondary      | `10.20.20.16/28` | Replica DB   |
-| **Prod/Dev**   | **GPU Secondary** | `10.50.0.0/28` | GPU       |
+| **Dev**   | **GPU Secondary** | `10.50.0.0/28` | GPU       |
 
 ---
