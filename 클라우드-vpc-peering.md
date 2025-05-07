@@ -57,6 +57,7 @@ CIDR: 10.10.0.0/16                   CIDR: 10.50.0.0/16
 | Prod       | Private 2         | `10.20.11.0/24`  | BE           |
 | Prod       | DB Primary        | `10.20.20.0/28`  | Main DB      |
 | Prod       | DB Secondary      | `10.20.20.16/28` | Replica DB   |
-| **Dev**   | **GPU Secondary** | `10.50.0.0/28` | GPU       |
+| **Dev**   | **GPU Dev server** | `10.50.0.0/28` | GPU Dev      |
+| **Prod**   | **GPU Prod server** | `10.50.0.0/28` | GPU Prod     |
 
 ---
