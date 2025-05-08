@@ -1,4 +1,4 @@
-# MySQL Exporter 운영 및 트러블슈팅 기록 (Ansible + systemd 기반)
+# Ansible 기반 MySQL Exporter 설정 및 배포 트러블슈팅
 
 ## 개요
 
