@@ -14,6 +14,7 @@
 > - [단계 별 설계 문서](#단계-별-설계-문서)
 
 
+---
 
 <br />
 
@@ -24,10 +25,19 @@
 클라우드 프로젝트는 매 순간순간이 선택의 연속이었습니다. 그 선택 속에서 질문하고, 시도하고, 경험했던 사항들을 토대로 우리가 왜 이것을 선택했는가를 정리한 문서입니다.  
 [클라우드 WHY? 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C)
 
+---
+
 ## 트러블슈팅 위키
 
 * [Ansible 기반 MySQL Exporter 설정 및 배포 트러블슈팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-MySQL-Exporter-Ansible-%EC%84%A4%EC%B9%98-%EA%B3%BC%EC%A0%95-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)
 * [임시 prod환경 구축](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EC%9E%84%EC%8B%9C-prod%ED%99%98%EA%B2%BD-%EA%B5%AC%EC%B6%95)
+
+---
+
+## 스프린트 별 문서화 기록
+[spint3](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint3)
+
+---
 
 ## 버전 별 아키텍처
 
@@ -84,6 +94,7 @@
 | 10.20.11.0/24 | prod Private 환경 2 |
 | 10.20.20.0/28 | prod Database Primary 환경 |
 | 10.20.20.16/28 | prod Database Secondary 환경 |
+| 10.50.0.0/28 |  dev ai 서버 환경 |
 
 ### 인스턴스
 
@@ -106,6 +117,9 @@
 ### [Wireguard VPN](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-Shared-%EC%98%81%EC%97%AD-Wireguard-VPN)
 
 ### [MySQL 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-MySQL-%EC%84%B8%ED%8C%85)
+
+
+---
 
 ## AWS 스펙 정리
 
