@@ -5,14 +5,18 @@
 ---
 
 # 빌드 CI 도입
-### [FE 빌드 CI 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-FE-빌드-CI-스크립트-작성)
-### [BE 빌드 CI 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-BE-빌드-CI-스크립트-작성)
-### [AI 빌드 CI 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-AI-빌드-CI-스크립트-작성)
-### [AWS S3 연동](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-BE-S3-연동)
-### [gcp gpu 서버 네트워크 설정	](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-vpc-peering)
+### [Dev FE 빌드 CI 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-FE-빌드-CI-스크립트-작성)
+### [Dev BE 빌드 CI 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-BE-빌드-CI-스크립트-작성)
+### [Dev AI 빌드 CI 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-AI-빌드-CI-스크립트-작성)
+### [Dev AWS S3 연동](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-BE-S3-연동)
+### [Dev gcp gpu 서버 네트워크 설정	](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-vpc-peering)
 
 
 ### [Prod/Dev 반영 VPC 및 네트워크 생성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Dev반영-VPC-및-네트워크생성)
 
 
 # CD 도입
+### [Dev BE CD 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-Dev-BE-CD-스크립트-작성)
+### [Dev FE CD 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-Dev-FE-CD-스크립트-작성)
+### [Dev AI CD 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-Dev-AI-CD-스크립트-작성.md)
+### [DB 마이그레이션 방법 구축](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-DB-마이그레이션-방법-구축)
