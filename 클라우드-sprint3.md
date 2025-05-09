@@ -1,5 +1,5 @@
 # 클라우드 계정 및 프로젝트 환경 설정.
-### [AWS 계정 생성 및 환경 세팅	](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AWS-계정-생성-및-환경-세팅)
+### [AWS 계정 생성 및 환경 세팅	](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드‐AWS-계정-생성-및-환경-세팅)
 ### [GCP 계정 생성 및 환경 세팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/GCP-계정-생성-및-환경-세팅)
 
 ---
