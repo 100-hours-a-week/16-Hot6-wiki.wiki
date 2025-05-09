@@ -170,8 +170,6 @@ pgrep -f backend
 
 ---
 
-필요하다면 이 문서를 Notion, Confluence 등 문서화 도구에 붙여 넣어 관리할 수 있도록 정리해드릴 수 있어요.
-필요하신가요?
-
+빌드 성공....!
 
 ![alt text](image-50.png)
