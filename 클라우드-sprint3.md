@@ -1,2 +1,15 @@
+# 클라우드 계정 및 프로젝트 환경 설정.
+### [AWS 계정 생성 및 환경 세팅	](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AWS-계정-생성-및-환경-세팅)
+### [GCP 계정 생성 및 환경 세팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/GCP-계정-생성-및-환경-세팅)
+
+---
+
+# 빌드 CI 도입
+### [FE 빌드 CI 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/FE-빌드-CI-스크립트-작성)
+### [BE 빌드 CI 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/BE-빌드-CI-스크립트-작성)
+### [AI 빌드 CI 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-빌드-CI-스크립트-작성)
+### [BE AWS 연동](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/BE-AWS-연동)
+### [gcp gpu 서버 네트워크 설정	](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-vpc-peering)
+
 
 ### [Prod/Dev 반영 VPC 및 네트워크 생성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Dev반영-VPC-및-네트워크생성)
