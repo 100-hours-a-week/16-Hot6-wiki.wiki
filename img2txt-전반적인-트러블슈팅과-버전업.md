@@ -28,9 +28,9 @@ Recommended Items: - Wireless mechanical keyboard - Adjustable LED desk lamp - M
 
 VRAM : 9818MiB
 
-
+---
 ## 프롬프트 엔지니어링
-
+### 변경 전
 ```python
 messages = [
 
@@ -72,8 +72,8 @@ messages = [
 | 🔍 검색 최적화 지시 없음  | `"minimalist keyboard set with tactile feel"`처럼 너무 구체적 |
 | ❌ 포맷 무시 가능성      | 출력 양식이 불안정하게 생성됨                                       |
 
-
-
+---
+### 변경 후
 ```python
 messages = [
 
@@ -145,6 +145,7 @@ messages = [
 
 ]
 ```
+
 #### 오늘 수정한 주요 내용
 |항목|수정 결과|설명|
 |---|---|---|
@@ -154,7 +155,7 @@ messages = [
 |✅ **User Prompt 개선**|`"Please follow all instructions strictly."`|시스템 프롬프트를 무시하지 않도록 명령어 강조|
 |🔼 `max_tokens` 증가|70 → 300|프롬프트 + 아이템 5개를 출력하려면 충분한 토큰 필요
 
-
+---
 ## 결과
 Blip - base 모델과 Bilp2 - opt -2.7b 모델을 비교해보니 결과는 비슷했다.
 VRAM의 차이는 약 4.5배정도 차이가 나니 base 모델로 바꾸는게 좋겠다.
@@ -162,12 +163,13 @@ VRAM의 차이는 약 4.5배정도 차이가 나니 base 모델로 바꾸는게 
 생성된 상품 리스트 = ['desk lamp', 'cable organizer', 'ergonomic chair', 'mouse pad', 'desk plant']
 SDXL : ott_3d lora 사용
 
-
+---
 ## 회고
 추가적으로 추후에 위치 정보를 기반으로 하는 모델을 중간에 포함시켜서 넘겨줘도 괜찮을 것 같다.
+
 예 : 
-	Caption: "a laptop and a monitor on a desk"
-	Objects Detected:
-	- laptop: center
-	- monitor: right
-	- mug: left front corner
+ Caption: "a laptop and a monitor on a desk"
+ Objects Detected:
+  - laptop: center
+  - monitor: right
+  - mug: left front corner
