@@ -6,7 +6,7 @@
 
 ## 🔧 Workflow: `Backend CI & Dev CD`
 
-### 📌 트리거
+### 트리거
 
 ```yaml
 on:
@@ -17,7 +17,7 @@ on:
 
 ---
 
-## 🏗️ Job 1: Build Backend
+## Job 1: Build Backend
 
 ```yaml
 jobs:
@@ -67,7 +67,7 @@ jobs:
 
 ---
 
-## 🚀 Job 2: Deploy to Dev Server (via SSH)
+## Job 2: Deploy to Dev Server (via SSH)
 
 ```yaml
   deploy:
@@ -80,7 +80,7 @@ jobs:
       SECRET_LABELS: ${{ github.ref_name == 'main' && 'backend_shared backend_prod' || 'backend_shared backend_dev' }}
 ```
 
-### 🔐 비밀 설정 및 배포
+### 비밀 설정 및 배포
 
 1. **JAR 다운로드 및 이름 변경**
 
@@ -188,7 +188,7 @@ jobs:
 
 ---
 
-## ✅ 요약
+## 요약
 
 * **브랜치**: `prod-temp` 푸시 시 실행
 * **빌드**: JDK 21 환경에서 Gradle 빌드

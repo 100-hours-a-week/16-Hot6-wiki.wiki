@@ -36,7 +36,7 @@
 ---
 
 ## 스프린트 별 문서화 기록
-### [sprint3](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint3)
+## [sprint3](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint3)
 
 ---
 
