@@ -20,5 +20,6 @@
 ### [Dev FE CD 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-Dev-FE-CD-스크립트-작성)
 ### [Dev AI CD 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-Dev-AI-CD-스크립트-작성.md)
 ### [DB 마이그레이션 방법 구축](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-DB-마이그레이션-방법-구축)
+### [임시 prod환경 구축](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EC%9E%84%EC%8B%9C-prod%ED%99%98%EA%B2%BD-%EA%B5%AC%EC%B6%95)
 ### [Prod temp BE CD 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-Prod-temp-BE-CD-스크립트-작성)
 ### [Prod temp FE CD 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-Dev-FE-CD-스크립트-작성)
