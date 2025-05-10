@@ -31,7 +31,7 @@
 
 * [Ansible 기반 MySQL Exporter 설정 및 배포 트러블슈팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-MySQL-Exporter-Ansible-%EC%84%A4%EC%B9%98-%EA%B3%BC%EC%A0%95-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)
 
-* [SPA 환경에서 CloudFront 403 오류 해결 가이드](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-SPA-환경에서-CloudFront-403-오류-해결)
+* [SPA 환경에서 CloudFront 403 오류 해결](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-SPA-환경에서-CloudFront-403-오류-해결)
 
 ---
 
