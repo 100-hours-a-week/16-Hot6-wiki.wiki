@@ -96,7 +96,7 @@
 | 10.20.20.0/28 | prod Database Primary 환경 |
 | 10.20.20.16/28 | prod Database Secondary 환경 |
 | 10.50.0.0/28 |  dev ai 서버 환경 |
-| 10.60.0.0/28 |  dev ai 서버 환경 |
+| 10.60.0.0/28 |  prod ai 서버 환경 |
 
 ### 인스턴스
 
