@@ -6,7 +6,7 @@
 
 # 빅뱅배포
 
-### [GCP 네트워크 및 서브넷 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
+### [GCP 네트워크 및 서브넷 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-네트워크-및-서브넷-설정)
 ### [GCP 빅뱅 배포 서버 생성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
 ### [Nginx 및 SSL 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
 ### [MySQL 설치 및 세팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
