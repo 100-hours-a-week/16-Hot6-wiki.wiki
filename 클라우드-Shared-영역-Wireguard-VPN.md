@@ -55,11 +55,11 @@ DNS = 8.8.8.8
 [Peer]
 PublicKey = <디스코드에서 확인하세요>
 Endpoint = <디스코드에서 확인하세요>:51820
-AllowedIPs = 10.0.0.0/16, 10.10.0.0/16, 10.20.0.0/16, 10.50.0.0/16
+AllowedIPs = 10.0.0.0/16, 10.10.0.0/16, 10.20.0.0/16, 10.50.0.0/16, 10.60.0.0/16
 PersistentKeepalive = 25
 ```
 
-> 저희 전략 상 10.0.xxxx 은 shared, 10.10.xxxx는 dev, 10.20.xxxx는 prod 입니다.
+> 저희 전략 상 10.0.xxxx 은 shared, 10.10.xxxx는 dev, 10.20.xxxx는 prod, 10.50.xxxx는 GPU prod, 10.60.xxxx는 GPU dev 입니다.
 
 ### 4. guinness한테 client_publickey 내용을 보낸다 (서버에 등록해야함)
     
