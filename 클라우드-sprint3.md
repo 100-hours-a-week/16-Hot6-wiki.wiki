@@ -7,12 +7,12 @@
 # 빅뱅배포
 
 ### [GCP 네트워크 및 서브넷 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-네트워크-및-서브넷-설정)
-### [GCP 빅뱅 배포 서버 생성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
-### [Nginx 및 SSL 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
-### [MySQL 설치 및 세팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
-### [도메인 연결](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
-### [MVP 전 임시 통신 확인 용 스모크 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
-### [빅뱅 배포 및 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
+### [GCP 빅뱅 배포 서버 생성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-빅뱅-배포-서버-생성)
+### [Nginx 및 SSL 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-Nginx-및-SSL-설정)
+### [MySQL 설치 및 세팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-MySQL-설치-및-세팅)
+### [도메인 연결](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-도메인-연결)
+### [MVP 전 임시 통신 확인 용 스모크 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-MVP-전-임시-통신-확인-용-스모크-테스트)
+### [빅뱅 배포 및 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-빅뱅-배포-및-테스트)
 
 ---
 
