@@ -4,6 +4,18 @@
 
 ---
 
+# 빅뱅배포
+
+### [GCP 네트워크 및 서브넷 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
+### [GCP 빅뱅 배포 서버 생성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
+### [Nginx 및 SSL 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
+### [MySQL 설치 및 세팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
+### [도메인 연결](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
+### [MVP 전 임시 통신 확인 용 스모크 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
+### [빅뱅 배포 및 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-GCP-계정-생성-및-환경-세팅)
+
+---
+
 # 빌드 CI 도입
 ### [Dev FE 빌드 CI 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-FE-빌드-CI-스크립트-작성)
 ### [Dev BE 빌드 CI 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-BE-빌드-CI-스크립트-작성)
@@ -14,6 +26,7 @@
 
 ### [Prod/Dev 반영 VPC 및 네트워크 생성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Dev반영-VPC-및-네트워크생성)
 
+---
 
 # CD 도입
 ### [Dev BE CD 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-Dev-BE-CD-스크립트-작성)
@@ -23,3 +36,7 @@
 ### [임시 prod환경 구축](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EC%9E%84%EC%8B%9C-prod%ED%99%98%EA%B2%BD-%EA%B5%AC%EC%B6%95)
 ### [Prod temp BE CD 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-Prod-temp-BE-CD-스크립트-작성)
 ### [Prod temp FE CD 스크립트 작성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-Dev-FE-CD-스크립트-작성)
+
+---
+
+# Shared 및 공용 AWS 설정
