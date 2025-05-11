@@ -39,3 +39,10 @@
 ---
 
 # Shared 및 공용 AWS 설정
+### [AWS 도메인 네트워크 접근 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-AWS-도메인-네트워크-접근-설정)
+### [Shared 영역 및 인스턴스 생성](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-Shared-영역-및-인스턴스-생성)
+### [VPN 도입](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-VPN-도입)
+### [AWS S3 폴더 계층 전략 및 사용 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-AWS-S3-폴더-계층-전략-및-사용-설정)
+### [CD 아키텍처용 S3 구축](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-CD-아키텍처용-S3-구축)
+### [CD CloudFront 도입](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-CD-CloudFront-도입)
+### [모니터링 및 알람 도입](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-모니터링-및-알람-도입)
