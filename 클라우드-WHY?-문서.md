@@ -43,6 +43,11 @@
 >   - [왜 prod 클러스터 인프라 관점 아키텍처를 저렇게 구성했나요?](#왜-dev-클러스터-인프라-관점-아키텍처를-저렇게-구성했나요)
 > - [Kubernetes](#kubernetes)
 >   - [왜 Kubernetes를 사용하나요?](#왜-kubernetes를-사용하나요)
+> - [운영](#운영)
+>   - [왜 모니터링과 알람이 필요한가요?](#왜-모니터링과-알람이-필요한가요)
+>   - [왜 Prometheus와 Grafana를 사용하나요?](#왜-prometheus와-grafana를-사용하나요)
+>   - [왜 Ansile을 사용하나요?](#왜-ansible을-사용했나요)
+>   - [왜 Loki를 사용하나요?](#왜-loki를-사용하나요)
 
 <br>
 
@@ -1427,5 +1432,29 @@ HA 클러스터에서 필수 요소입니다.
   **환경을 명확하게 분리하고, 배포/운영을 체계적으로 구성할 수 있게 되었습니다.**
 
 이러한 이유로, kubeadm 환경의 한계를 넘어서기 위해 Kubernetes(EKS)를 도입하게 되었습니다.
+
+[🔝 Top](#cloud-why-문서)
+
+## 운영
+
+### 왜 모니터링과 알람이 필요한가요?
+
+[🔝 Top](#cloud-why-문서)
+
+---
+
+### 왜 Prometheus와 Grafana를 사용하나요?
+
+[🔝 Top](#cloud-why-문서)
+
+---
+
+### 왜 Ansile을 사용하나요?
+
+[🔝 Top](#cloud-why-문서)
+
+---
+
+### 왜 Loki를 사용하나요?
 
 [🔝 Top](#cloud-why-문서)
