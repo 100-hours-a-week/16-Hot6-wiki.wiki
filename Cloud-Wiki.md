@@ -10,10 +10,11 @@
 > - [클라우드 개요](#클라우드-개요)
 > - [클라우드 WHY? 문서](#클라우드-why-문서)
 > - [트러블슈팅 위키](#트러블슈팅-위키)
+> - [스프린트 별 문서화](#스프린트-별-문서화)
 > - [버전 별 아키텍처](#버전-별-아키텍처)
 > - [단계 별 설계 문서](#단계-별-설계-문서)
-
-
+> - [GCP 스펙 정리](#gcp-스펙-정리)
+> - [AWS 스펙 정리](#aws-스펙-정리)
 
 <br />
 
@@ -24,7 +25,7 @@
 클라우드 프로젝트는 매 순간순간이 선택의 연속이었습니다. 그 선택 속에서 질문하고, 시도하고, 경험했던 사항들을 토대로 우리가 왜 이것을 선택했는가를 정리한 문서입니다.  
 [클라우드 WHY? 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C)
 
-## 트러블슈팅
+## 트러블슈팅 위키
 
 * [Ansible 기반 MySQL Exporter 설정 및 배포 트러블슈팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-MySQL-Exporter-Ansible-%EC%84%A4%EC%B9%98-%EA%B3%BC%EC%A0%95-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)
 
@@ -32,9 +33,9 @@
 
 * [GitHub Actions 시크릿 유출 트러블슈팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-GitHub-Actions-%EC%8B%9C%ED%81%AC%EB%A6%BF-%EC%9C%A0%EC%B6%9C-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)
 
-## 스프린트 별 문서화 기록
-## [sprint3](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint3)
-## [sprint4](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint4)
+## 스프린트 별 문서화
+* [sprint3](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint3)
+* [sprint4](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint4)
 
 ## 버전 별 아키텍처
 
