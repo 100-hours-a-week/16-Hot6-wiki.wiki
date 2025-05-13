@@ -14,7 +14,6 @@
 > - [단계 별 설계 문서](#단계-별-설계-문서)
 
 
----
 
 <br />
 
@@ -25,8 +24,6 @@
 클라우드 프로젝트는 매 순간순간이 선택의 연속이었습니다. 그 선택 속에서 질문하고, 시도하고, 경험했던 사항들을 토대로 우리가 왜 이것을 선택했는가를 정리한 문서입니다.  
 [클라우드 WHY? 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C)
 
----
-
 ## 트러블슈팅
 
 * [Ansible 기반 MySQL Exporter 설정 및 배포 트러블슈팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-MySQL-Exporter-Ansible-%EC%84%A4%EC%B9%98-%EA%B3%BC%EC%A0%95-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)
@@ -35,13 +32,9 @@
 
 * [GitHub Actions 시크릿 유출 트러블슈팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-GitHub-Actions-%EC%8B%9C%ED%81%AC%EB%A6%BF-%EC%9C%A0%EC%B6%9C-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)
 
----
-
 ## 스프린트 별 문서화 기록
 ## [sprint3](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint3)
 ## [sprint4](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint4)
-
----
 
 ## 버전 별 아키텍처
 
@@ -58,9 +51,6 @@
 ### [5. Kubeadm 오케스트레이션](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-5%EB%8B%A8%EA%B3%84:-Kubeadm-%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98)
 
 ### [6. Kubernetes 기반 배포 자동화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-6%EB%8B%A8%EA%B3%84:-Kubernetes-%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94)
-
-
----
 
 ## GCP 스펙 정리
 
@@ -124,8 +114,6 @@
 ### [MySQL 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-MySQL-%EC%84%B8%ED%8C%85)
 
 ### [Nginx 기본 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EA%B8%B0%EB%B3%B8-Nginx-%EC%84%B8%ED%8C%85)
-
----
 
 ## AWS 스펙 정리
 
