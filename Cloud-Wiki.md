@@ -54,8 +54,8 @@
 ### [6. Kubernetes 기반 배포 자동화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-6%EB%8B%A8%EA%B3%84:-Kubernetes-%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94)
 
 
-## 단계 별 설계 문서
-### [1. Big Bang 방식 수작업 배포 설계]{www.google.com}
+## 단계 별 결과 문서
+### [1. Big Bang 방식 수작업 배포 설계](www.google.com)
 ---
 
 ## GCP 스펙 정리
