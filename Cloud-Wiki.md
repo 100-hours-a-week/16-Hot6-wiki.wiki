@@ -55,7 +55,7 @@
 
 
 ## 단계 별 결과 문서
-### [1. Big Bang 방식 수작업 배포 설계](www.google.com)
+### [1. Big Bang 방식 수작업 배포 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-빅뱅배포결과 .md)
 ---
 
 ## GCP 스펙 정리
