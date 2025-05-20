@@ -26,7 +26,6 @@
 ## 컨벤션 룰
 
 ### 1. 코드 스타일 가이드
-> 예시 <br>
 1. EditorConfig 설정
 
 설정 항목 | 값 | 설명
@@ -39,7 +38,6 @@ trim_trailing_whitespace | true |
 max_line_length | 120 | 
 
 ### 2. CheckStyle 설정
-> 예시 <br>
 
 항목 | 규칙
 -- | --
