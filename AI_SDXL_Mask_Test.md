@@ -10,7 +10,7 @@
 
 |Object Mask|Bounding Box|
 |--|--|
-|이미지 추가 예정|이미지 추가 예정|
+|![clean_mask](https://github.com/user-attachments/assets/154746cf-1d29-4766-953a-51bcef0d1eb0)|![inpainting_background_mask-8](https://github.com/user-attachments/assets/1f85804f-e47e-4f78-8358-384fae2c12a3)|
 
 <br/>
 
@@ -18,7 +18,7 @@
 
 |Object Mask|Bounding Box|
 |--|--|
-|이전 이미지|이후 이미지|
+|![inpainted_result-29_out](https://github.com/user-attachments/assets/371564bf-e058-44df-99d5-9a91ae5cb555)|![inpainted_result_out-10](https://github.com/user-attachments/assets/390a9253-3669-4ac9-97bd-6d0e4394257e)|
 
 <br/>
 
