@@ -1,7 +1,7 @@
 # On The Top(OTT)
 
 ### 프로젝트 기간: 2025.03.31 - 2025.08.01 <br>
-### [서비스 바로가기](your-link)
+### [서비스 바로가기](https://onthe-top.com/)
 
 <br>
 
