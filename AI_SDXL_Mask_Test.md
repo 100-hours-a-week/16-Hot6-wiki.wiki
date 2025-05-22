@@ -16,7 +16,7 @@
 
 ## Result
 
-|Before|After|
+|Object Mask|Bounding Box|
 |--|--|
 |이전 이미지|이후 이미지|
 
