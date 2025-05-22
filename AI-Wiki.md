@@ -30,7 +30,7 @@
 | 05/15 | [Grounded with SAM2](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_Grounded-with-SAM2) |
 | 05/19 | [SDXL inpainting with Grounded SAM2](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SDXL_inpainting_with_GroundedSAM2) | 
 | 05/21 | [SDXL SAM Issue](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SDXL-SAM) |
-| 05/22 | 
+| 05/22 | [Mask Test](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SDXL_Mask_Test) |
 
 <br />
 
