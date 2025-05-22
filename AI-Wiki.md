@@ -28,7 +28,9 @@
 | 05/06 | [프롬프트 엔지니어링 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/프롬프트-엔지니어링-테스트)
 | 05/11 | [img2txt-전반적인-트러블슈팅과-버전업](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/img2txt-전반적인-트러블슈팅과-버전업) |
 | 05/15 | [Grounded with SAM2](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_Grounded-with-SAM2) |
-| 05/19 | [SDXL inpainting with Grounded SAM2](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SDXL_inpainting_with_GroundedSAM2)
+| 05/19 | [SDXL inpainting with Grounded SAM2](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SDXL_inpainting_with_GroundedSAM2) | 
+| 05/21 | [SDXL SAM Issue](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SDXL-SAM) |
+| 05/22 | 
 
 <br />
 
