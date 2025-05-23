@@ -31,6 +31,7 @@
 | 05/19 | [SDXL inpainting with Grounded SAM2](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SDXL_inpainting_with_GroundedSAM2) | 
 | 05/21 | [SDXL SAM Issue](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SDXL-SAM) |
 | 05/22 | [Mask Test](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SDXL_Mask_Test) |
+| 05/23 | [Grounding DINO](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_Grounding_DINO_Test) |
 
 <br />
 
