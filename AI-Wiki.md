@@ -32,6 +32,7 @@
 | 05/21 | [SDXL SAM Issue](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SDXL-SAM) |
 | 05/22 | [Mask Test](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SDXL_Mask_Test) |
 | 05/23 | [Grounding DINO](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_Grounding_DINO_Test) |
+| 05/26 | [v2 pipeline test (이미지 생성부분)](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_v2_pipeline_test_for_vision) |
 
 <br />
 
