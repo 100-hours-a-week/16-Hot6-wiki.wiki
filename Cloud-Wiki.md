@@ -124,6 +124,8 @@
 
 ### [Nginx 기본 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EA%B8%B0%EB%B3%B8-Nginx-%EC%84%B8%ED%8C%85)
 
+### [클라우드 GCP GPU 인스턴스 마이그레이션](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-GCP-GPU-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98)
+
 ## AWS 스펙 정리
 
 ### [AWS 권한 분배](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-aws-permission)
