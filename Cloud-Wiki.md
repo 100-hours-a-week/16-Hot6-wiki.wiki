@@ -42,6 +42,8 @@
 ## 스프린트 별 문서화
 * [sprint3](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint3)
 * [sprint4](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint4)
+* [sprint5](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint5)
+* [sprint6](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint6)
 
 ## 버전 별 아키텍처
 
