@@ -25,4 +25,4 @@ PersistentKeepalive = 25
 ```
 
 - 예시
-![alt text](image-83.png)
+![alt text](image-84.png)
