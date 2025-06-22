@@ -1,3 +1,5 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
+
 # Issue 정리
 
 - 각 Object마다 Mask를 처리하면 어색한 문제
