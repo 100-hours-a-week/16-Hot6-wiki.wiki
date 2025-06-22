@@ -1,3 +1,5 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
+
 # Grounded with SAM2
 - We use **Grounded SAM2** to automatically detect and segment objects in an image based on a text prompt (e.g., `"monitor. keyboard. mouse."`).
 - It combines **Grounding DINO** (for text-based object detection) with **SAM2** (for high-quality segmentation), producing pixel-accurate masks for each object.
