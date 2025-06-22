@@ -1,3 +1,5 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
+
 # Comparison of Segmentation Anything 2.1 Model Weights
 
 - Due to VRAM limitations, resizing the input image to 1024x1024 is required
