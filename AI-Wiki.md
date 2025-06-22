@@ -36,7 +36,7 @@
 | 05/28 | [v2 pipeline performance test](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_v2_pipeline_performance_test) |
 | 06/02 | [Solving Masking Issue](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_new_mask_test) |
 | 06/05 | [요일별 이미지 생성(만우절 느낌) 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/요일별-이미지-생성(만우절-느낌%3F!)-테스트) |
-
+| 06/22 | [LoRA unload test](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/LoRA-load,-unload-test-메모리-관리를-위한-테스트) |
 <br />
 
 ## RestAPI
