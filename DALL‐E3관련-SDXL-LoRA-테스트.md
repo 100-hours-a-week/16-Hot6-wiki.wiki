@@ -1,3 +1,5 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
+
 # DALL-E3관련 SDXL LoRA 테스트
 [DALL-E3 HuggingFace](https://huggingface.co/ehristoforu/dalle-3-xl-v2)에 있는 모델로 테스트를 진행하였습니다.
 - ```python
