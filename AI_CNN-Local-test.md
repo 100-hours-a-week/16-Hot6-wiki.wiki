@@ -1,3 +1,5 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
+
 # Source Code
 - Classify Model Download([desk_classify.h5](https://drive.google.com/file/d/1l65DbR2-lndBYk0A1NDKzqsGo1L7SFol/view?usp=sharing))
 
