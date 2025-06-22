@@ -1,3 +1,5 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
+
 # v2 pipeline performance test
 ![result_0](https://github.com/user-attachments/assets/25b6bb5c-0c18-482f-8a50-16000ba0cda2)
 ![result_1](https://github.com/user-attachments/assets/fab513a7-f7c5-4563-a813-4ce0b4d31002)
