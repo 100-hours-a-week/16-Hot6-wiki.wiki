@@ -1,3 +1,5 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
+
 # 현황
 
 - V1은 원본 이미지와 괴리감이 있음
