@@ -1,3 +1,5 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
+
 # Grounding DINO
 - GitHub말고 Hugging Face에서 `.safetensors` 파일 제공
 - 따라서 architect를 수정할 필요없이 기존처럼 models에서 관리 가능
