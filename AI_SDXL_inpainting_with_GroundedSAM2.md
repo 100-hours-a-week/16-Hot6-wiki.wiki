@@ -1,3 +1,5 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
+
 # AI_SDXL_inpainting_with_GroundedSAM2
 
 - The SDXL Inpainting model edits or fills parts of an image based on a mask and a text prompt.
