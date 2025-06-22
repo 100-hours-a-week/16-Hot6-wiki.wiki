@@ -1,3 +1,5 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
+
 # v2 pipeline
 
 - Load Models → Load Image → Grounding dino → (Make Prompt) → SDXL Inpainting → Image Upscaling → Labeling
