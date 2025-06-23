@@ -110,3 +110,10 @@ delete_adapters(\"papercut\") 후	lcm만 남음
 	•	[TheLastBen/Papercut_SDXL (Hugging Face)](https://huggingface.co/TheLastBen/Papercut_SDXL)
 	•	[latent-consistency/lcm-lora-sdxl](https://huggingface.co/latent-consistency/lcm-lora-sdxl)
 	•	[Diffusers Docs – LoRA](https://huggingface.co/docs/diffusers/using-diffusers/lora)
+
+
+
+
+
+# 이 방법이 안되서 다른 방법으로 해결
+## pipe.unload_all_lora() 써서 전체적으로 지워주고, 다시 할당해줌.(OOM 해결 완료)
