@@ -2,6 +2,7 @@
 
 ### [서비스 바로가기](https://onthe-top.com/)
 [AI Repository](https://github.com/100-hours-a-week/16-Hot6-ai)
+
 [AI CNN Repository](https://github.com/100-hours-a-week/16-Hot6-ai-cnn)
 
 <br />
