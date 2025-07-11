@@ -9,7 +9,7 @@
 # 기존 모델 성능 지표
 |모델명|이미지 해상도|처리속도|VRAM|처리방식|비고|사용여부|
 | ----- |:-------:| ----: | ---- |:-----:| --------- | :---: |
-|[DALL-E3](#1-dall-e3)|1024x1024|unknown|unknown|txt→img|API를 이용한 손쉬운 사용, 비용 문제|✅v1 예정|
+|[DALL-E3](#1-dall-e3)|1024x1024|unknown|unknown|txt→img|API를 이용한 손쉬운 사용, 비용 문제|❌|
 |[DeepSeek Janus Pro 7b](#2-deepseek-janus-pro-7b)|768x768|4.2s|약 40GB|txt→img|VRAM 사용대비 아쉬운 성능|❌|
 |[Stable Diffusion v1.5](#3-stable-diffusion-v15)|1024x1024|3s|약 11GB|img→img|가볍지만 아쉬운 성능|❌|
 |[Stable Diffusion v2.1](#4-stable-diffusion-v21)|1024x1024|3s|약 11GB|img→img|가볍지만 아쉬운 성능|❌|
