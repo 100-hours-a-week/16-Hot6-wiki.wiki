@@ -24,7 +24,6 @@
 * [클라우드 WHY? 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C)  
 <br />
 <br />
-<br />
 
 ### 📍 단계 별 설계 문서
 
@@ -39,7 +38,6 @@
 
 <br />
 <br />
-<br />
 
 ### 📍 단계 별 결과 문서
 
@@ -49,7 +47,6 @@
 
 <br />
 <br />
-<br />
 
 ### ☁️ 아키텍처 (Architecture)
 
@@ -57,7 +54,6 @@
 
 * [아키텍처 1](./guides/index.md)
 
-<br />
 <br />
 <br />
 
@@ -83,7 +79,6 @@
 
 <br />
 <br />
-<br />
 
 ### 🚨 트러블슈팅 (Troubleshooting)
 
@@ -95,7 +90,6 @@
 * [GCP 기반 백엔드 Blue‐Green 배포 자동화 설계 및 구현 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-GCP-%EA%B8%B0%EB%B0%98-%EB%B0%B1%EC%97%94%EB%93%9C-Blue%E2%80%90Green-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94-%EC%84%A4%EA%B3%84-%EB%B0%8F-%EA%B5%AC%ED%98%84-%EB%AC%B8%EC%84%9C)
 * [gcp 클라우드 비용 절감](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-gcp-비용-절감)
 
-<br />
 <br />
 <br />
 
