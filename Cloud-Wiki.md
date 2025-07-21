@@ -66,6 +66,8 @@
 * [sprint5](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint5)
 * [sprint6](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint6)
 
+<br />
+
 > 운영 가이드 문서를 정리합니다.
 
 * [GCP 스펙 정리](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-gcp-스펙-정리)
