@@ -52,7 +52,7 @@
 * [보안 모범 사례](./security/index.md)
 * [비용 최적화 전략](./cost/index.md)
 
-## 🚨 트러블슈팅 (Troubleshooting)
+### 🚨 트러블슈팅 (Troubleshooting)
 
 > 장애 발생 시 가장 먼저 확인하는 곳입니다. 문제 해결 과정을 기록합니다.
 
