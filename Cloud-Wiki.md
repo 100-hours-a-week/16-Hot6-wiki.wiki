@@ -25,6 +25,7 @@
 <br />
 <br />
 <br />
+
 ### 📍 단계 별 설계 문서
 
 > 클라우드 아키텍처를 단계별로 설계합니다.
@@ -36,11 +37,19 @@
 * [5. Kubeadm 오케스트레이션](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-5%EB%8B%A8%EA%B3%84:-Kubeadm-%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98)
 * [6. Kubernetes 기반 배포 자동화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-6%EB%8B%A8%EA%B3%84:-Kubernetes-%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94)
 
+<br />
+<br />
+<br />
+
 ### 📍 단계 별 결과 문서
 
 > 단계별 결과 문서를 정리합니다.
 
 * [1. Big Bang 방식 수작업 배포 결과](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-빅뱅배포결과)
+
+<br />
+<br />
+<br />
 
 ### ☁️ 아키텍처 (Architecture)
 
@@ -48,6 +57,9 @@
 
 * [아키텍처 1](./guides/index.md)
 
+<br />
+<br />
+<br />
 
 ### 📘 스프린트 정리 및 운영 문서 (Sprint & Management)
 
@@ -69,7 +81,9 @@
 * [Nginx 기본 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EA%B8%B0%EB%B3%B8-Nginx-%EC%84%B8%ED%8C%85)
 * [Wireguard vpn 연결](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-Shared-%EC%98%81%EC%97%AD-Wireguard-VPN)
 
-
+<br />
+<br />
+<br />
 
 ### 🚨 트러블슈팅 (Troubleshooting)
 
@@ -80,6 +94,10 @@
 * [GitHub Actions 시크릿 유출 트러블슈팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-GitHub-Actions-%EC%8B%9C%ED%81%AC%EB%A6%BF-%EC%9C%A0%EC%B6%9C-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)
 * [GCP 기반 백엔드 Blue‐Green 배포 자동화 설계 및 구현 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-GCP-%EA%B8%B0%EB%B0%98-%EB%B0%B1%EC%97%94%EB%93%9C-Blue%E2%80%90Green-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94-%EC%84%A4%EA%B3%84-%EB%B0%8F-%EA%B5%AC%ED%98%84-%EB%AC%B8%EC%84%9C)
 * [gcp 클라우드 비용 절감](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-gcp-비용-절감)
+
+<br />
+<br />
+<br />
 
 ### 💡 핵심 기술 (Core Technologies)
 
