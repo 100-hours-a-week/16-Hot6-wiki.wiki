@@ -1,5 +1,6 @@
 # ☁️ On The Top Cloud Wiki
-
+[![GitHub](https://img.shields.io/badge/GitHub-OnTheTop--Cloud--Repository-blue?logo=github)](https://github.com/your-repo)
+### [서비스 바로가기](https://onthe-top.com/)
 <br />
 
 ## 목차
@@ -13,9 +14,6 @@
 
 <br />
 
-### [서비스 바로가기](https://onthe-top.com/)
-### 클라우드 레포지토리
-[![GitHub](https://img.shields.io/badge/GitHub-OnTheTop--Cloud--Repository-blue?logo=github)](https://github.com/your-repo)
 
 
 
