@@ -1,15 +1,8 @@
 # ☁️ On The Top Cloud Wiki
 
-
-## 🚨 트러블슈팅 (Troubleshooting)
-
-> 장애 발생 시 가장 먼저 확인하는 곳입니다. 문제 해결 과정을 기록합니다.
-
-* [오류 코드 및 메시지별 해결 사례](./troubleshooting/by-error-code.md)
-* [서비스/플랫폼별 문제 해결](./troubleshooting/by-service.md)
-* [성능 저하 관련 문제](./troubleshooting/performance.md)
-* [네트워크 연결 문제](./troubleshooting/network.md)
-* [배포 관련 문제](./troubleshooting/deployment.md)
+### [서비스 바로가기](https://onthe-top.com/)
+### 클라우드 레포지토리
+[![GitHub](https://img.shields.io/badge/GitHub-OnTheTop--Cloud--Repository-blue?logo=github)](https://github.com/your-repo)
 
 
 ## 📚 주제별 문서 (Documents by Topic)
@@ -34,15 +27,25 @@
 * [보안 모범 사례](./security/index.md)
 * [비용 최적화 전략](./cost/index.md)
 
+## 🚨 트러블슈팅 (Troubleshooting)
+
+> 장애 발생 시 가장 먼저 확인하는 곳입니다. 문제 해결 과정을 기록합니다.
+
+* [Ansible 기반 MySQL Exporter 설정 및 배포 트러블슈팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-MySQL-Exporter-Ansible-%EC%84%A4%EC%B9%98-%EA%B3%BC%EC%A0%95-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)
+* [SPA 환경에서 CloudFront 403 오류 해결](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-SPA-환경에서-CloudFront-403-오류-해결)
+* [GitHub Actions 시크릿 유출 트러블슈팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-GitHub-Actions-%EC%8B%9C%ED%81%AC%EB%A6%BF-%EC%9C%A0%EC%B6%9C-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)
+* [GCP 기반 백엔드 Blue‐Green 배포 자동화 설계 및 구현 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-GCP-%EA%B8%B0%EB%B0%98-%EB%B0%B1%EC%97%94%EB%93%9C-Blue%E2%80%90Green-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94-%EC%84%A4%EA%B3%84-%EB%B0%8F-%EA%B5%AC%ED%98%84-%EB%AC%B8%EC%84%9C)
+* [gcp 클라우드 비용 절감](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-gcp-비용-절감)
 
 
-### [서비스 바로가기](https://onthe-top.com/)
+
+
+
 
 ![alt text](image-92.png)
 
 
-### 클라우드 레포지토리
-[![GitHub](https://img.shields.io/badge/GitHub-OnTheTop--Cloud--Repository-blue?logo=github)](https://github.com/your-repo)
+
 
 <br />
 
@@ -64,15 +67,7 @@
 
 ## 트러블슈팅 위키
 
-* [Ansible 기반 MySQL Exporter 설정 및 배포 트러블슈팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-MySQL-Exporter-Ansible-%EC%84%A4%EC%B9%98-%EA%B3%BC%EC%A0%95-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)
 
-* [SPA 환경에서 CloudFront 403 오류 해결](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-SPA-환경에서-CloudFront-403-오류-해결)
-
-* [GitHub Actions 시크릿 유출 트러블슈팅](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-GitHub-Actions-%EC%8B%9C%ED%81%AC%EB%A6%BF-%EC%9C%A0%EC%B6%9C-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)
-
-* [GCP 기반 백엔드 Blue‐Green 배포 자동화 설계 및 구현 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-GCP-%EA%B8%B0%EB%B0%98-%EB%B0%B1%EC%97%94%EB%93%9C-Blue%E2%80%90Green-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94-%EC%84%A4%EA%B3%84-%EB%B0%8F-%EA%B5%AC%ED%98%84-%EB%AC%B8%EC%84%9C)
-
-* [gcp 클라우드 비용 절감](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-gcp-비용-절감)
 
 
 ## 스프린트 별 문서화
