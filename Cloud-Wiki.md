@@ -1,4 +1,39 @@
-# On The Top Cloud Wiki
+# ☁️ On The Top Cloud Wiki
+
+
+## 🚨 트러블슈팅 (Troubleshooting)
+
+> 장애 발생 시 가장 먼저 확인하는 곳입니다. 문제 해결 과정을 기록합니다.
+
+* [오류 코드 및 메시지별 해결 사례](./troubleshooting/by-error-code.md)
+* [서비스/플랫폼별 문제 해결](./troubleshooting/by-service.md)
+* [성능 저하 관련 문제](./troubleshooting/performance.md)
+* [네트워크 연결 문제](./troubleshooting/network.md)
+* [배포 관련 문제](./troubleshooting/deployment.md)
+
+
+## 📚 주제별 문서 (Documents by Topic)
+
+### ☁️ 클라우드 플랫폼 (Cloud Platforms)
+* [AWS (Amazon Web Services)](./aws/index.md)
+* [Azure (Microsoft Azure)](./azure/index.md)
+* [GCP (Google Cloud Platform)](./gcp/index.md)
+* [NCP (Naver Cloud Platform)](./ncp/index.md)
+
+### 💡 핵심 기술 (Core Technologies)
+* **컨테이너 (Containers)**: [Docker](./tech/docker.md) | [Kubernetes](./tech/kubernetes.md)
+* **IaC (Infrastructure as Code)**: [Terraform](./tech/terraform.md) | [CloudFormation](./tech/cloudformation.md)
+* **CI/CD**: [GitHub Actions](./tech/github-actions.md) | [Jenkins](./tech/jenkins.md)
+* **데이터베이스 (Databases)**: [RDS / Aurora](./tech/rds.md) | [MongoDB](./tech/mongodb.md)
+* **모니터링 & 로깅**: [Prometheus / Grafana](./tech/monitoring.md) | [ELK Stack](./tech/elk.md)
+* **서버리스 (Serverless)**: [Lambda / Functions](./tech/serverless.md)
+
+### 📘 가이드 및 아키텍처 (Guides & Architecture)
+* [How-To 가이드 모음](./guides/index.md)
+* [아키텍처 설계 패턴](./architecture/index.md)
+* [보안 모범 사례](./security/index.md)
+* [비용 최적화 전략](./cost/index.md)
+
 
 
 ### [서비스 바로가기](https://onthe-top.com/)
