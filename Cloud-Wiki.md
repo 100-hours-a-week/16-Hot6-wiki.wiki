@@ -36,7 +36,7 @@
 * [아키텍처 1](./guides/index.md)
 
 
-### 📘 가이드 및 스프린트 요약 (Guides & Architecture)
+### 📘 스프린트 정리 및 운영 문서 (Sprint & Management)
 
 > 스프린트를 정리합니다.
 
@@ -45,12 +45,18 @@
 * [sprint5](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint5)
 * [sprint6](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint6)
 
-> 가이드문서를 정리합니다.
+> 운영 가이드 문서를 정리합니다.
 
-* [How-To 가이드 모음](./guides/index.md)
-* [아키텍처 설계 패턴](./architecture/index.md)
-* [보안 모범 사례](./security/index.md)
-* [비용 최적화 전략](./cost/index.md)
+* [GCP 스펙 정리](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-gcp-스펙-정리)
+* [AWS 권한 분배](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-aws-permission)
+* [AWS 호스팅 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%ED%98%B8%EC%8A%A4%ED%8C%85%20%EC%84%A4%EC%A0%95)
+* [S3가이드](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-S3%EA%B0%80%EC%9D%B4%EB%93%9C)
+* [S3, CloudFront 이미지 및 배포 전략](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-S3,-CloudFront-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B0%8F-%EB%B0%B0%ED%8F%AC-%EC%A0%84%EB%9E%B5)
+* [MySQL 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-MySQL-%EC%84%B8%ED%8C%85)
+* [Nginx 기본 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EA%B8%B0%EB%B3%B8-Nginx-%EC%84%B8%ED%8C%85)
+* [Wireguard vpn 연결](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-Shared-%EC%98%81%EC%97%AD-Wireguard-VPN)
+
+
 
 ### 🚨 트러블슈팅 (Troubleshooting)
 
@@ -66,14 +72,14 @@
 
 > 사용했던 핵심 기술들을 요약합니다.
 
+* **클라우드 (Clouds)**: [AWS](./tech/docker.md) | [GCP](./tech/kubernetes.md)
 * **컨테이너 (Containers)**: [Docker](./tech/docker.md) | [Kubernetes](./tech/kubernetes.md)
 * **IaC (Infrastructure as Code)**: [Terraform](./tech/terraform.md) | [CloudFormation](./tech/cloudformation.md)
 * **CI/CD**: [GitHub Actions](./tech/github-actions.md) | [Jenkins](./tech/jenkins.md)
 * **데이터베이스 (Databases)**: [RDS / Aurora](./tech/rds.md) | [MongoDB](./tech/mongodb.md)
 * **모니터링 & 로깅**: [Prometheus / Grafana](./tech/monitoring.md) | [ELK Stack](./tech/elk.md)
 * **Lambda / Functions**: [Lambda / Functions](./tech/serverless.md)
-* **AWS (Amazon Web Services)**: [AWS (Amazon Web Services)](./aws/index.md)
-* **GCP (Google Cloud Platform)**: [GCP (Google Cloud Platform)](./gcp/index.md)
+* **VPN**: [Wireguard](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-Shared-%EC%98%81%EC%97%AD-Wireguard-VPN)
 
 
 
@@ -94,77 +100,3 @@
 > - [AWS 스펙 정리](#aws-스펙-정리)
 
 <br />
-
-
-
-
-
-## GCP 스펙 정리
-
-### 서브넷
-
-서브넷 숫자는 다음과 같은 의미를 가집니다. 아래 예시를 참고하세요.
-```text
-10.[환경].[공개 정도].[범위]
-```
-
-#### 환경
-```
-0: shared  
-10: dev  
-20: prod  
-```
-#### 공개 정도
-```
-0: public
-10: private
-20: database
-```
-
-#### 적용
-
-| CIDR | 설명 |
-|------|------|
-| 10.0.0.0/24 | Shared Public 환경 |
-| 10.0.10.0/24 | Shared Private 환경 |
-| 10.10.0.0/24 | dev Public 환경 |
-| 10.10.10.0/24 | dev Private 환경 |
-| 10.10.20.0/28 | dev Database 환경 |
-| 10.20.0.0/24 | prod Public 환경 |
-| 10.20.10.0/24 | prod Private 환경 1 |
-| 10.20.11.0/24 | prod Private 환경 2 |
-| 10.20.20.0/28 | prod Database Primary 환경 |
-| 10.20.20.16/28 | prod Database Secondary 환경 |
-| 10.50.0.0/28 |  dev ai 서버 환경 |
-| 10.60.0.0/28 |  prod ai 서버 환경 |
-
-### 인스턴스
-
-| 환경 | 이름 | 목적 | 공개 여부 | 포트 |
-|------|------|------|--------|------|
-| shared | onthetop-compute-shared-public | Shared 영역(VPN, 점프서버 등) | Public | 22(SSH), 51820(VPN) |
-| dev | onthetop-compute-dev-private-db | Dev 영역 MySQL | Private | 22(SSH), 3306(MySQL) |
-| dev | onthetop-compute-dev-public | Dev 영역 Public 서버 | Public | 22(SSH), 80(HTTP), 443(HTTPS) |
-
-### NAT
-
-* Cloud NAT
-  * Private 서버가 바깥과 통신할 수 있도록 선언
-  * TLS 연결 시간을 기본값(20분, 1200초)에서 35분(2100초)로 상향. HikariCP의 Connection Lifecycle에 맞추어서 선제적 변경
-
-* Cloud Router
-  * Cloud NAT가 기본적으로 사용할 라우터
-  * 선언만 된 기본 상태로 생성됨
-
-### [Wireguard VPN](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-Shared-%EC%98%81%EC%97%AD-Wireguard-VPN)
-
-### [MySQL 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-MySQL-%EC%84%B8%ED%8C%85)
-
-### [Nginx 기본 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EA%B8%B0%EB%B3%B8-Nginx-%EC%84%B8%ED%8C%85)
-
-## AWS 스펙 정리
-
-### [AWS 권한 분배](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-aws-permission)
-### [AWS 호스팅 설정](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%ED%98%B8%EC%8A%A4%ED%8C%85%20%EC%84%A4%EC%A0%95)
-### [S3가이드](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-S3%EA%B0%80%EC%9D%B4%EB%93%9C)
-### [S3, CloudFront 이미지 및 배포 전략](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-S3,-CloudFront-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B0%8F-%EB%B0%B0%ED%8F%AC-%EC%A0%84%EB%9E%B5)
