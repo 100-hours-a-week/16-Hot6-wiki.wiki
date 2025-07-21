@@ -79,8 +79,6 @@
 
 
 
-![alt text](image-92.png)
-
 
 
 
