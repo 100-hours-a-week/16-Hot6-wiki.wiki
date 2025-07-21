@@ -24,11 +24,13 @@
 * [5. Kubeadm 오케스트레이션](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-5%EB%8B%A8%EA%B3%84:-Kubeadm-%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98)
 * [6. Kubernetes 기반 배포 자동화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-6%EB%8B%A8%EA%B3%84:-Kubernetes-%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94)
 
-### ☁️ 클라우드 플랫폼 (Cloud Platforms)
-* [AWS (Amazon Web Services)](./aws/index.md)
-* [GCP (Google Cloud Platform)](./gcp/index.md)
+## 단계 별 결과 문서
 
-### 📘 아키텍처 (Architecture)
+> 단계별 결과 문서를 정리합니다.
+
+* [1. Big Bang 방식 수작업 배포 결과](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-빅뱅배포결과)
+
+### ☁️ 아키텍처 (Architecture)
 
 > 단계별 클라우드 아키텍처를 설계합니다.
 
@@ -37,7 +39,14 @@
 
 ### 📘 가이드 및 스프린트 요약 (Guides & Architecture)
 
-> 장애 발생 시 가장 먼저 확인하는 곳입니다. 문제 해결 과정을 기록합니다.
+> 스프린트를 정리합니다.
+
+* [sprint3](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint3)
+* [sprint4](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint4)
+* [sprint5](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint5)
+* [sprint6](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint6)
+
+> 가이드문서를 정리합니다.
 
 * [How-To 가이드 모음](./guides/index.md)
 * [아키텍처 설계 패턴](./architecture/index.md)
@@ -63,7 +72,10 @@
 * **CI/CD**: [GitHub Actions](./tech/github-actions.md) | [Jenkins](./tech/jenkins.md)
 * **데이터베이스 (Databases)**: [RDS / Aurora](./tech/rds.md) | [MongoDB](./tech/mongodb.md)
 * **모니터링 & 로깅**: [Prometheus / Grafana](./tech/monitoring.md) | [ELK Stack](./tech/elk.md)
-* **서버리스 (Serverless)**: [Lambda / Functions](./tech/serverless.md)
+* **Lambda / Functions**: [Lambda / Functions](./tech/serverless.md)
+* **AWS (Amazon Web Services)**: [AWS (Amazon Web Services)](./aws/index.md)
+* **GCP (Google Cloud Platform)**: [GCP (Google Cloud Platform)](./gcp/index.md)
+
 
 
 
@@ -88,25 +100,7 @@
 
 
 
-## 트러블슈팅 위키
 
-
-
-
-## 스프린트 별 문서화
-* [sprint3](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint3)
-* [sprint4](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint4)
-* [sprint5](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint5)
-* [sprint6](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-sprint6)
-
-## 버전 별 아키텍처
-
-
-
-
-## 단계 별 결과 문서
-### [1. Big Bang 방식 수작업 배포 결과](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-빅뱅배포결과)
----
 
 ## GCP 스펙 정리
 
