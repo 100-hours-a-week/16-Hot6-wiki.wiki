@@ -9,10 +9,13 @@
 
 ### 클라우드 WHY? 문서
 
-클라우드 프로젝트는 매 순간순간이 선택의 연속이었습니다. 그 선택 속에서 질문하고, 시도하고, 경험했던 사항들을 토대로 우리가 왜 이것을 선택했는가를 정리한 문서입니다.  
-[클라우드 WHY? 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C)
+> 클라우드 프로젝트는 매 순간순간이 선택의 연속이었습니다. 그 선택 속에서 질문하고, 시도하고, 경험했던 사항들을 토대로 우리가 왜 이것을 선택했는가를 정리한 문서입니다.
+
+* [클라우드 WHY? 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C)
 
 ### 단계 별 설계 문서
+
+> 클라우드 아키텍처를 단계별로 설계합니다.
 
 * [1. Big Bang 방식 수작업 배포 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-1%EB%8B%A8%EA%B3%84:-Big-Bang-%EB%B0%A9%EC%8B%9D-%EC%88%98%EC%9E%91%EC%97%85-%EB%B0%B0%ED%8F%AC-%EC%84%A4%EA%B3%84)
 * [2. CI 파이프라인 구축 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-2%EB%8B%A8%EA%B3%84:-CI(%EC%A7%80%EC%86%8D%EC%A0%81-%ED%86%B5%ED%95%A9)-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95-%EC%84%A4%EA%B3%84)
@@ -23,19 +26,19 @@
 
 ### ☁️ 클라우드 플랫폼 (Cloud Platforms)
 * [AWS (Amazon Web Services)](./aws/index.md)
-* [Azure (Microsoft Azure)](./azure/index.md)
 * [GCP (Google Cloud Platform)](./gcp/index.md)
-* [NCP (Naver Cloud Platform)](./ncp/index.md)
 
-### 💡 핵심 기술 (Core Technologies)
-* **컨테이너 (Containers)**: [Docker](./tech/docker.md) | [Kubernetes](./tech/kubernetes.md)
-* **IaC (Infrastructure as Code)**: [Terraform](./tech/terraform.md) | [CloudFormation](./tech/cloudformation.md)
-* **CI/CD**: [GitHub Actions](./tech/github-actions.md) | [Jenkins](./tech/jenkins.md)
-* **데이터베이스 (Databases)**: [RDS / Aurora](./tech/rds.md) | [MongoDB](./tech/mongodb.md)
-* **모니터링 & 로깅**: [Prometheus / Grafana](./tech/monitoring.md) | [ELK Stack](./tech/elk.md)
-* **서버리스 (Serverless)**: [Lambda / Functions](./tech/serverless.md)
+### 📘 아키텍처 (Architecture)
 
-### 📘 가이드 및 아키텍처 (Guides & Architecture)
+> 단계별 클라우드 아키텍처를 설계합니다.
+
+* [아키텍처 1](./guides/index.md)
+
+
+### 📘 가이드 및 스프린트 요약 (Guides & Architecture)
+
+> 장애 발생 시 가장 먼저 확인하는 곳입니다. 문제 해결 과정을 기록합니다.
+
 * [How-To 가이드 모음](./guides/index.md)
 * [아키텍처 설계 패턴](./architecture/index.md)
 * [보안 모범 사례](./security/index.md)
@@ -51,7 +54,16 @@
 * [GCP 기반 백엔드 Blue‐Green 배포 자동화 설계 및 구현 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-GCP-%EA%B8%B0%EB%B0%98-%EB%B0%B1%EC%97%94%EB%93%9C-Blue%E2%80%90Green-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94-%EC%84%A4%EA%B3%84-%EB%B0%8F-%EA%B5%AC%ED%98%84-%EB%AC%B8%EC%84%9C)
 * [gcp 클라우드 비용 절감](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-gcp-비용-절감)
 
+### 💡 핵심 기술 (Core Technologies)
 
+> 사용했던 핵심 기술들을 요약합니다.
+
+* **컨테이너 (Containers)**: [Docker](./tech/docker.md) | [Kubernetes](./tech/kubernetes.md)
+* **IaC (Infrastructure as Code)**: [Terraform](./tech/terraform.md) | [CloudFormation](./tech/cloudformation.md)
+* **CI/CD**: [GitHub Actions](./tech/github-actions.md) | [Jenkins](./tech/jenkins.md)
+* **데이터베이스 (Databases)**: [RDS / Aurora](./tech/rds.md) | [MongoDB](./tech/mongodb.md)
+* **모니터링 & 로깅**: [Prometheus / Grafana](./tech/monitoring.md) | [ELK Stack](./tech/elk.md)
+* **서버리스 (Serverless)**: [Lambda / Functions](./tech/serverless.md)
 
 
 
