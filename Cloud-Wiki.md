@@ -26,7 +26,14 @@
 > 선택 앞에서 **질문하고**, **시도하고**, **경험했던** 과정을 토대로
 > 왜 이 선택을 했는지 정리한 문서입니다.
 
-* [클라우드 WHY? 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY%3F-%EB%AC%B8%EC%84%9C)  
+* [클라우드 WHY? 문서 - 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-WHY?-문서-설계)
+* [클라우드 WHY? 문서 - 빅뱅 배포](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-WHY?-문서-빅뱅배포)
+* [클라우드 WHY? 문서 - CI](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-WHY?-문서-CI)
+* [클라우드 WHY? 문서 - CD](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-WHY?-문서-CD)
+* [클라우드 WHY? 문서 - Docker](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-WHY?-문서-Docker)
+* [클라우드 WHY? 문서 - Kubeadm](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-WHY?-문서-Kubeadm)
+* [클라우드 WHY? 문서 - Kubernetes](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-WHY?-문서-Kubernetes)
+* [클라우드 WHY? 문서 - 운영](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-WHY?-문서-운영)
 <br />
 <br />
 
