@@ -1,5 +1,6 @@
-# ☁️ On The Top Cloud Architecture (3-Tier 단계)
-![alt text](image-97.png)
+# ☁️ On The Top Cloud Architecture (3-Tier 단계)\
+<img src="image-97.png" alt="On The Top Cloud Architecture" width="600"/>
+<!-- ![alt text](image-97.png) -->
 
 
 ## 4단계 – 3-Tier Architecture
