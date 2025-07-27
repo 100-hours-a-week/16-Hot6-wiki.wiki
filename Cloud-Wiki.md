@@ -1,7 +1,7 @@
 # ☁️ On The Top Cloud Wiki
 [![GitHub](https://img.shields.io/badge/GitHub-OnTheTop--Cloud--Repository-blue?logo=github)](https://github.com/your-repo)
 ### [👉 서비스 바로가기](https://onthe-top.com/)
-<img src="![alt text](image-101.png)" alt="On The Top Cloud Architecture" width="600"/>
+<img src="image-101.png" alt="On The Top Cloud Architecture" width="600"/>
 
 <br />
 
