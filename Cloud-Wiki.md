@@ -7,9 +7,9 @@
 
 ## 목차
 > - [클라우드 WHY? 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Cloud-Wiki#-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-why-%EB%AC%B8%EC%84%9C)
+> - [아키텍처 (Architecture)](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Cloud-Wiki#%EF%B8%8F-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-architecture)
 > - [단계 별 설계 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Cloud-Wiki#-%EB%8B%A8%EA%B3%84-%EB%B3%84-%EC%84%A4%EA%B3%84-%EB%AC%B8%EC%84%9C)
 > - [단계 별 결과 문서](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Cloud-Wiki#-%EB%8B%A8%EA%B3%84-%EB%B3%84-%EA%B2%B0%EA%B3%BC-%EB%AC%B8%EC%84%9C)
-> - [아키텍처 (Architecture)](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Cloud-Wiki#%EF%B8%8F-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-architecture)
 > - [스프린트 정리 및 운영 문서 (Sprint & Management)](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Cloud-Wiki#-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%EC%A0%95%EB%A6%AC-%EB%B0%8F-%EC%9A%B4%EC%98%81-%EB%AC%B8%EC%84%9C-sprint--management)
 > - [트러블슈팅 (Troubleshooting)](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Cloud-Wiki#-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-troubleshooting)
 > - [핵심 기술 (Core Technologies)](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Cloud-Wiki#-%ED%95%B5%EC%8B%AC-%EA%B8%B0%EC%88%A0-core-technologies)
