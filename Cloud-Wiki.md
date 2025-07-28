@@ -29,7 +29,7 @@
 * [클라우드 WHY? 문서 - 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%E2%80%90WHY%E2%80%90%EC%84%A4%EA%B3%84)
 * [클라우드 WHY? 문서 - 빅뱅 배포](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%E2%80%90WHY%E2%80%90%EB%B9%85%EB%B1%85%EB%B0%B0%ED%8F%AC)
 * [클라우드 WHY? 문서 - CI](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%E2%80%90WHY%E2%80%90CI)
-* [클라우드 WHY? 문서 - CD](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-WHY?-%EB%AC%B8%EC%84%9C-CD)
+* [클라우드 WHY? 문서 - CD](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%E2%80%90WHY%E2%80%90CD)
 * [클라우드 WHY? 문서 - Docker](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-WHY?-문서-Docker)
 * [클라우드 WHY? 문서 - Kubeadm](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-WHY?-문서-Kubeadm)
 * [클라우드 WHY? 문서 - Kubernetes](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-WHY?-문서-Kubernetes)
