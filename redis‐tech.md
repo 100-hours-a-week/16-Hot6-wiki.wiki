@@ -1,4 +1,3 @@
-```markdown
 # 메시지 큐 및 캐시: Redis / Redis Sentinel 아키텍처
 
 ## 1. 개요
@@ -63,7 +62,6 @@ Sentinel
 ↓
 마스터 Redis
 
-````
 
 애플리케이션은 시시각각 변할 수 있는 파드의 IP 대신, 고정된 내부 서비스 주소  
 `redis-sentinel-internal.redis.svc.cluster.local`로 접속합니다.  
@@ -125,13 +123,11 @@ Redis 클러스터는 비밀번호로 보호되고 있습니다.
 ### 4.4. 주요 확인 명령어
 
 - **네임스페이스별 서비스 확인**
-```bash
 kubectl get service -n <namespace>
-````
+
 
 * **Sentinel 접속 및 마스터 확인**
 
-```bash
 # 1. 비밀번호를 환경 변수에 저장
 export REDIS_PASS=$(kubectl get secret redis -n redis -o jsonpath='{.data.redis-password}' | base64 --decode | tr -d '\n' | tr -d ' ')
 
@@ -143,11 +139,10 @@ kubectl exec -it <pod-name> -n redis -c sentinel -- redis-cli -p 26379 -a "$REDI
 
 # 4. 마스터 주소 확인
 127.0.0.1:26379> sentinel get-master-addr-by-name sentinel-master
-```
 
 * **마스터 Redis 접속 및 큐 상태 확인**
 
-```bash
+
 # 1. 마스터 Redis 컨테이너에 접속
 kubectl exec -it <master-pod-name> -n redis -c redis -- redis-cli -p 6379 -a "$REDIS_PASS"
 
@@ -156,13 +151,9 @@ kubectl exec -it <master-pod-name> -n redis -c redis -- redis-cli -p 6379 -a "$R
 
 # 3. 큐 내용 확인 (최신 10개)
 127.0.0.1:6379> LRANGE original:images 0 9
-```
+
 
 * **실시간 명령어 모니터링**
 
-```bash
 127.0.0.1:6379> MONITOR
-```
 
-```
-```
