@@ -43,12 +43,12 @@
 > 단계별 클라우드 아키텍처를 설계합니다.
 
 * [1. 빅뱅 배포](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-아키텍처-1-빅뱅배포)
-* [2. CI](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-아키텍처-2-CI)
-* [3. CD](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-아키텍처-3-CD)
-* [4. 3-Tier-Architecture](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-아키텍처-4-3-tier-architecture)
-* [5. Docker](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-아키텍처-5-docker)
-* [6. EKS](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-아키텍처-6-eks)
-* [7. REDIS](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-아키텍처-7-redis)
+<!-- * [2. CI](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-아키텍처-2-CI)
+* [3. CD](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-아키텍처-3-CD) -->
+* [2. 3-Tier-Architecture](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-아키텍처-4-3-tier-architecture)
+* [3. Docker](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-아키텍처-5-docker)
+* [4. EKS](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-아키텍처-6-eks)
+* [5. REDIS](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-아키텍처-7-redis)
 
 
 <br />
