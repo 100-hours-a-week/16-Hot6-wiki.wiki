@@ -137,7 +137,7 @@
 * **로드밸런싱 & CDN**: [ALB](./tech/alb.md) | [CloudFront](./tech/cloudfront.md)
 * **DNS & 인증서**: [Route 53](./tech/route53.md) | [ACM](./tech/acm.md)
 * **스토리지**: [S3](./tech/s3.md)
-* **메시지 큐 및 캐시**: [Redis / Redis Sentinel](./tech/redis.md)
+* **메시지 큐 및 캐시**: [Redis / Redis Sentinel](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/redis%E2%80%90tech)
 
 
 
