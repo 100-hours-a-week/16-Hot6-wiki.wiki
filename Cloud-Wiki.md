@@ -127,14 +127,17 @@
 
 > 사용했던 핵심 기술들을 요약합니다.
 
-* **클라우드 (Clouds)**: [AWS](./tech/docker.md) | [GCP](./tech/kubernetes.md)
-* **컨테이너 (Containers)**: [Docker](./tech/docker.md) | [Kubernetes](./tech/kubernetes.md)
+* **클라우드 (Clouds)**: [AWS](./tech/aws.md) | [GCP](./tech/gcp.md)
+* **컨테이너 (Containers)**: [Docker](./tech/docker.md) | [Kubernetes (EKS)](./tech/kubernetes.md)
 * **IaC (Infrastructure as Code)**: [Terraform](./tech/terraform.md)
-* **CI/CD**: [GitHub Actions](./tech/github-actions.md)
-* **데이터베이스 (Databases)**: [MYSQL](./tech/rds.md)
-* **모니터링 & 로깅**: [Prometheus / Grafana](./tech/monitoring.md)
-* **VPN**: [Wireguard](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-Shared-%EC%98%81%EC%97%AD-Wireguard-VPN)
-
+* **CI/CD**: [GitHub Actions](./tech/github-actions.md) | [ArgoCD](./tech/argocd.md)
+* **데이터베이스 (Databases)**: [MySQL (EC2)](./tech/rds.md)
+* **모니터링 & 로깅**: [Prometheus / Grafana / Alertmanager / Loki / SigNoz](./tech/monitoring.md)
+* **VPN**: [WireGuard](./tech/wireguard.md)
+* **로드밸런싱 & CDN**: [ALB](./tech/alb.md) | [CloudFront](./tech/cloudfront.md)
+* **DNS & 인증서**: [Route 53](./tech/route53.md) | [ACM](./tech/acm.md)
+* **스토리지**: [S3](./tech/s3.md)
+* **메시지 큐 및 캐시**: [Redis / Redis Sentinel](./tech/redis.md)
 
 
 
