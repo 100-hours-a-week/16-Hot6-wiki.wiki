@@ -129,11 +129,10 @@
 
 * **클라우드 (Clouds)**: [AWS](./tech/docker.md) | [GCP](./tech/kubernetes.md)
 * **컨테이너 (Containers)**: [Docker](./tech/docker.md) | [Kubernetes](./tech/kubernetes.md)
-* **IaC (Infrastructure as Code)**: [Terraform](./tech/terraform.md) | [CloudFormation](./tech/cloudformation.md)
-* **CI/CD**: [GitHub Actions](./tech/github-actions.md) | [Jenkins](./tech/jenkins.md)
+* **IaC (Infrastructure as Code)**: [Terraform](./tech/terraform.md)
+* **CI/CD**: [GitHub Actions](./tech/github-actions.md)
 * **데이터베이스 (Databases)**: [MYSQL](./tech/rds.md)
-* **모니터링 & 로깅**: [Prometheus / Grafana](./tech/monitoring.md) | [ELK Stack](./tech/elk.md)
-* **Lambda / Functions**: [Lambda / Functions](./tech/serverless.md)
+* **모니터링 & 로깅**: [Prometheus / Grafana](./tech/monitoring.md)
 * **VPN**: [Wireguard](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-Shared-%EC%98%81%EC%97%AD-Wireguard-VPN)
 
 
