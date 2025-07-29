@@ -32,7 +32,7 @@
 * [클라우드 WHY? 문서 - CD](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%E2%80%90WHY%E2%80%90CD)
 * [클라우드 WHY? 문서 - Docker](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%E2%80%90WHY%E2%80%90DOCKER)
 * [클라우드 WHY? 문서 - Kubeadm](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%E2%80%90WHY%E2%80%90kubeadm)
-* [클라우드 WHY? 문서 - Kubernetes](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-WHY?-문서-Kubernetes)
+* [클라우드 WHY? 문서 - Kubernetes](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%E2%80%90Kubernetes%E2%80%90WHY)
 * [클라우드 WHY? 문서 - 운영](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/클라우드-WHY?-문서-운영)
 <br />
 <br />
